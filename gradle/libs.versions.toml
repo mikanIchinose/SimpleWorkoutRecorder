@@ -8,6 +8,7 @@ espressoCore = "3.7.0"
 lifecycleRuntimeKtx = "2.9.4"
 activityCompose = "1.11.0"
 composeBom = "2025.10.00"
+kotlinxDatetime = "0.7.1"
 
 [libraries]
 androidxCoreKtx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -24,6 +25,7 @@ androidxComposeUiToolingPreview = { group = "androidx.compose.ui", name = "ui-to
 androidxComposeUiTestManifest = { group = "androidx.compose.ui", name = "ui-test-manifest" }
 androidxComposeUiTestJunit4 = { group = "androidx.compose.ui", name = "ui-test-junit4" }
 androidxComposeMaterial3 = { group = "androidx.compose.material3", name = "material3" }
+kotlinxDatetime = { group = "org.jetbrains.kotlinx", name = "kotlinx-datetime", version.ref = "kotlinxDatetime" }
 
 [plugins]
 androidApplication = { id = "com.android.application", version.ref = "agp" }
