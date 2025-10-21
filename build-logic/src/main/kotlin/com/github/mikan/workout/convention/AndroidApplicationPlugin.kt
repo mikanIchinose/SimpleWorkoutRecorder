@@ -3,6 +3,7 @@ package com.github.mikan.workout.convention
 import com.github.mikan.workout.buildlogic.configureAndroid
 import com.github.mikan.workout.buildlogic.configureCompose
 import com.github.mikan.workout.buildlogic.configureDaggerHilt
+import com.github.mikan.workout.buildlogic.configureDataStore
 import com.github.mikan.workout.buildlogic.configureInstrumentationTest
 import com.github.mikan.workout.buildlogic.configureUnitTest
 import com.github.mikan.workout.dsl.alias
@@ -26,6 +27,7 @@ class AndroidApplicationPlugin : Plugin<Project> {
             configureDaggerHilt()
             configureUnitTest()
             configureInstrumentationTest()
+            configureDataStore()
         }
     }
 }

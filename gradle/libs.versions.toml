@@ -14,6 +14,9 @@ kotlinxDatetime = "0.7.1"
 hilt = "2.57.2"
 ksp = "2.2.20-2.0.4"
 androidxHilt = "1.3.0"
+dataStore = "1.1.7"
+protobuf = "0.9.5"
+protobufJavaLite = "4.33.0"
 
 [libraries]
 androidxCoreKtx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -34,12 +37,15 @@ kotlinxDatetime = { group = "org.jetbrains.kotlinx", name = "kotlinx-datetime", 
 hiltAndroid = { group = "com.google.dagger", name = "hilt-android", version.ref = "hilt" }
 hiltCompiler = { group = "com.google.dagger", name = "hilt-compiler", version.ref = "hilt" }
 androidxHiltLifecycleViewmodelCompose = { group = "androidx.hilt", name = "hilt-lifecycle-viewmodel-compose", version.ref = "androidxHilt" }
+androidxDataStore = { group = "androidx.datastore", name = "datastore", version.ref = "dataStore" }
+protobufJavaLite = { group = "com.google.protobuf", name = "protobuf-javalite", version.ref = "protobufJavaLite" }
 
 # Gradle Plugins
 androidGradlePlugin = { group = "com.android.tools.build", name = "gradle", version.ref = "agp" }
 composeGradlePlugin = { group = "org.jetbrains.kotlin", name = "compose-compiler-gradle-plugin", version.ref = "kotlin" }
 kotlinGradlePlugin = { group = "org.jetbrains.kotlin", name = "kotlin-gradle-plugin", version.ref = "kotlin" }
 kspGradlePlugin = { group = "com.google.devtools.ksp", name = "com.google.devtools.ksp.gradle.plugin", version.ref = "ksp" }
+protobufGradlePlugin = { group = "com.google.protobuf", name = "protobuf-gradle-plugin", version.ref = "protobuf" }
 
 [bundles]
 plugins = [
@@ -47,6 +53,7 @@ plugins = [
     "composeGradlePlugin",
     "kotlinGradlePlugin",
     "kspGradlePlugin",
+    "protobufGradlePlugin",
 ]
 
 [plugins]
@@ -55,3 +62,4 @@ kotlinAndroid = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
 kotlinCompose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
 hiltAndroid = { id = "com.google.dagger.hilt.android", version.ref = "hilt" }
 ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
+protobuf = { id = "com.google.protobuf", version.ref = "protobuf" }
