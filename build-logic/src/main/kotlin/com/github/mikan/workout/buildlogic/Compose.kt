@@ -20,6 +20,7 @@ fun Project.configureCompose() {
         implementation(libs.library("androidxComposeUi"))
         implementation(libs.library("androidxComposeUiGraphics"))
         implementation(libs.library("androidxComposeUiToolingPreview"))
+        implementation(libs.library("androidxHiltLifecycleViewmodelCompose"))
         implementation(libs.library("androidxComposeMaterial3"))
         debugImplementation(libs.library("androidxComposeUiTooling"))
         debugImplementation(libs.library("androidxComposeUiTestManifest"))
