@@ -126,7 +126,7 @@ fun HomeScreen(
 @Composable
 fun TrainingList(
     uiState: HomeUiState.Success,
-    onUiAction: (HomeUiAction) -> Unit,
+    onUiAction: (HomeUiState.Success.UiAction) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     LazyColumn(
@@ -137,9 +137,9 @@ fun TrainingList(
         items(uiState.menu.items, { it.toString() }) { menuItem ->
             TrainingListItem(
                 item = menuItem,
-                onSuccess = { onUiAction(HomeUiAction.SuccessTraining(it)) },
-                onFailure = { onUiAction(HomeUiAction.FailTraining(it)) },
-                onComplete = { onUiAction(HomeUiAction.CompleteTraining(it)) },
+                onSuccess = { onUiAction(HomeUiState.Success.UiAction.SuccessTraining(it)) },
+                onFailure = { onUiAction(HomeUiState.Success.UiAction.FailTraining(it)) },
+                onComplete = { onUiAction(HomeUiState.Success.UiAction.CompleteTraining(it)) },
                 modifier = Modifier.animateItem(
                     placementSpec = tween(
                         delayMillis = 400,

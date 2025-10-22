@@ -3,6 +3,7 @@ package com.github.mikan.workout.home.presentation
 import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.github.mikan.workout.home.domain.ClearTodayTrainingMenuUseCase
 import com.github.mikan.workout.home.domain.CompleteTrainingUseCase
 import com.github.mikan.workout.home.domain.GetTodayTrainingMenuUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -23,6 +24,7 @@ import kotlin.time.ExperimentalTime
 class HomeViewModel @Inject constructor(
     getTodayTrainingMenuUseCase: GetTodayTrainingMenuUseCase,
     private val completeTrainingUseCase: CompleteTrainingUseCase,
+    private val clearTodayTrainingMenuUseCase: ClearTodayTrainingMenuUseCase,
 ) : ViewModel() {
     @OptIn(ExperimentalTime::class)
     private val today = Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault())
@@ -61,19 +63,20 @@ class HomeViewModel @Inject constructor(
     fun onUiAction(action: HomeUiAction) {
         Log.d("HomeViewModel", "onUiAction: $action")
         when (action) {
-            is HomeUiAction.FailTraining -> {
-//                completeTrainingUseCase(action.item)
+            HomeUiState.Finish.UiAction.Reset -> {
+                viewModelScope.launch {
+                    clearTodayTrainingMenuUseCase()
+                }
             }
 
-            is HomeUiAction.SuccessTraining -> {
-//                completeTrainingUseCase(action.item)
-            }
-
-            is HomeUiAction.CompleteTraining -> {
+            is HomeUiState.Success.UiAction.CompleteTraining -> {
                 viewModelScope.launch {
                     completeTrainingUseCase(action.item)
                 }
             }
+
+            is HomeUiState.Success.UiAction.FailTraining -> {}
+            is HomeUiState.Success.UiAction.SuccessTraining -> {}
         }
     }
 }
