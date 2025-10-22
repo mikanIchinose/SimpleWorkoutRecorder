@@ -1,5 +1,6 @@
 package com.github.mikan.workout.home.presentation
 
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -40,6 +41,7 @@ import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -59,8 +61,10 @@ import com.github.mikan.workout.R
 import com.github.mikan.workout.data.sampleTrainingMenuItems
 import com.github.mikan.workout.domain.TodayTrainingMenu
 import com.github.mikan.workout.domain.TrainingMenuItem
+import com.github.mikan.workout.ui.Timer
 import com.github.mikan.workout.ui.theme.SimpleWorkoutRecorderTheme
 import kotlinx.coroutines.delay
+import kotlin.time.Duration.Companion.minutes
 import kotlin.uuid.ExperimentalUuidApi
 
 @Composable
@@ -104,7 +108,7 @@ fun HomeScreen(
                 }
 
                 is HomeUiState.Success -> {
-                    TrainingList(
+                    SuccessContent(
                         uiState = uiState,
                         onUiAction = onUiAction,
                     )
@@ -122,11 +126,54 @@ fun HomeScreen(
     }
 }
 
+@Composable
+fun SuccessContent(
+    uiState: HomeUiState.Success,
+    onUiAction: (HomeUiState.Success.UiAction) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    var isVisibleTimer by remember { mutableStateOf(false) }
+    var duration by remember { mutableStateOf(0.minutes) }
+    Box(modifier.fillMaxSize()) {
+        TrainingList(
+            trainingMenuItems = uiState.menu.items,
+            onSuccess = {
+                onUiAction(HomeUiState.Success.UiAction.SuccessTraining(it))
+                duration = it.interval.minutes
+                isVisibleTimer = true
+            },
+            onFailure = {
+                onUiAction(HomeUiState.Success.UiAction.FailTraining(it))
+                duration = it.interval.minutes
+                isVisibleTimer = true
+            },
+            onComplete = {
+                onUiAction(HomeUiState.Success.UiAction.CompleteTraining(it))
+                isVisibleTimer = false
+            },
+            modifier = Modifier.fillMaxSize(),
+        )
+        AnimatedVisibility(
+            visible = isVisibleTimer,
+            modifier = Modifier.align(Alignment.BottomCenter),
+        ) {
+            Timer(
+                duration = duration,
+                onFinish = {
+                    isVisibleTimer = false
+                },
+            )
+        }
+    }
+}
+
 @OptIn(ExperimentalUuidApi::class)
 @Composable
 fun TrainingList(
-    uiState: HomeUiState.Success,
-    onUiAction: (HomeUiState.Success.UiAction) -> Unit,
+    trainingMenuItems: List<TrainingMenuItem>,
+    onSuccess: (TrainingMenuItem) -> Unit,
+    onFailure: (TrainingMenuItem) -> Unit,
+    onComplete: (TrainingMenuItem) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     LazyColumn(
@@ -134,12 +181,12 @@ fun TrainingList(
         verticalArrangement = Arrangement.spacedBy(16.dp),
         modifier = modifier.fillMaxSize(),
     ) {
-        items(uiState.menu.items, { it.toString() }) { menuItem ->
+        items(trainingMenuItems, { it.toString() }) { menuItem ->
             TrainingListItem(
                 item = menuItem,
-                onSuccess = { onUiAction(HomeUiState.Success.UiAction.SuccessTraining(it)) },
-                onFailure = { onUiAction(HomeUiState.Success.UiAction.FailTraining(it)) },
-                onComplete = { onUiAction(HomeUiState.Success.UiAction.CompleteTraining(it)) },
+                onSuccess = onSuccess,
+                onFailure = onFailure,
+                onComplete = onComplete,
                 modifier = Modifier.animateItem(
                     placementSpec = tween(
                         delayMillis = 400,
