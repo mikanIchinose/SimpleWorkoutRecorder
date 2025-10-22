@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CenterAlignedTopAppBar
@@ -119,7 +120,9 @@ fun HomeScreen(
                 }
 
                 is HomeUiState.Finish -> {
-                    FinishScreen()
+                    FinishScreen(
+                        onUiAction = onUiAction,
+                    )
                 }
             }
         }
@@ -373,16 +376,29 @@ enum class CheckType {
 }
 
 @Composable
-fun FinishScreen(modifier: Modifier = Modifier) {
+fun FinishScreen(
+    onUiAction: (HomeUiState.Finish.UiAction) -> Unit,
+    modifier: Modifier = Modifier
+) {
     Box(
         contentAlignment = Alignment.Center,
         modifier = modifier.fillMaxSize(),
     ) {
-        Text(
-            text = "お疲れ様でした！",
-            fontSize = 24.sp,
-            fontWeight = FontWeight.Bold,
-        )
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(16.dp),
+        ) {
+            Text(
+                text = "お疲れ様でした！",
+                fontSize = 24.sp,
+                fontWeight = FontWeight.Bold,
+            )
+            Button({
+                onUiAction(HomeUiState.Finish.UiAction.Reset)
+            }) {
+                Text(text = "リセット")
+            }
+        }
     }
 }
 
@@ -420,6 +436,22 @@ private fun HomeScreenPreview_Success() {
                     month = 1,
                     day = 1,
                     menu = TodayTrainingMenu(sampleTrainingMenuItems),
+                ),
+                onUiAction = { },
+            )
+        }
+    }
+}
+
+@Preview
+@Composable
+private fun HomeScreenPreview_Finish() {
+    SimpleWorkoutRecorderTheme {
+        Surface {
+            HomeScreen(
+                uiState = HomeUiState.Finish(
+                    month = 1,
+                    day = 1,
                 ),
                 onUiAction = { },
             )
