@@ -1,5 +1,6 @@
 package com.github.mikan.workout.data
 
+import androidx.datastore.core.DataStore
 import com.github.mikan.workout.domain.TodayTrainingMenu
 import com.github.mikan.workout.domain.Training
 import com.github.mikan.workout.domain.TrainingMenuItem
@@ -11,31 +12,30 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.flow
-import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.flow.map
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlin.uuid.ExperimentalUuidApi
 
 @Singleton
-internal class TrainingRepositoryImpl @Inject constructor() : TrainingRepository {
+internal class TrainingRepositoryImpl @Inject constructor(
+    private val todayTrainingMenuStore: DataStore<TodayTrainingMenuPreferences>,
+) : TrainingRepository {
+    // TODO replace Room
     private val _recordFlow = MutableStateFlow<List<TrainingRecord>>(sampleTrainingRecords)
     override val recordFlow: Flow<List<TrainingRecord>> = flow {
         emitAll(_recordFlow)
     }
-    private val _todayMenuFlow = MutableStateFlow(
-        TodayTrainingMenu(
-            items = sampleTrainingMenuItems,
-        ),
-    )
-    override val todayMenuFlow: Flow<TodayTrainingMenu> = flow {
-        emitAll(_todayMenuFlow)
-    }
+
+    override val todayMenuFlow: Flow<TodayTrainingMenu> =
+        todayTrainingMenuStore.data.map { it.toDomainModel() }
 
     @OptIn(ExperimentalUuidApi::class)
-    override fun completeTraining(item: TrainingMenuItem) {
-        _todayMenuFlow.update { currentValue ->
-            val itemsWithoutCompletedItem = currentValue.items.filterNot { it == item }
-            TodayTrainingMenu(items = itemsWithoutCompletedItem)
+    override suspend fun completeTraining(item: TrainingMenuItem) {
+        todayTrainingMenuStore.updateData { preferences ->
+            val index =
+                preferences.itemsList.indexOfFirst { it.training.name == item.toDataModel().training.name }
+            preferences.toBuilder().removeItems(index).build()
         }
     }
 }
@@ -51,7 +51,6 @@ internal val sampleTrainingMenuItems = listOf(
         reps = 10,
         interval = 3,
         weight = 11f,
-        successCount = 0,
     ),
     TrainingMenuItem(
         training = Training(
@@ -62,7 +61,6 @@ internal val sampleTrainingMenuItems = listOf(
         reps = 10,
         interval = 3,
         weight = 16f,
-        successCount = 0,
     ),
     TrainingMenuItem(
         training = Training(
@@ -73,7 +71,6 @@ internal val sampleTrainingMenuItems = listOf(
         reps = 10,
         interval = 3,
         weight = 18f,
-        successCount = 0,
     ),
     TrainingMenuItem(
         training = Training(
@@ -84,7 +81,6 @@ internal val sampleTrainingMenuItems = listOf(
         reps = 10,
         interval = 3,
         weight = null,
-        successCount = 0,
     ),
     TrainingMenuItem(
         training = Training(
@@ -95,7 +91,6 @@ internal val sampleTrainingMenuItems = listOf(
         reps = 10,
         interval = 1,
         weight = 7f,
-        successCount = 0,
     ),
     TrainingMenuItem(
         training = Training(
@@ -106,6 +101,5 @@ internal val sampleTrainingMenuItems = listOf(
         reps = 10,
         interval = 2,
         weight = null,
-        successCount = 0,
     ),
 )

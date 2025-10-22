@@ -9,5 +9,4 @@ data class TrainingMenuItem(
     val reps: Int,
     val interval: Int,
     val weight: Float?,
-    val successCount: Int,
 )

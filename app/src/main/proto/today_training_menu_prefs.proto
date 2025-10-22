@@ -1,0 +1,26 @@
+syntax = "proto3";
+
+option java_package = "com.github.mikan.workout.data";
+option java_multiple_files = true;
+
+message TodayTrainingMenuPreferences {
+  repeated TrainingMenuItemData items = 1;
+}
+
+message TrainingMenuItemData {
+  TrainingData training = 1;
+  int32 sets = 2;
+  int32 reps = 3;
+  int32 interval = 4;
+  optional float weight = 5;
+}
+
+message TrainingData {
+  string name = 1;
+  TrainingTypeData type = 2;
+}
+
+enum TrainingTypeData {
+  TRAINING_TYPE_ISOLATION = 0;
+  TRAINING_TYPE_COMPOUND = 1;
+}

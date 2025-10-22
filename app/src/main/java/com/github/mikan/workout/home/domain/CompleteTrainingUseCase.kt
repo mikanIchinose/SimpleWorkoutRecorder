@@ -7,7 +7,7 @@ import javax.inject.Inject
 class CompleteTrainingUseCase @Inject constructor(
     private val repository: TrainingRepository,
 ) {
-    operator fun invoke(item: TrainingMenuItem) {
+    suspend operator fun invoke(item: TrainingMenuItem) {
         repository.completeTraining(item)
     }
 }
