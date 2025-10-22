@@ -7,9 +7,11 @@ import com.google.protobuf.InvalidProtocolBufferException
 import java.io.InputStream
 import java.io.OutputStream
 
+internal val defaultTodayTrainingMenu = TodayTrainingMenu(sampleTrainingMenuItems).toDataModel()
+
 object TodayTrainingMenuPreferencesSerializer : Serializer<TodayTrainingMenuPreferences> {
-    override val defaultValue: TodayTrainingMenuPreferences =
-        TodayTrainingMenu(sampleTrainingMenuItems).toDataModel()
+    override val defaultValue: TodayTrainingMenuPreferences = defaultTodayTrainingMenu
+
 
     override suspend fun readFrom(input: InputStream): TodayTrainingMenuPreferences {
         try {

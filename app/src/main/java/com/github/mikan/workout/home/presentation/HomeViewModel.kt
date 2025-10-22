@@ -3,9 +3,9 @@ package com.github.mikan.workout.home.presentation
 import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.github.mikan.workout.home.domain.ClearTodayTrainingMenuUseCase
 import com.github.mikan.workout.home.domain.CompleteTrainingUseCase
 import com.github.mikan.workout.home.domain.GetTodayTrainingMenuUseCase
+import com.github.mikan.workout.home.domain.ResetTodayTrainingMenuUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -24,7 +24,7 @@ import kotlin.time.ExperimentalTime
 class HomeViewModel @Inject constructor(
     getTodayTrainingMenuUseCase: GetTodayTrainingMenuUseCase,
     private val completeTrainingUseCase: CompleteTrainingUseCase,
-    private val clearTodayTrainingMenuUseCase: ClearTodayTrainingMenuUseCase,
+    private val resetTodayTrainingMenuUseCase: ResetTodayTrainingMenuUseCase,
 ) : ViewModel() {
     @OptIn(ExperimentalTime::class)
     private val today = Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault())
@@ -65,7 +65,7 @@ class HomeViewModel @Inject constructor(
         when (action) {
             HomeUiState.Finish.UiAction.Reset -> {
                 viewModelScope.launch {
-                    clearTodayTrainingMenuUseCase()
+                    resetTodayTrainingMenuUseCase()
                 }
             }
 

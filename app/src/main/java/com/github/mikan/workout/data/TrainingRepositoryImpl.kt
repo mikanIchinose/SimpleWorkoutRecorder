@@ -33,18 +33,17 @@ internal class TrainingRepositoryImpl @Inject constructor(
     @OptIn(ExperimentalUuidApi::class)
     override suspend fun completeTraining(item: TrainingMenuItem) {
         todayTrainingMenuStore.updateData { preferences ->
-            preferences.toBuilder().clear().build()
-        }
-        todayTrainingMenuStore.updateData { preferences ->
             val index =
                 preferences.itemsList.indexOfFirst { it.training.name == item.toDataModel().training.name }
             preferences.toBuilder().removeItems(index).build()
         }
     }
 
-    override suspend fun clearTodayTrainingMenu() {
+    override suspend fun resetTodayTrainingMenu() {
         todayTrainingMenuStore.updateData { preferences ->
-            preferences.toBuilder().clear().build()
+            preferences.toBuilder()
+                .addAllItems(defaultTodayTrainingMenu.itemsList)
+                .build()
         }
     }
 }
