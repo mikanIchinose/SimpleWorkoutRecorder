@@ -58,7 +58,7 @@ internal val sampleTrainingMenuItems = listOf(
         sets = 3,
         reps = 10,
         interval = 3,
-        weight = 11f,
+        weight = 13f,
     ),
     TrainingMenuItem(
         training = Training(
@@ -78,7 +78,7 @@ internal val sampleTrainingMenuItems = listOf(
         sets = 2,
         reps = 10,
         interval = 3,
-        weight = 18f,
+        weight = 20f,
     ),
     TrainingMenuItem(
         training = Training(
@@ -98,7 +98,7 @@ internal val sampleTrainingMenuItems = listOf(
         sets = 3,
         reps = 10,
         interval = 1,
-        weight = 7f,
+        weight = 9f,
     ),
     TrainingMenuItem(
         training = Training(
