@@ -63,6 +63,7 @@ import com.github.mikan.workout.data.sampleTrainingMenuItems
 import com.github.mikan.workout.domain.TodayTrainingMenu
 import com.github.mikan.workout.domain.TrainingMenuItem
 import com.github.mikan.workout.ui.Timer
+import com.github.mikan.workout.ui.rememberRingtoneState
 import com.github.mikan.workout.ui.theme.SimpleWorkoutRecorderTheme
 import kotlinx.coroutines.delay
 import kotlin.time.Duration.Companion.minutes
@@ -137,6 +138,8 @@ fun SuccessContent(
 ) {
     var isVisibleTimer by remember { mutableStateOf(false) }
     var duration by remember { mutableStateOf(0.minutes) }
+    val ringtoneState = rememberRingtoneState()
+
     Box(modifier.fillMaxSize()) {
         TrainingList(
             trainingMenuItems = uiState.menu.items,
@@ -158,14 +161,36 @@ fun SuccessContent(
         )
         AnimatedVisibility(
             visible = isVisibleTimer,
-            modifier = Modifier.align(Alignment.BottomCenter),
+            modifier = Modifier
+                .align(Alignment.TopCenter)
+                .padding(bottom = 16.dp),
         ) {
-            Timer(
-                duration = duration,
-                onFinish = {
-                    isVisibleTimer = false
-                },
-            )
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(16.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Timer(
+                    duration = duration,
+                    onFinish = {
+                        ringtoneState.play()
+                    },
+                )
+                AnimatedVisibility(ringtoneState.isPlaying) {
+                    Button(
+                        onClick = {
+                            isVisibleTimer = false
+                            ringtoneState.stop()
+                        },
+                        modifier = Modifier.size(100.dp)
+                    ) {
+                        Icon(
+                            painter = painterResource(R.drawable.pause_circle),
+                            contentDescription = null,
+                            modifier = Modifier.size(50.dp)
+                        )
+                    }
+                }
+            }
         }
     }
 }
