@@ -1,5 +1,6 @@
 plugins {
     id("workout.convention.android.application")
+    id("workout.convention.kotlinx.serialization")
 }
 
 android {

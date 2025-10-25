@@ -18,5 +18,9 @@ gradlePlugin {
             id = "workout.convention.android.library"
             implementationClass = "com.github.mikan.workout.convention.AndroidLibraryPlugin"
         }
+        register("kotlinxSerialization") {
+            id = "workout.convention.kotlinx.serialization"
+            implementationClass = "com.github.mikan.workout.convention.KotlinxSerializationPlugin"
+        }
     }
 }

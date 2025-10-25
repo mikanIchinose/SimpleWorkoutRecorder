@@ -7,11 +7,14 @@ import com.github.mikan.workout.buildlogic.configureDataStore
 import com.github.mikan.workout.buildlogic.configureInstrumentationTest
 import com.github.mikan.workout.buildlogic.configureUnitTest
 import com.github.mikan.workout.dsl.alias
+import com.github.mikan.workout.dsl.implementation
+import com.github.mikan.workout.dsl.library
 import com.github.mikan.workout.dsl.libs
 import com.github.mikan.workout.dsl.plugin
 import com.github.mikan.workout.dsl.plugins
 import org.gradle.api.Plugin
 import org.gradle.api.Project
+import org.gradle.kotlin.dsl.dependencies
 
 @Suppress("unused")
 class AndroidApplicationPlugin : Plugin<Project> {
@@ -28,6 +31,10 @@ class AndroidApplicationPlugin : Plugin<Project> {
             configureUnitTest()
             configureInstrumentationTest()
             configureDataStore()
+
+            dependencies {
+                implementation(libs.library("kotlinxCollectionsImmutable"))
+            }
         }
     }
 }
