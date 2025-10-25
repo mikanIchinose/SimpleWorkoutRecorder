@@ -4,8 +4,6 @@ import android.content.Context
 import androidx.datastore.core.DataStore
 import androidx.datastore.dataStore
 import com.github.mikan.workout.data.KotlinxSerializationSerializer
-import com.github.mikan.workout.data.TodayTrainingMenuPreferences
-import com.github.mikan.workout.data.TodayTrainingMenuPreferencesSerializer
 import com.github.mikan.workout.data.TrainingRepositoryImpl
 import com.github.mikan.workout.data.sampleTrainingMenuItems
 import com.github.mikan.workout.domain.TodayTrainingMenu
@@ -28,11 +26,6 @@ internal abstract class DataModule {
     ): TrainingRepository
 }
 
-private val Context.todayTrainingMenuPreferencesStore: DataStore<TodayTrainingMenuPreferences> by dataStore(
-    fileName = "today_training_menu_prefs.pb",
-    serializer = TodayTrainingMenuPreferencesSerializer,
-)
-
 private val Context.todayTrainingMenuStore: DataStore<TodayTrainingMenu> by dataStore(
     fileName = "today_training_menu.json",
     serializer = KotlinxSerializationSerializer(
@@ -50,11 +43,4 @@ internal object DataSourceModule {
         @ApplicationContext context: Context,
     ): DataStore<TodayTrainingMenu> =
         context.todayTrainingMenuStore
-
-    @Provides
-    @Singleton
-    fun provideTodayTrainingMenuPreferencesStore(
-        @ApplicationContext context: Context
-    ): DataStore<TodayTrainingMenuPreferences> =
-        context.todayTrainingMenuPreferencesStore
 }
