@@ -3,9 +3,12 @@ package com.github.mikan.workout.di
 import android.content.Context
 import androidx.datastore.core.DataStore
 import androidx.datastore.dataStore
+import com.github.mikan.workout.data.KotlinxSerializationSerializer
 import com.github.mikan.workout.data.TodayTrainingMenuPreferences
 import com.github.mikan.workout.data.TodayTrainingMenuPreferencesSerializer
 import com.github.mikan.workout.data.TrainingRepositoryImpl
+import com.github.mikan.workout.data.sampleTrainingMenuItems
+import com.github.mikan.workout.domain.TodayTrainingMenu
 import com.github.mikan.workout.domain.TrainingRepository
 import dagger.Binds
 import dagger.Module
@@ -13,6 +16,7 @@ import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
+import kotlinx.serialization.json.Json
 import javax.inject.Singleton
 
 @Module
@@ -24,16 +28,29 @@ internal abstract class DataModule {
     ): TrainingRepository
 }
 
-private const val TODAY_TRAINING_MENU_PREFERENCES_NAME = "today_training_menu_preferences_name"
-private const val DATA_STORE_FILE_NAME = "today_training_menu_prefs.pb"
 private val Context.todayTrainingMenuPreferencesStore: DataStore<TodayTrainingMenuPreferences> by dataStore(
-    fileName = TODAY_TRAINING_MENU_PREFERENCES_NAME,
+    fileName = "today_training_menu_prefs.pb",
     serializer = TodayTrainingMenuPreferencesSerializer,
+)
+
+private val Context.todayTrainingMenuStore: DataStore<TodayTrainingMenu> by dataStore(
+    fileName = "today_training_menu.json",
+    serializer = KotlinxSerializationSerializer(
+        defaultValue = TodayTrainingMenu(sampleTrainingMenuItems),
+        json = Json,
+    ),
 )
 
 @Module
 @InstallIn(SingletonComponent::class)
 internal object DataSourceModule {
+    @Provides
+    @Singleton
+    fun provideTodayTrainingMenuStore(
+        @ApplicationContext context: Context,
+    ): DataStore<TodayTrainingMenu> =
+        context.todayTrainingMenuStore
+
     @Provides
     @Singleton
     fun provideTodayTrainingMenuPreferencesStore(

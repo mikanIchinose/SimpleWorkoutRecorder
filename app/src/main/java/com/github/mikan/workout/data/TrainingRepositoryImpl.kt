@@ -8,18 +8,19 @@ import com.github.mikan.workout.domain.TrainingRecord
 import com.github.mikan.workout.domain.TrainingRepository
 import com.github.mikan.workout.domain.TrainingType
 import com.github.mikan.workout.domain.sampleTrainingRecords
+import kotlinx.collections.immutable.mutate
+import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.flow
-import kotlinx.coroutines.flow.map
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlin.uuid.ExperimentalUuidApi
 
 @Singleton
 internal class TrainingRepositoryImpl @Inject constructor(
-    private val todayTrainingMenuStore: DataStore<TodayTrainingMenuPreferences>,
+    private val todayTrainingMenuStore: DataStore<TodayTrainingMenu>,
 ) : TrainingRepository {
     // TODO replace Room
     private val _recordFlow = MutableStateFlow<List<TrainingRecord>>(sampleTrainingRecords)
@@ -28,28 +29,24 @@ internal class TrainingRepositoryImpl @Inject constructor(
     }
 
     override val todayMenuFlow: Flow<TodayTrainingMenu> =
-        todayTrainingMenuStore.data.map { it.toDomainModel() }
+        todayTrainingMenuStore.data
 
     @OptIn(ExperimentalUuidApi::class)
     override suspend fun completeTraining(item: TrainingMenuItem) {
-        todayTrainingMenuStore.updateData { preferences ->
-            val index =
-                preferences.itemsList.indexOfFirst { it.training.name == item.toDataModel().training.name }
-            preferences.toBuilder().removeItems(index).build()
+        todayTrainingMenuStore.updateData { data ->
+            data.copy(items = data.items.mutate { it.remove(item) })
         }
     }
 
     override suspend fun resetTodayTrainingMenu() {
-        todayTrainingMenuStore.updateData { preferences ->
-            preferences.toBuilder()
-                .addAllItems(defaultTodayTrainingMenu.itemsList)
-                .build()
+        todayTrainingMenuStore.updateData { data ->
+            data.copy(items = sampleTrainingMenuItems)
         }
     }
 }
 
 @OptIn(ExperimentalUuidApi::class)
-internal val sampleTrainingMenuItems = listOf(
+internal val sampleTrainingMenuItems = persistentListOf(
     TrainingMenuItem(
         training = Training(
             name = "スクワット",

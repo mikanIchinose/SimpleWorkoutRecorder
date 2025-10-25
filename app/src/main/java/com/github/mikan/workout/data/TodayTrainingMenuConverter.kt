@@ -4,10 +4,11 @@ import com.github.mikan.workout.domain.TodayTrainingMenu
 import com.github.mikan.workout.domain.Training
 import com.github.mikan.workout.domain.TrainingMenuItem
 import com.github.mikan.workout.domain.TrainingType
+import kotlinx.collections.immutable.toPersistentList
 
 internal fun TodayTrainingMenuPreferences.toDomainModel(): TodayTrainingMenu =
     TodayTrainingMenu(
-        items = itemsList.map { it.toDomainModel() }
+        items = itemsList.map { it.toDomainModel() }.toPersistentList()
     )
 
 private fun TrainingMenuItemData.toDomainModel(): TrainingMenuItem =
