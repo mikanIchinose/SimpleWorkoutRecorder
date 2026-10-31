@@ -1140,7 +1140,9 @@
               "name": "top",
               "width": "fill_container",
               "padding": [
+                0,
                 8,
+                0,
                 20
               ],
               "justifyContent": "space_between",
@@ -1152,7 +1154,7 @@
                   "ref": "BK4zO",
                   "name": "chip",
                   "x": 20,
-                  "y": 9.5,
+                  "y": 6.5,
                   "width": "fit_content",
                   "height": "fit_content",
                   "descendants": {
@@ -1168,56 +1170,87 @@
                 },
                 {
                   "type": "frame",
-                  "id": "yxVcG",
-                  "name": "today",
-                  "fill": "$raised",
-                  "cornerRadius": 999,
+                  "id": "jVXLk",
+                  "name": "right",
                   "gap": 4,
-                  "padding": [
-                    8,
-                    14
-                  ],
                   "alignItems": "center",
                   "children": [
                     {
-                      "type": "text",
-                      "id": "UQbIn",
-                      "name": "hbb1",
-                      "fill": "$fg",
-                      "content": "今日",
-                      "fontFamily": "$font-body",
-                      "fontSize": 13,
-                      "fontWeight": "700"
+                      "type": "frame",
+                      "id": "yxVcG",
+                      "name": "today",
+                      "fill": "$raised",
+                      "cornerRadius": 999,
+                      "gap": 4,
+                      "padding": [
+                        8,
+                        14
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "UQbIn",
+                          "name": "hbb1",
+                          "fill": "$fg",
+                          "content": "今日",
+                          "fontFamily": "$font-body",
+                          "fontSize": 13,
+                          "fontWeight": "700"
+                        },
+                        {
+                          "type": "text",
+                          "id": "Bh021",
+                          "name": "count",
+                          "fill": "$hit",
+                          "content": "3",
+                          "fontFamily": "$font-num",
+                          "fontSize": 18,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "text",
+                          "id": "UKpzO",
+                          "name": "hbb3",
+                          "fill": "$fg",
+                          "content": "セット",
+                          "fontFamily": "$font-body",
+                          "fontSize": 13,
+                          "fontWeight": "700"
+                        },
+                        {
+                          "type": "icon_font",
+                          "id": "RKUF3",
+                          "name": "hbbi",
+                          "width": 18,
+                          "height": 18,
+                          "iconFontName": "chevron_right",
+                          "iconFontFamily": "Material Symbols Rounded",
+                          "fill": "$muted"
+                        }
+                      ]
                     },
                     {
-                      "type": "text",
-                      "id": "Bh021",
-                      "name": "count",
-                      "fill": "$hit",
-                      "content": "3",
-                      "fontFamily": "$font-num",
-                      "fontSize": 18,
-                      "fontWeight": "600"
-                    },
-                    {
-                      "type": "text",
-                      "id": "UKpzO",
-                      "name": "hbb3",
-                      "fill": "$fg",
-                      "content": "セット",
-                      "fontFamily": "$font-body",
-                      "fontSize": 13,
-                      "fontWeight": "700"
-                    },
-                    {
-                      "type": "icon_font",
-                      "id": "RKUF3",
-                      "name": "hbbi",
-                      "width": 18,
-                      "height": 18,
-                      "iconFontName": "chevron_right",
-                      "iconFontFamily": "Material Symbols Rounded",
-                      "fill": "$muted"
+                      "type": "frame",
+                      "id": "6jszM",
+                      "name": "settings",
+                      "context": "設定画面を開く",
+                      "width": 48,
+                      "height": 48,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon_font",
+                          "id": "yhcMY",
+                          "name": "gearIcon",
+                          "width": 24,
+                          "height": 24,
+                          "iconFontName": "settings",
+                          "iconFontFamily": "Material Symbols Rounded",
+                          "fill": "$muted"
+                        }
+                      ]
                     }
                   ]
                 }
@@ -1238,7 +1271,7 @@
                   "ref": "xnHsF",
                   "name": "figure",
                   "x": 98,
-                  "y": 77.39999999999998
+                  "y": 80.39999999999998
                 }
               ]
             },
@@ -1380,7 +1413,7 @@
             "94qG3": {
               "width": "fit_content",
               "height": "fit_content",
-              "y": 9.5
+              "y": 6.5
             },
             "94qG3/hOrnB": {
               "x": 12,
@@ -1390,35 +1423,30 @@
               "x": 34,
               "y": 8
             },
-            "yxVcG": {
+            "jVXLk": {
+              "x": 219,
+              "y": 0,
               "width": "fit_content",
-              "height": "fit_content",
-              "x": 259,
-              "y": 8
+              "height": "fit_content"
             },
-            "UQbIn": {
-              "x": 14,
-              "y": 9.5
+            "yxVcG": {
+              "x": 0,
+              "y": 5
             },
-            "Bh021": {
-              "x": 45,
-              "y": 8
+            "6jszM": {
+              "x": 137
             },
-            "UKpzO": {
-              "x": 57,
-              "y": 9.5
-            },
-            "RKUF3": {
-              "x": 101,
-              "y": 10
+            "yhcMY": {
+              "x": 12,
+              "y": 12
             },
             "oz6Tn": {
               "width": "fill_container",
               "height": "fill_container",
-              "y": 90
+              "y": 84
             },
             "cPcGs": {
-              "y": 77.39999999999998
+              "y": 80.39999999999998
             },
             "lJJtv": {
               "width": "fill_container",
@@ -1510,7 +1538,7 @@
               "fill": "$warn-bg",
               "width": "fit_content",
               "height": "fit_content",
-              "y": 9.5
+              "y": 6.5
             },
             "94qG3/hOrnB": {
               "iconFontName": "cloud_upload",
@@ -1524,32 +1552,27 @@
               "x": 34,
               "y": 8
             },
-            "yxVcG": {
+            "jVXLk": {
+              "x": 219,
+              "y": 0,
               "width": "fit_content",
-              "height": "fit_content",
-              "x": 259,
-              "y": 8
+              "height": "fit_content"
             },
-            "UQbIn": {
-              "x": 14,
-              "y": 9.5
+            "yxVcG": {
+              "x": 0,
+              "y": 5
             },
-            "Bh021": {
-              "x": 45,
-              "y": 8
+            "6jszM": {
+              "x": 137
             },
-            "UKpzO": {
-              "x": 57,
-              "y": 9.5
-            },
-            "RKUF3": {
-              "x": 101,
-              "y": 10
+            "yhcMY": {
+              "x": 12,
+              "y": 12
             },
             "oz6Tn": {
               "width": "fill_container",
               "height": "fill_container",
-              "y": 90,
+              "y": 84,
               "children": [
                 {
                   "id": "lFXsQ",
@@ -1557,7 +1580,7 @@
                   "ref": "Cx7Bq",
                   "name": "figure",
                   "x": 98,
-                  "y": 77.39999999999998
+                  "y": 80.39999999999998
                 }
               ]
             },
@@ -1668,7 +1691,7 @@
             "94qG3": {
               "width": "fit_content",
               "height": "fit_content",
-              "y": 9.5
+              "y": 6.5
             },
             "94qG3/hOrnB": {
               "x": 12,
@@ -1678,35 +1701,30 @@
               "x": 34,
               "y": 8
             },
-            "yxVcG": {
+            "jVXLk": {
+              "x": 219,
+              "y": 0,
               "width": "fit_content",
-              "height": "fit_content",
-              "x": 259,
-              "y": 8
+              "height": "fit_content"
             },
-            "UQbIn": {
-              "x": 14,
-              "y": 9.5
+            "yxVcG": {
+              "x": 0,
+              "y": 5
             },
-            "Bh021": {
-              "x": 45,
-              "y": 8
+            "6jszM": {
+              "x": 137
             },
-            "UKpzO": {
-              "x": 57,
-              "y": 9.5
-            },
-            "RKUF3": {
-              "x": 101,
-              "y": 10
+            "yhcMY": {
+              "x": 12,
+              "y": 12
             },
             "oz6Tn": {
               "width": "fill_container",
               "height": "fill_container",
-              "y": 90
+              "y": 84
             },
             "cPcGs": {
-              "y": 77.39999999999998
+              "y": 80.39999999999998
             },
             "cPcGs/FklcA": {
               "fill": "$hit"
@@ -1986,7 +2004,7 @@
             "94qG3": {
               "width": "fit_content",
               "height": "fit_content",
-              "y": 9.5
+              "y": 6.5
             },
             "94qG3/hOrnB": {
               "x": 12,
@@ -1996,35 +2014,30 @@
               "x": 34,
               "y": 8
             },
-            "yxVcG": {
+            "jVXLk": {
+              "x": 219,
+              "y": 0,
               "width": "fit_content",
-              "height": "fit_content",
-              "x": 259,
-              "y": 8
+              "height": "fit_content"
             },
-            "UQbIn": {
-              "x": 14,
-              "y": 9.5
+            "yxVcG": {
+              "x": 0,
+              "y": 5
             },
-            "Bh021": {
-              "x": 45,
-              "y": 8
+            "6jszM": {
+              "x": 137
             },
-            "UKpzO": {
-              "x": 57,
-              "y": 9.5
-            },
-            "RKUF3": {
-              "x": 101,
-              "y": 10
+            "yhcMY": {
+              "x": 12,
+              "y": 12
             },
             "oz6Tn": {
               "width": "fill_container",
               "height": "fill_container",
-              "y": 90
+              "y": 84
             },
             "cPcGs": {
-              "y": 77.39999999999998
+              "y": 80.39999999999998
             },
             "cPcGs/FklcA": {
               "fill": "$hit"
@@ -6820,6 +6833,949 @@
           "ref": "2ddrM",
           "x": 0,
           "y": 0
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "riIVM",
+      "x": 472,
+      "y": 1954,
+      "name": "10 設定(ログイン済み)",
+      "theme": {
+        "mode": "dark"
+      },
+      "clip": true,
+      "width": 412,
+      "height": 917,
+      "fill": "$bg",
+      "layout": "vertical",
+      "children": [
+        {
+          "id": "zt2U3",
+          "type": "ref",
+          "ref": "d3MLt",
+          "name": "status",
+          "width": "fill_container",
+          "descendants": {
+            "ldLyT": {
+              "x": 336
+            }
+          }
+        },
+        {
+          "type": "frame",
+          "id": "MSnXs",
+          "name": "topbar",
+          "width": "fill_container",
+          "height": 56,
+          "gap": 4,
+          "padding": [
+            0,
+            8
+          ],
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "frame",
+              "id": "HDM4A",
+              "name": "back",
+              "context": "戻る",
+              "width": 48,
+              "height": 48,
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "icon_font",
+                  "id": "fii7u",
+                  "name": "backIcon",
+                  "width": 24,
+                  "height": 24,
+                  "iconFontName": "arrow_back",
+                  "iconFontFamily": "Material Symbols Rounded",
+                  "fill": "$fg"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "MwlAz",
+              "name": "title",
+              "fill": "$fg",
+              "content": "設定",
+              "fontFamily": "$font-body",
+              "fontSize": 20,
+              "fontWeight": "700"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "QHEXU",
+          "name": "content",
+          "width": "fill_container",
+          "height": "fill_container",
+          "layout": "vertical",
+          "gap": 12,
+          "padding": [
+            8,
+            20
+          ],
+          "children": [
+            {
+              "type": "frame",
+              "id": "uAoVA",
+              "name": "account",
+              "width": "fill_container",
+              "fill": "$surface",
+              "cornerRadius": 12,
+              "layout": "vertical",
+              "gap": 12,
+              "padding": 16,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "Tdkrd",
+                  "name": "state",
+                  "width": "fill_container",
+                  "gap": 10,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon_font",
+                      "id": "xmmdU",
+                      "name": "stateIcon",
+                      "width": 24,
+                      "height": 24,
+                      "iconFontName": "cloud_done",
+                      "iconFontFamily": "Material Symbols Rounded",
+                      "fill": "$ok"
+                    },
+                    {
+                      "type": "text",
+                      "id": "U470J",
+                      "name": "stateLabel",
+                      "fill": "$fg",
+                      "content": "ログイン済み",
+                      "fontFamily": "$font-body",
+                      "fontSize": 16,
+                      "fontWeight": "700"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "tsej9",
+                  "name": "stateNote",
+                  "fill": "$muted",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "セットはスプレッドシートへ反映される",
+                  "fontFamily": "$font-body",
+                  "fontSize": 13,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "frame",
+                  "id": "fOZPf",
+                  "name": "logout",
+                  "width": "fill_container",
+                  "height": 48,
+                  "cornerRadius": 10,
+                  "stroke": {
+                    "align": "inside",
+                    "thickness": 1,
+                    "fill": "$line"
+                  },
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "MEqOG",
+                      "name": "logoutLabel",
+                      "fill": "$fg",
+                      "content": "ログアウト",
+                      "fontFamily": "$font-body",
+                      "fontSize": 15,
+                      "fontWeight": "700"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "cJLw6",
+              "name": "licenses",
+              "width": "fill_container",
+              "height": 56,
+              "fill": "$surface",
+              "cornerRadius": 12,
+              "padding": [
+                0,
+                16
+              ],
+              "justifyContent": "space_between",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "EpQpp",
+                  "name": "licLabel",
+                  "fill": "$fg",
+                  "content": "ライセンス",
+                  "fontFamily": "$font-body",
+                  "fontSize": 15,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "icon_font",
+                  "id": "JAiYu",
+                  "name": "licIcon",
+                  "width": 24,
+                  "height": 24,
+                  "iconFontName": "chevron_right",
+                  "iconFontFamily": "Material Symbols Rounded",
+                  "fill": "$muted"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "spX3q",
+              "name": "version",
+              "width": "fill_container",
+              "height": 56,
+              "fill": "$surface",
+              "cornerRadius": 12,
+              "padding": [
+                0,
+                16
+              ],
+              "justifyContent": "space_between",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "97F03",
+                  "name": "verLabel",
+                  "fill": "$fg",
+                  "content": "アプリバージョン",
+                  "fontFamily": "$font-body",
+                  "fontSize": 15,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "6jICr",
+                  "name": "verValue",
+                  "fill": "$muted",
+                  "content": "1.0",
+                  "fontFamily": "$font-num",
+                  "fontSize": 16,
+                  "fontWeight": "normal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "BCQcP",
+          "type": "ref",
+          "ref": "zKYzc",
+          "name": "gesture",
+          "width": "fill_container",
+          "y": 893,
+          "descendants": {
+            "WjSSO": {
+              "x": 152
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "IBf0h",
+      "x": 944,
+      "y": 1954,
+      "name": "10b 設定(未ログイン)",
+      "theme": {
+        "mode": "dark"
+      },
+      "clip": true,
+      "width": 412,
+      "height": 917,
+      "fill": "$bg",
+      "layout": "vertical",
+      "children": [
+        {
+          "id": "E6Bzt",
+          "type": "ref",
+          "ref": "d3MLt",
+          "name": "status",
+          "width": "fill_container",
+          "descendants": {
+            "ldLyT": {
+              "x": 336
+            }
+          }
+        },
+        {
+          "type": "frame",
+          "id": "EgYdN",
+          "name": "topbar",
+          "width": "fill_container",
+          "height": 56,
+          "gap": 4,
+          "padding": [
+            0,
+            8
+          ],
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "frame",
+              "id": "QSFij",
+              "name": "back",
+              "context": "戻る",
+              "width": 48,
+              "height": 48,
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "icon_font",
+                  "id": "cWFR3",
+                  "name": "backIcon",
+                  "width": 24,
+                  "height": 24,
+                  "iconFontName": "arrow_back",
+                  "iconFontFamily": "Material Symbols Rounded",
+                  "fill": "$fg"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "V1QO9",
+              "name": "title",
+              "fill": "$fg",
+              "content": "設定",
+              "fontFamily": "$font-body",
+              "fontSize": 20,
+              "fontWeight": "700"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "66f00",
+          "name": "content",
+          "width": "fill_container",
+          "height": "fill_container",
+          "layout": "vertical",
+          "gap": 12,
+          "padding": [
+            8,
+            20
+          ],
+          "children": [
+            {
+              "type": "frame",
+              "id": "UAoVm",
+              "name": "account",
+              "width": "fill_container",
+              "fill": "$surface",
+              "cornerRadius": 12,
+              "layout": "vertical",
+              "gap": 12,
+              "padding": 16,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "Q2li3",
+                  "name": "state",
+                  "width": "fill_container",
+                  "gap": 10,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon_font",
+                      "id": "0LERi",
+                      "name": "stateIcon",
+                      "width": 24,
+                      "height": 24,
+                      "iconFontName": "cloud_off",
+                      "iconFontFamily": "Material Symbols Rounded",
+                      "fill": "$warn"
+                    },
+                    {
+                      "type": "text",
+                      "id": "XVpYU",
+                      "name": "stateLabel",
+                      "fill": "$fg",
+                      "content": "未ログイン",
+                      "fontFamily": "$font-body",
+                      "fontSize": 16,
+                      "fontWeight": "700"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "miCqB",
+                  "name": "stateNote",
+                  "fill": "$muted",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "セットは端末に溜まり、ログインするとシートへ反映される",
+                  "fontFamily": "$font-body",
+                  "fontSize": 13,
+                  "fontWeight": "normal"
+                },
+                {
+                  "id": "ls1sx",
+                  "type": "ref",
+                  "ref": "oWfaG",
+                  "name": "login",
+                  "width": "fill_container",
+                  "x": 16,
+                  "y": 102,
+                  "descendants": {
+                    "BAx1r": {
+                      "content": "Google でログイン",
+                      "x": 99
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "yuGzp",
+              "name": "licenses",
+              "width": "fill_container",
+              "height": 56,
+              "fill": "$surface",
+              "cornerRadius": 12,
+              "padding": [
+                0,
+                16
+              ],
+              "justifyContent": "space_between",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "hcM7a",
+                  "name": "licLabel",
+                  "fill": "$fg",
+                  "content": "ライセンス",
+                  "fontFamily": "$font-body",
+                  "fontSize": 15,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "icon_font",
+                  "id": "sQ2km",
+                  "name": "licIcon",
+                  "width": 24,
+                  "height": 24,
+                  "iconFontName": "chevron_right",
+                  "iconFontFamily": "Material Symbols Rounded",
+                  "fill": "$muted"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "HJmfq",
+              "name": "version",
+              "width": "fill_container",
+              "height": 56,
+              "fill": "$surface",
+              "cornerRadius": 12,
+              "padding": [
+                0,
+                16
+              ],
+              "justifyContent": "space_between",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "ljZ2s",
+                  "name": "verLabel",
+                  "fill": "$fg",
+                  "content": "アプリバージョン",
+                  "fontFamily": "$font-body",
+                  "fontSize": 15,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "vi8Fd",
+                  "name": "verValue",
+                  "fill": "$muted",
+                  "content": "1.0",
+                  "fontFamily": "$font-num",
+                  "fontSize": 16,
+                  "fontWeight": "normal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "8I7m6",
+          "type": "ref",
+          "ref": "zKYzc",
+          "name": "gesture",
+          "width": "fill_container",
+          "y": 893,
+          "descendants": {
+            "WjSSO": {
+              "x": 152
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "IppoL",
+      "x": 1416,
+      "y": 1954,
+      "name": "11 ライセンス",
+      "theme": {
+        "mode": "dark"
+      },
+      "clip": true,
+      "width": 412,
+      "height": 917,
+      "fill": "$bg",
+      "layout": "vertical",
+      "children": [
+        {
+          "id": "HxW12",
+          "type": "ref",
+          "ref": "d3MLt",
+          "name": "status",
+          "width": "fill_container",
+          "descendants": {
+            "ldLyT": {
+              "x": 336
+            }
+          }
+        },
+        {
+          "type": "frame",
+          "id": "MNDDX",
+          "name": "topbar",
+          "width": "fill_container",
+          "height": 56,
+          "gap": 4,
+          "padding": [
+            0,
+            8
+          ],
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "frame",
+              "id": "BKOOk",
+              "name": "back",
+              "context": "戻る",
+              "width": 48,
+              "height": 48,
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "icon_font",
+                  "id": "5K6F6",
+                  "name": "backIcon",
+                  "width": 24,
+                  "height": 24,
+                  "iconFontName": "arrow_back",
+                  "iconFontFamily": "Material Symbols Rounded",
+                  "fill": "$fg"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "9SiEJ",
+              "name": "title",
+              "fill": "$fg",
+              "content": "ライセンス",
+              "fontFamily": "$font-body",
+              "fontSize": 20,
+              "fontWeight": "700"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "dGIT6",
+          "name": "list",
+          "width": "fill_container",
+          "height": "fill_container",
+          "layout": "vertical",
+          "gap": 8,
+          "padding": [
+            8,
+            20
+          ],
+          "children": [
+            {
+              "type": "text",
+              "id": "u8eJY",
+              "name": "note",
+              "fill": "$muted",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "このアプリが使っているオープンソース",
+              "fontFamily": "$font-body",
+              "fontSize": 13,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "frame",
+              "id": "xvf2z",
+              "name": "row",
+              "width": "fill_container",
+              "fill": "$surface",
+              "cornerRadius": 12,
+              "layout": "vertical",
+              "gap": 2,
+              "padding": [
+                10,
+                16
+              ],
+              "children": [
+                {
+                  "type": "text",
+                  "id": "G6bfB",
+                  "name": "name",
+                  "fill": "$fg",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "Jetpack Compose、Navigation 3、Room、WorkManager",
+                  "fontFamily": "$font-body",
+                  "fontSize": 15,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "5X844",
+                  "name": "license",
+                  "fill": "$muted",
+                  "content": "Apache License 2.0",
+                  "fontFamily": "$font-body",
+                  "fontSize": 13,
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "YE4F2",
+              "name": "row",
+              "width": "fill_container",
+              "fill": "$surface",
+              "cornerRadius": 12,
+              "layout": "vertical",
+              "gap": 2,
+              "padding": [
+                10,
+                16
+              ],
+              "children": [
+                {
+                  "type": "text",
+                  "id": "7vGZI",
+                  "name": "name",
+                  "fill": "$fg",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "Kotlin、kotlinx.coroutines",
+                  "fontFamily": "$font-body",
+                  "fontSize": 15,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "48ozq",
+                  "name": "license",
+                  "fill": "$muted",
+                  "content": "Apache License 2.0",
+                  "fontFamily": "$font-body",
+                  "fontSize": 13,
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "TgZuD",
+              "name": "row",
+              "width": "fill_container",
+              "fill": "$surface",
+              "cornerRadius": 12,
+              "layout": "vertical",
+              "gap": 2,
+              "padding": [
+                10,
+                16
+              ],
+              "children": [
+                {
+                  "type": "text",
+                  "id": "SwjlH",
+                  "name": "name",
+                  "fill": "$fg",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "Google Play services Auth",
+                  "fontFamily": "$font-body",
+                  "fontSize": 15,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "VR8RX",
+                  "name": "license",
+                  "fill": "$muted",
+                  "content": "Android SDK License",
+                  "fontFamily": "$font-body",
+                  "fontSize": 13,
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "ozpYb",
+              "name": "row",
+              "width": "fill_container",
+              "fill": "$surface",
+              "cornerRadius": 12,
+              "layout": "vertical",
+              "gap": 2,
+              "padding": [
+                10,
+                16
+              ],
+              "children": [
+                {
+                  "type": "text",
+                  "id": "kIMEb",
+                  "name": "name",
+                  "fill": "$fg",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "Zen Kaku Gothic New、Dela Gothic One、Barlow Condensed",
+                  "fontFamily": "$font-body",
+                  "fontSize": 15,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "eWXAW",
+                  "name": "license",
+                  "fill": "$muted",
+                  "content": "SIL Open Font License 1.1",
+                  "fontFamily": "$font-body",
+                  "fontSize": 13,
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "Dlx1z",
+              "name": "row",
+              "width": "fill_container",
+              "fill": "$surface",
+              "cornerRadius": 12,
+              "layout": "vertical",
+              "gap": 2,
+              "padding": [
+                10,
+                16
+              ],
+              "children": [
+                {
+                  "type": "text",
+                  "id": "kg6VA",
+                  "name": "name",
+                  "fill": "$fg",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "Material Symbols",
+                  "fontFamily": "$font-body",
+                  "fontSize": 15,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "mlnVO",
+                  "name": "license",
+                  "fill": "$muted",
+                  "content": "Apache License 2.0",
+                  "fontFamily": "$font-body",
+                  "fontSize": 13,
+                  "fontWeight": "normal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "EJl0S",
+          "type": "ref",
+          "ref": "zKYzc",
+          "name": "gesture",
+          "width": "fill_container",
+          "y": 893,
+          "descendants": {
+            "WjSSO": {
+              "x": 152
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "cca3i",
+      "x": 1888,
+      "y": 0,
+      "name": "01b ホーム(要ログイン)",
+      "theme": {
+        "mode": "dark"
+      },
+      "clip": true,
+      "width": 412,
+      "height": 917,
+      "fill": "$bg",
+      "layout": "vertical",
+      "children": [
+        {
+          "id": "aPGpy",
+          "type": "ref",
+          "ref": "fPIfd",
+          "width": "fill_container",
+          "height": "fill_container",
+          "name": "u1",
+          "x": 0,
+          "y": 0,
+          "descendants": {
+            "ktbpS": {
+              "width": "fill_container"
+            },
+            "ktbpS/ZqH9p": {
+              "x": 20,
+              "y": 9
+            },
+            "ktbpS/ldLyT": {
+              "width": "fit_content",
+              "height": "fit_content",
+              "y": 10
+            },
+            "ktbpS/bHfWj": {
+              "x": 20
+            },
+            "ktbpS/DmBbd": {
+              "x": 40
+            },
+            "cnryV": {
+              "width": "fill_container",
+              "height": "fit_content",
+              "y": 36
+            },
+            "94qG3": {
+              "width": "fit_content",
+              "height": "fit_content",
+              "y": 6.5,
+              "fill": "$warn-bg"
+            },
+            "94qG3/hOrnB": {
+              "x": 12,
+              "y": 9.5,
+              "iconFontName": "cloud_off",
+              "fill": "$warn"
+            },
+            "94qG3/G0dNh": {
+              "x": 34,
+              "y": 8,
+              "content": "要ログイン 未反映 3件",
+              "fill": "$warn"
+            },
+            "jVXLk": {
+              "x": 219,
+              "y": 0,
+              "width": "fit_content",
+              "height": "fit_content"
+            },
+            "yxVcG": {
+              "x": 0,
+              "y": 5
+            },
+            "6jszM": {
+              "x": 137
+            },
+            "yhcMY": {
+              "x": 12,
+              "y": 12
+            },
+            "oz6Tn": {
+              "width": "fill_container",
+              "height": "fill_container",
+              "y": 84
+            },
+            "cPcGs": {
+              "y": 80.39999999999998
+            },
+            "lJJtv": {
+              "width": "fill_container",
+              "height": "fit_content",
+              "y": 801
+            },
+            "7Tubk": {
+              "x": 136
+            },
+            "rmTEB": {
+              "width": "fill_container",
+              "height": "fit_content",
+              "x": 20,
+              "y": 32
+            },
+            "mYqo2": {
+              "width": "fill_container"
+            },
+            "mYqo2/Y66LE": {
+              "x": 74.5,
+              "y": 11
+            },
+            "ROskW": {
+              "width": "fill_container"
+            },
+            "ROskW/5EF5x": {
+              "x": 74.5,
+              "y": 11
+            },
+            "p2FQB": {
+              "width": "fill_container"
+            },
+            "p2FQB/WjSSO": {
+              "y": 10
+            }
+          }
         }
       ]
     }
