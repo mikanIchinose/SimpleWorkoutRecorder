@@ -146,6 +146,10 @@ def cmd_back(_):
     adb("shell", "input", "keyevent", "4")
 
 
+def cmd_swipe_back(_):
+    adb("shell", "input", "swipe", "2", "1200", "700", "1200", "400")
+
+
 def cmd_scroll(a):
     adb("shell", "input", "swipe", "540", "1600", "540", "1600" if a.px == 0 else str(1600 - a.px), "500")
 
@@ -323,6 +327,7 @@ def main():
     add("texts", cmd_texts)
     add("type", cmd_type).add_argument("text")
     add("back", cmd_back)
+    add("swipe-back", cmd_swipe_back)
     add("scroll", cmd_scroll).add_argument("px", type=int, nargs="?", default=600)
     add("proof", cmd_proof).add_argument("name")
     add("sql", cmd_sql).add_argument("query")
