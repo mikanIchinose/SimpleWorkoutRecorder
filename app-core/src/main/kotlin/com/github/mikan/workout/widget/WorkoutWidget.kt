@@ -5,16 +5,19 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.glance.GlanceId
 import androidx.glance.GlanceModifier
 import androidx.glance.Image
 import androidx.glance.ImageProvider
+import androidx.glance.LocalSize
 import androidx.glance.action.actionStartActivity
 import androidx.glance.action.clickable
 import androidx.glance.appwidget.GlanceAppWidget
 import androidx.glance.appwidget.GlanceAppWidgetReceiver
+import androidx.glance.appwidget.SizeMode
 import androidx.glance.appwidget.appWidgetBackground
 import androidx.glance.appwidget.background
 import androidx.glance.appwidget.cornerRadius
@@ -46,14 +49,25 @@ class WorkoutWidgetReceiver : GlanceAppWidgetReceiver() {
   override val glanceAppWidget = WorkoutWidget()
 }
 
+/** 実機の2、3、4セル幅(約 190、290、395dp)の間で切り替える。高さは変えられないので見ない */
+private val OneMonth = DpSize(170.dp, 50.dp)
+private val TwoMonths = DpSize(250.dp, 50.dp)
+private val ThreeMonths = DpSize(340.dp, 50.dp)
+
 class WorkoutWidget : GlanceAppWidget() {
+  override val sizeMode = SizeMode.Responsive(setOf(OneMonth, TwoMonths, ThreeMonths))
+
   override suspend fun provideGlance(context: Context, id: GlanceId) {
     val calendars = WorkoutRecorder.get(context).setCalendar()
     val initial = calendars.first()
     provideContent {
       // セッションの間は updateAll で provideGlance が走らないので、ここで流れを受ける
       val calendar by calendars.collectAsState(initial)
-      val bitmap = remember(calendar) { drawCalendar(context, calendar) }
+      val width = LocalSize.current.width
+      val count = if (width >= ThreeMonths.width) 3 else if (width >= TwoMonths.width) 2 else 1
+      val narrow = count == 1
+      val months = calendar.months().takeLast(count)
+      val bitmap = remember(calendar, count) { drawCalendar(context, calendar, months) }
       val header = calendar.header()
       Column(
         GlanceModifier.fillMaxSize()
@@ -64,17 +78,18 @@ class WorkoutWidget : GlanceAppWidget() {
           .clickable(actionStartActivity<MainActivity>()),
       ) {
         Row(GlanceModifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-          header.label?.let {
+          // 狭いと1行に収まらないので、ピルと日付で伝わる見出しを省いて文字も小さくする
+          header.label?.takeUnless { narrow }?.let {
             Text(it, style = TextStyle(color = Muted, fontSize = 13.sp))
             Spacer(GlanceModifier.width(6.dp))
           }
-          Text(header.title, GlanceModifier.defaultWeight(), style = TextStyle(color = Foreground, fontSize = 21.sp, fontWeight = FontWeight.Bold))
+          Text(header.title, GlanceModifier.defaultWeight(), style = TextStyle(color = Foreground, fontSize = if (narrow) 18.sp else 21.sp, fontWeight = FontWeight.Bold))
           header.pill?.let { Pill(it, header.done) }
         }
         Spacer(GlanceModifier.height(10.dp))
         Image(
           ImageProvider(bitmap),
-          contentDescription = "今月までの3か月のカレンダー",
+          contentDescription = if (narrow) "今月のカレンダー" else "今月までの${count}か月のカレンダー",
           GlanceModifier.fillMaxWidth().defaultWeight(),
           contentScale = ContentScale.Fit,
         )

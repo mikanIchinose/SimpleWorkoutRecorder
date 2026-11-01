@@ -12,6 +12,7 @@ import com.github.mikan.workout.recorder.SetCalendar
 import com.github.mikan.workout.theme.DarkColorScheme
 import com.github.mikan.workout.theme.LightColorScheme
 import kotlinx.datetime.DateTimeUnit
+import kotlinx.datetime.LocalDate
 import kotlinx.datetime.plus
 
 private const val CELL = 12f
@@ -26,9 +27,7 @@ private const val OUTLINE = 1.5f
 private const val WEEKS = 6
 private const val COLUMNS = 7
 private val MONTH_WIDTH = COLUMNS * CELL + (COLUMNS - 1) * GAP
-private val GRID_TOP = LABEL + LABEL_GAP
-private val WIDTH = 3 * MONTH_WIDTH + 2 * MONTH_GAP
-private val HEIGHT = GRID_TOP + WEEKS * CELL + (WEEKS - 1) * GAP
+private val GRID_HEIGHT = WEEKS * CELL + (WEEKS - 1) * GAP
 
 private data class GridColors(val label: Color, val future: Color, val empty: Color, val few: Color, val some: Color, val many: Color, val today: Color)
 
@@ -55,12 +54,18 @@ private val LightGrid = GridColors(
 /**
  * 色を焼き込むので、昼夜の切り替えは次の更新まで反映されない。
  * ponytail: 周期更新の 30 分が上限。すぐ追従させたくなったら昼夜2枚を持つ
+ *
+ * 1か月だけのときは今月と分かるので月の見出しを省き、そのぶんマスを大きく見せる
  */
-internal fun drawCalendar(context: Context, calendar: SetCalendar): Bitmap {
+internal fun drawCalendar(context: Context, calendar: SetCalendar, months: List<LocalDate>): Bitmap {
+  val labeled = months.size > 1
+  val gridTop = if (labeled) LABEL + LABEL_GAP else 0f
+  val width = months.size * MONTH_WIDTH + (months.size - 1) * MONTH_GAP
+  val height = gridTop + GRID_HEIGHT
   val night = context.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES
   val colors = if (night) DarkGrid else LightGrid
   val density = context.resources.displayMetrics.density
-  val bitmap = Bitmap.createBitmap((WIDTH * density).toInt(), (HEIGHT * density).toInt(), Bitmap.Config.ARGB_8888)
+  val bitmap = Bitmap.createBitmap((width * density).toInt(), (height * density).toInt(), Bitmap.Config.ARGB_8888)
   val canvas = Canvas(bitmap).apply { scale(density, density) }
   val fill = Paint(Paint.ANTI_ALIAS_FLAG)
   val text = Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -73,14 +78,14 @@ internal fun drawCalendar(context: Context, calendar: SetCalendar): Bitmap {
     color = colors.today.toArgb()
   }
 
-  calendar.months().forEachIndexed { index, first ->
+  months.forEachIndexed { index, first ->
     val left = index * (MONTH_WIDTH + MONTH_GAP)
-    canvas.drawText("${first.month.ordinal + 1}月", left, LABEL - text.descent() / 2, text)
+    if (labeled) canvas.drawText("${first.month.ordinal + 1}月", left, LABEL - text.descent() / 2, text)
     val offset = sundayColumn(first)
     repeat(daysIn(first)) { i ->
       val slot = offset + i
       val x = left + slot % COLUMNS * (CELL + GAP)
-      val y = GRID_TOP + slot / COLUMNS * (CELL + GAP)
+      val y = gridTop + slot / COLUMNS * (CELL + GAP)
       val cell = calendar.cell(first.plus(i, DateTimeUnit.DAY))
       fill.color = when (cell) {
         Cell.Future -> colors.future
