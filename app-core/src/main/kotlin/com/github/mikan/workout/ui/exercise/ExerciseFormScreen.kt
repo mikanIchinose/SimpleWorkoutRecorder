@@ -55,7 +55,13 @@ fun ExerciseFormScreen(viewModel: ExerciseFormViewModel, isNew: Boolean, onClose
     if (state.status == SubmitStatus.Done) onClose()
   }
 
-  Column(Modifier.fillMaxSize().safeDrawingPadding().padding(horizontal = 20.dp, vertical = 8.dp)) {
+  Column(
+    Modifier
+      .fillMaxSize()
+      .background(MaterialTheme.colorScheme.background)
+      .safeDrawingPadding()
+      .padding(horizontal = 20.dp, vertical = 8.dp),
+  ) {
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
       Text(
         if (isNew) "種目を追加" else "種目を編集",

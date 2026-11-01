@@ -1,11 +1,22 @@
 package com.github.mikan.workout
 
+import androidx.compose.animation.ContentTransform
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.animation.togetherWith
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
+import androidx.navigation3.runtime.metadata
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
@@ -23,6 +34,28 @@ import com.github.mikan.workout.ui.settings.SettingsViewModel
 import com.github.mikan.workout.ui.today.TodaySetsScreen
 import com.github.mikan.workout.ui.today.TodaySetsViewModel
 
+private const val TransitionMillis = 300
+private const val ClosingScale = 0.9f
+
+private fun shrink() = scaleOut(tween(TransitionMillis), targetScale = ClosingScale)
+
+private fun transition(open: () -> ContentTransform, close: () -> ContentTransform) = metadata {
+  put(NavDisplay.TransitionKey) { open() }
+  put(NavDisplay.PopTransitionKey) { close() }
+  put(NavDisplay.PredictivePopTransitionKey) { close() }
+}
+
+private val Modal = transition(
+  // 下の画面を動かさず、遷移が終わるまで残す。ExitTransition.None だと遷移の始めに消える
+  open = { slideInVertically(tween(TransitionMillis)) { it } togetherWith fadeOut(tween(TransitionMillis), targetAlpha = 1f) },
+  close = { EnterTransition.None togetherWith (slideOutVertically(tween(TransitionMillis)) { it } + shrink()) },
+)
+
+private val Push = transition(
+  open = { slideInHorizontally(tween(TransitionMillis)) { it } togetherWith slideOutHorizontally(tween(TransitionMillis)) { -it / 4 } },
+  close = { slideInHorizontally(tween(TransitionMillis)) { -it / 4 } togetherWith (slideOutHorizontally(tween(TransitionMillis)) { it } + shrink()) },
+)
+
 @Composable
 fun MainNavigation() {
   val backStack = rememberNavBackStack(Home)
@@ -38,7 +71,6 @@ fun MainNavigation() {
           val context = LocalContext.current
           HomeScreen(
             viewModel = viewModel { HomeViewModel(WorkoutRecorder.get(context)) },
-            isTop = backStack.lastOrNull() == Home,
             onOpenRecord = { open(Record(it.value)) },
             onOpenToday = { open(TodaySets) },
             onOpenSettings = { open(Settings) },
@@ -46,21 +78,21 @@ fun MainNavigation() {
             onEditExercise = { open(ExerciseEdit(exerciseId = it.value)) },
           )
         }
-        entry<Record> { key ->
+        entry<Record>(metadata = Modal) { key ->
           val context = LocalContext.current
           RecordScreen(
             viewModel = viewModel { RecordViewModel(WorkoutRecorder.get(context), ExerciseId(key.exerciseId)) },
             onClose = { backStack.removeLastOrNull() },
           )
         }
-        entry<TodaySets> {
+        entry<TodaySets>(metadata = Modal) {
           val context = LocalContext.current
           TodaySetsScreen(
             viewModel = viewModel { TodaySetsViewModel(WorkoutRecorder.get(context)) },
             onClose = { backStack.removeLastOrNull() },
           )
         }
-        entry<ExerciseEdit> { key ->
+        entry<ExerciseEdit>(metadata = Modal) { key ->
           val context = LocalContext.current
           ExerciseFormScreen(
             viewModel = viewModel {
@@ -70,7 +102,7 @@ fun MainNavigation() {
             onClose = { backStack.removeLastOrNull() },
           )
         }
-        entry<Settings> {
+        entry<Settings>(metadata = Modal) {
           val context = LocalContext.current
           SettingsScreen(
             viewModel = viewModel { SettingsViewModel(WorkoutRecorder.get(context)) },
@@ -78,7 +110,7 @@ fun MainNavigation() {
             onClose = { backStack.removeLastOrNull() },
           )
         }
-        entry<Licenses> { LicensesScreen(onClose = { backStack.removeLastOrNull() }) }
+        entry<Licenses>(metadata = Push) { LicensesScreen(onClose = { backStack.removeLastOrNull() }) }
       },
   )
 }

@@ -5,6 +5,7 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.IntentSenderRequest
 import androidx.activity.result.contract.ActivityResultContracts.StartIntentSenderForResult
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -45,6 +46,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.github.mikan.workout.recorder.LoginState
 import com.github.mikan.workout.theme.NumberFont
 import com.github.mikan.workout.theme.workoutColors
+import com.github.mikan.workout.ui.CloseButton
 
 @Composable
 fun SettingsScreen(viewModel: SettingsViewModel, onOpenLicenses: () -> Unit, onClose: () -> Unit) {
@@ -79,7 +81,7 @@ internal fun SettingsContent(
   onOpenLicenses: () -> Unit,
   onClose: () -> Unit,
 ) {
-  SubScreen("設定", onClose) {
+  SubScreen("設定", onClose, isModal = true) {
     LoginCard(login, loggingOut, logoutFailed, onLogin, onLogout)
     Surface(onOpenLicenses, shape = CardShape, color = MaterialTheme.colorScheme.surface) {
       Row(Modifier.fillMaxWidth().padding(18.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -167,13 +169,20 @@ private fun LoginStatus(icon: ImageVector, tint: Color, title: String, descripti
 
 internal val CardShape = RoundedCornerShape(16.dp)
 
-/** 設定とライセンスで共通の、戻るボタンと見出しのある画面 */
+/** 設定とライセンスで共通の、見出しのある画面。Modal で開く画面は右端に閉じるボタン、Push で開く画面は左端に戻る矢印を置く */
 @Composable
-internal fun SubScreen(title: String, onClose: () -> Unit, content: @Composable ColumnScope.() -> Unit) {
-  Column(Modifier.fillMaxSize().safeDrawingPadding().padding(horizontal = 20.dp, vertical = 8.dp)) {
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-      IconButton(onClose) { Icon(Icons.AutoMirrored.Outlined.ArrowBack, "戻る") }
-      Text(title, style = MaterialTheme.typography.titleLarge)
+internal fun SubScreen(title: String, onClose: () -> Unit, isModal: Boolean, content: @Composable ColumnScope.() -> Unit) {
+  Column(
+    Modifier
+      .fillMaxSize()
+      .background(MaterialTheme.colorScheme.background)
+      .safeDrawingPadding()
+      .padding(horizontal = 20.dp, vertical = 8.dp),
+  ) {
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+      if (!isModal) IconButton(onClose) { Icon(Icons.AutoMirrored.Outlined.ArrowBack, "戻る") }
+      Text(title, Modifier.weight(1f), style = MaterialTheme.typography.titleLarge)
+      if (isModal) CloseButton(onClose)
     }
     Column(
       Modifier.verticalScroll(rememberScrollState()).padding(vertical = 12.dp),

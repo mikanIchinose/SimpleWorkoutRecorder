@@ -1,5 +1,6 @@
 package com.github.mikan.workout.ui.home
 
+import androidx.compose.animation.EnterExitState
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
@@ -62,6 +63,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.navigation3.ui.LocalNavAnimatedContentScope
 import com.github.mikan.workout.recorder.ExerciseId
 import com.github.mikan.workout.recorder.ExerciseSummary
 import com.github.mikan.workout.recorder.Muscle
@@ -75,7 +77,6 @@ import kotlinx.datetime.number
 @Composable
 fun HomeScreen(
   viewModel: HomeViewModel,
-  isTop: Boolean,
   onOpenRecord: (ExerciseId) -> Unit,
   onOpenToday: () -> Unit,
   onOpenSettings: () -> Unit,
@@ -114,8 +115,11 @@ fun HomeScreen(
     }
   }
 
-  // 戻るジェスチャーの間はホームが下の画面として描かれる。ここでシートのウィンドウを開くとジェスチャーが取り消される
-  if (muscle != null && isTop) {
+  // シートは別のウィンドウに描かれ、遷移中の画面より常に手前に出る。戻るジェスチャーの間に開くとジェスチャーも取り消される
+  val transition = LocalNavAnimatedContentScope.current.transition
+  val settled = transition.currentState == EnterExitState.Visible && transition.targetState == EnterExitState.Visible
+
+  if (muscle != null && settled) {
     ExerciseSheet(
       muscle = muscle,
       exercises = state.exercises,
