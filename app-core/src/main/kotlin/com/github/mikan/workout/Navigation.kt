@@ -19,6 +19,8 @@ import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
 import com.github.mikan.workout.recorder.ExerciseId
 import com.github.mikan.workout.recorder.WorkoutRecorder
+import com.github.mikan.workout.ui.exercise.ExerciseFormScreen
+import com.github.mikan.workout.ui.exercise.ExerciseFormViewModel
 import com.github.mikan.workout.ui.home.HomeScreen
 import com.github.mikan.workout.ui.home.HomeViewModel
 import com.github.mikan.workout.ui.record.RecordScreen
@@ -62,7 +64,16 @@ fun MainNavigation() {
             onClose = { backStack.removeLastOrNull() },
           )
         }
-        entry<ExerciseEdit> { Placeholder("ExerciseEdit", open = open) }
+        entry<ExerciseEdit> { key ->
+          val context = LocalContext.current
+          ExerciseFormScreen(
+            viewModel = viewModel {
+              ExerciseFormViewModel(WorkoutRecorder.get(context), key.exerciseId?.let(::ExerciseId), key.muscle)
+            },
+            isNew = key.exerciseId == null,
+            onClose = { backStack.removeLastOrNull() },
+          )
+        }
         entry<Settings> { Placeholder("Settings", Licenses, open = open) }
         entry<Licenses> { Placeholder("Licenses", open = open) }
       },
