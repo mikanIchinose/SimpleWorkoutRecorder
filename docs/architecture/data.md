@@ -19,7 +19,7 @@ CREATE TABLE workout_set (
   exerciseName  TEXT NOT NULL,                      -- 保存時の種目名。以後変えない(FR-11)
   recordedAt    TEXT NOT NULL,                      -- 壁時計 "2026-10-31T10:24:05"。以後変えない
   loadType      TEXT NOT NULL,
-  centiKg       INTEGER,                            -- 自重は NULL
+  grams         INTEGER,                            -- 自重は NULL
   reps          INTEGER NOT NULL,
   version       INTEGER NOT NULL DEFAULT 1,         -- 内容または deleted を変えるたびに +1
   syncedVersion INTEGER NOT NULL DEFAULT 0,         -- シートへ反映済みの版。0 は未確認

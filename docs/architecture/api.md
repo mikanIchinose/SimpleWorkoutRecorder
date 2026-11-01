@@ -102,8 +102,9 @@ sealed interface LoginState {
 
 @JvmInline value class RecordId(val value: String)
 @JvmInline value class ExerciseId(val value: Long)
-@JvmInline value class Kg private constructor(val centiKg: Int) { // 0 より大きく小数点以下2桁まで。±2.5 は整数の ±250
-  companion object { fun parse(text: String): Kg? = TODO(); fun ofCenti(centiKg: Int): Kg? = TODO() }
+@JvmInline value class Kg private constructor(val grams: Int) { // 0 より大きく小数点以下2桁まで。内部はグラムの整数で、10g 単位
+  val text: String get() = TODO() // 末尾の 0 を除いた表記。`60`、`102.5`、`12.25`
+  companion object { fun parse(text: String): Kg? = TODO(); fun ofGrams(grams: Int): Kg? = TODO() }
 }
 @JvmInline value class Reps private constructor(val value: Int) { companion object { fun of(value: Int): Reps? = TODO() } }
 enum class LoadType { Load, Assist, Bodyweight } // 宣言順が「使える負荷種別の先頭」を決める
