@@ -27,7 +27,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
 import androidx.compose.material.icons.outlined.Add
-import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.CloudDone
 import androidx.compose.material.icons.outlined.CloudOff
 import androidx.compose.material.icons.outlined.CloudUpload
@@ -71,6 +70,8 @@ import com.github.mikan.workout.recorder.SyncStatus
 import com.github.mikan.workout.theme.DisplayFont
 import com.github.mikan.workout.theme.NumberFont
 import com.github.mikan.workout.theme.workoutColors
+import com.github.mikan.workout.ui.CloseButton
+import com.github.mikan.workout.ui.SegmentedSwitch
 import kotlinx.coroutines.launch
 import kotlinx.datetime.number
 
@@ -111,7 +112,7 @@ fun HomeScreen(
       verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
       Text("鍛えたい筋肉をタップ", color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium)
-      SideSwitch(side, { side = it })
+      SegmentedSwitch(BodySide.entries, side, { if (it == BodySide.Front) "正面" else "背面" }, { side = it })
     }
   }
 
@@ -172,36 +173,6 @@ private fun TodayButton(count: Int, onClick: () -> Unit) {
   }
 }
 
-@Composable
-private fun SideSwitch(side: BodySide, onChange: (BodySide) -> Unit) {
-  Row(
-    Modifier
-      .fillMaxWidth()
-      .background(MaterialTheme.colorScheme.surfaceContainer, RoundedCornerShape(14.dp))
-      .padding(4.dp),
-    horizontalArrangement = Arrangement.spacedBy(4.dp),
-  ) {
-    BodySide.entries.forEach { option ->
-      val isSelected = option == side
-      Surface(
-        selected = isSelected,
-        onClick = { onChange(option) },
-        modifier = Modifier.weight(1f).height(44.dp),
-        shape = RoundedCornerShape(10.dp),
-        color = if (isSelected) MaterialTheme.colorScheme.onBackground else Color.Transparent,
-      ) {
-        Box(contentAlignment = Alignment.Center) {
-          Text(
-            if (option == BodySide.Front) "正面" else "背面",
-            color = if (isSelected) MaterialTheme.colorScheme.background else MaterialTheme.colorScheme.onSurfaceVariant,
-            style = MaterialTheme.typography.labelLarge,
-          )
-        }
-      }
-    }
-  }
-}
-
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun ExerciseSheet(
@@ -230,14 +201,7 @@ private fun ExerciseSheet(
     ) {
       Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Text(muscle.label, Modifier.weight(1f), style = TextStyle(fontFamily = DisplayFont, fontSize = 24.sp))
-        Surface(
-          onClick = { scope.launch { sheetState.hide() }.invokeOnCompletion { onDismiss() } },
-          modifier = Modifier.size(44.dp),
-          shape = CircleShape,
-          color = MaterialTheme.colorScheme.surfaceContainer,
-        ) {
-          Box(contentAlignment = Alignment.Center) { Icon(Icons.Outlined.Close, "閉じる", Modifier.size(22.dp)) }
-        }
+        CloseButton { scope.launch { sheetState.hide() }.invokeOnCompletion { onDismiss() } }
       }
       LazyColumn(Modifier.weight(1f, fill = false), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         items(exercises, key = { it.exercise.id.value }) { summary ->
