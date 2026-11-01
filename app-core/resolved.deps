@@ -44,6 +44,7 @@ sourceSets:
   - androidx.compose.ui:ui-test-manifest:1.12.1
   - androidx.compose.ui:ui-text:1.12.1
   - androidx.compose.ui:ui-text-android:1.12.1
+  - androidx.compose.ui:ui-text-google-fonts:1.12.1
   - androidx.compose.ui:ui-tooling-android:1.12.1
   - androidx.compose.ui:ui-tooling-data:1.12.1
   - androidx.compose.ui:ui-tooling-data-android:1.12.1
@@ -245,6 +246,7 @@ sourceSets:
   - androidx.compose.ui:ui-test-manifest:1.12.1
   - androidx.compose.ui:ui-text:1.12.1
   - androidx.compose.ui:ui-text-android:1.12.1
+  - androidx.compose.ui:ui-text-google-fonts:1.12.1
   - androidx.compose.ui:ui-tooling-android:1.12.1
   - androidx.compose.ui:ui-tooling-data:1.12.1
   - androidx.compose.ui:ui-tooling-data-android:1.12.1
@@ -454,6 +456,7 @@ sourceSets:
   - androidx.compose.ui:ui-test-manifest:1.12.1
   - androidx.compose.ui:ui-text:1.12.1
   - androidx.compose.ui:ui-text-android:1.12.1
+  - androidx.compose.ui:ui-text-google-fonts:1.12.1
   - androidx.compose.ui:ui-tooling-android:1.12.1
   - androidx.compose.ui:ui-tooling-data:1.12.1
   - androidx.compose.ui:ui-tooling-data-android:1.12.1
@@ -1526,6 +1529,29 @@ dependencies:
   - androidx.emoji2:emoji2:1.4.0
   - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
   - org.jetbrains.kotlinx:kotlinx-coroutines-core:1.10.2
+- id: androidx.compose.ui:ui-text-google-fonts:1.12.1
+  requestedVersion: 1.12.1
+  resolvedVersion: 1.12.1
+  artifacts:
+    aar:
+      url: https://dl.google.com/dl/android/maven2/androidx/compose/ui/ui-text-google-fonts/1.12.1/ui-text-google-fonts-1.12.1.aar
+      sha256: 7577f531e09c2c141a2c08aa0d2d46e22cf82b358bdd586340e46088ad86bf9b
+      cachePath: androidx/compose/ui/ui-text-google-fonts/1.12.1/ui-text-google-fonts-1.12.1.aar
+      extracted: androidx/compose/ui/ui-text-google-fonts/1.12.1/ui-text-google-fonts-1.12.1-exploded
+    module:
+      url: https://dl.google.com/dl/android/maven2/androidx/compose/ui/ui-text-google-fonts/1.12.1/ui-text-google-fonts-1.12.1.module
+      sha256: b9f66936b196cfef600786d42b7e6009380da284cfda613780dd5342ec3ed2c6
+      cachePath: androidx/compose/ui/ui-text-google-fonts/1.12.1/ui-text-google-fonts-1.12.1.module
+    pom:
+      url: https://dl.google.com/dl/android/maven2/androidx/compose/ui/ui-text-google-fonts/1.12.1/ui-text-google-fonts-1.12.1.pom
+      sha256: b3517c1dde980cdb29686938fffcf330756dc78605bee2e2cf3b1214b29559d8
+      cachePath: androidx/compose/ui/ui-text-google-fonts/1.12.1/ui-text-google-fonts-1.12.1.pom
+  transitiveDependencies:
+  - androidx.compose.runtime:runtime:1.12.1
+  - androidx.compose.ui:ui-text:1.12.1
+  - androidx.compose.ui:ui-util:1.12.1
+  - androidx.core:core:1.19.1
+  - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
 - id: androidx.compose.ui:ui-tooling:1.12.1
   requestedVersion: 1.12.1
   resolvedVersion: 1.12.1
