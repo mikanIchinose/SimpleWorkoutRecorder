@@ -16,6 +16,8 @@ import com.github.mikan.workout.recorder.sheet.batchUpdateBody
 import com.github.mikan.workout.recorder.sheet.toWorkerResult
 import androidx.work.ListenableWorker
 import java.io.IOException
+import java.net.URL
+import java.net.URLDecoder
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -134,6 +136,27 @@ class GoogleSheetsTest {
         val header = tab.getJSONArray("data").getJSONObject(0).getJSONArray("rowData").getJSONObject(0).getJSONArray("values")
         val labels = List(header.length()) { header.getJSONObject(it).getJSONObject("userEnteredValue").getString("stringValue") }
         assertEquals(listOf("記録ID", "日時", "種目", "負荷種別", "重量(kg)", "回数"), labels)
+    }
+
+    @Test
+    fun `シートの一覧はゴミ箱を除いて名前で探し、新しい順に受け取る`() = runBlocking {
+        respond(200, """{"files":[{"id":"newer"},{"id":"older"}]}""")
+
+        assertEquals(listOf(SheetId("newer"), SheetId("older")), sheets.findSheets().getOrNull())
+        val url = URL(requests[0].url)
+        assertEquals("GET", requests[0].method)
+        assertEquals("/drive/v3/files", url.path)
+        val query = URLDecoder.decode(url.query, "UTF-8")
+        assertTrue("name = '筋トレ記録'" in query)
+        assertTrue("trashed = false" in query)
+        assertTrue("orderBy=modifiedTime desc" in query)
+    }
+
+    @Test
+    fun `シートが1つもなければ一覧は空になる`() = runBlocking {
+        respond(200, """{"files":[]}""")
+
+        assertEquals(emptyList(), sheets.findSheets().getOrNull())
     }
 
     private fun kinds(body: String): List<String> {

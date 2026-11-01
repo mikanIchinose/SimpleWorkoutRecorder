@@ -56,6 +56,11 @@ internal class FakeSheet : SheetGateway {
         return id.right()
     }
 
+    override suspend fun findSheets(): Either<SheetFailure, List<SheetId>> {
+        failure?.let { return it.left() }
+        return sheets.keys.filter { it !in missing }.reversed().right()
+    }
+
     override suspend fun readRecordIds(id: SheetId): Either<SheetFailure, List<String>> {
         failure?.let { return it.left() }
         if (id in missing) return SheetFailure.Missing.left()

@@ -9,6 +9,9 @@ internal value class SheetId(val value: String)
 internal interface SheetGateway {
     suspend fun createSheet(): Either<SheetFailure, SheetId>
 
+    /** このアプリが作った、ゴミ箱にないシート。最近変更したものから順に返す */
+    suspend fun findSheets(): Either<SheetFailure, List<SheetId>>
+
     /** シートがゴミ箱でも Missing。添字 i が i+1 行目 */
     suspend fun readRecordIds(id: SheetId): Either<SheetFailure, List<String>>
 

@@ -91,9 +91,10 @@ class ReconcilerTest {
     @Test
     fun `シートがあって未反映がなければ通信しない`() = runBlocking {
         pass()
+        val reads = sheet.reads
         assertEquals(SyncOutcome.Converged, pass())
         assertEquals(1, sheet.creates)
-        assertEquals(0, sheet.reads)
+        assertEquals(reads, sheet.reads)
         assertEquals(0, sheet.applies)
     }
 
@@ -229,7 +230,48 @@ class ReconcilerTest {
             override suspend fun createSheet() = sheet.createSheet().onRight { sheet.trash(it) }
         }
         assertEquals(SyncOutcome.Unavailable, recorder.reconcile(trashFresh))
+        assertEquals(SyncOutcome.Unavailable, recorder.reconcile(trashFresh))
         assertEquals(2, sheet.creates)
+    }
+
+    @Test
+    fun `シートを失ったとき、ゴミ箱にない別のシートがあれば作らずに引き取る`() = runBlocking {
+        val first = save(8)
+        pass()
+        val lost = sheet.current
+        sheet.createSheet()
+        sheet.trash(lost)
+        val second = save(9)
+        assertEquals(SyncOutcome.Converged, pass())
+        assertEquals(2, sheet.creates)
+        assertEquals(listOf(first.value, second.value), sheet.ids)
+    }
+
+    @Test
+    fun `引き取ったシートに残っていた削除済みの行は消える`() = runBlocking {
+        val kept = save(8)
+        val deleted = save(9)
+        pass()
+        recorder.deleteSet(deleted)
+        pass()
+        val lost = sheet.current
+        sheet.createSheet()
+        sheet.raw(deleted.value)
+        sheet.trash(lost)
+        val added = save(10)
+        assertEquals(SyncOutcome.Converged, pass())
+        assertEquals(listOf(kept.value, added.value), sheet.ids)
+    }
+
+    @Test
+    fun `読めたことのあるシートを失い、ほかにシートがなければ新しく作る`() = runBlocking {
+        val id = save(8)
+        pass()
+        sheet.trash()
+        save(9)
+        assertEquals(SyncOutcome.Converged, pass())
+        assertEquals(2, sheet.creates)
+        assertEquals(id.value, sheet.ids.first())
     }
 
     @Test

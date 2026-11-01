@@ -19,6 +19,31 @@ class WorkoutDatabaseTest {
     @AfterTest
     fun close() = db.close()
 
+    @Test
+    fun `以前のデータベースのシートは読めていた扱いで引き継ぎ、記録を消さない`() = runBlocking {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val name = "migration-test.db"
+        context.deleteDatabase(name)
+        fun open() = Room.databaseBuilder<WorkoutDatabase>(context, name).configured().build()
+
+        val created = open()
+        val exercises = created.exercises().active().first()
+        created.close()
+        context.openOrCreateDatabase(name, Context.MODE_PRIVATE, null).use {
+            it.execSQL("DROP TABLE sync_meta")
+            it.execSQL("CREATE TABLE sync_meta (id INTEGER NOT NULL, sheetId TEXT, PRIMARY KEY(id))")
+            it.execSQL("INSERT INTO sync_meta (id, sheetId) VALUES (0, 'old-sheet')")
+            it.version = 1
+        }
+
+        val migrated = open()
+        assertEquals(SyncMetaRow(0, "old-sheet", confirmed = true), migrated.syncMeta().meta())
+        assertEquals(exercises, migrated.exercises().active().first())
+        migrated.close()
+        context.deleteDatabase(name)
+        Unit
+    }
+
     private suspend fun exerciseId(name: String) = db.exercises().active().first().first { it.name == name }.id
 
     private suspend fun set(recordedAt: String, exercise: String = "懸垂", id: String = recordedAt, version: Int = 1, synced: Int = 0, deleted: Boolean = false) =

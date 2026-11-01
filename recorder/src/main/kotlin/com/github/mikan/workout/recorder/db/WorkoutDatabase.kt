@@ -10,6 +10,7 @@ import androidx.room3.Insert
 import androidx.room3.PrimaryKey
 import androidx.room3.Query
 import androidx.room3.RoomDatabase
+import androidx.room3.migration.Migration
 import androidx.sqlite.SQLiteConnection
 import androidx.sqlite.driver.AndroidSQLiteDriver
 import androidx.sqlite.execSQL
@@ -57,7 +58,12 @@ internal data class SetRow(
 )
 
 @Entity(tableName = "sync_meta")
-internal data class SyncMetaRow(@PrimaryKey val id: Int = 0, val sheetId: String?)
+internal data class SyncMetaRow(
+    @PrimaryKey val id: Int = 0,
+    val sheetId: String?,
+    /** このシートを一度でも読めたか。読めていないシートが見つからなくても、次のシートを作らない */
+    @ColumnInfo(defaultValue = "1") val confirmed: Boolean,
+)
 
 @Dao
 internal interface ExerciseDao {
@@ -156,14 +162,17 @@ internal interface SetDao {
 
 @Dao
 internal interface SyncMetaDao {
-    @Query("SELECT sheetId FROM sync_meta WHERE id = 0")
-    suspend fun sheetId(): String?
+    @Query("SELECT * FROM sync_meta WHERE id = 0")
+    suspend fun meta(): SyncMetaRow?
 
-    @Query("INSERT OR REPLACE INTO sync_meta (id, sheetId) VALUES (0, :sheetId)")
+    @Query("INSERT OR REPLACE INTO sync_meta (id, sheetId, confirmed) VALUES (0, :sheetId, 0)")
     suspend fun setSheetId(sheetId: String)
+
+    @Query("UPDATE sync_meta SET confirmed = 1 WHERE id = 0")
+    suspend fun confirmSheet()
 }
 
-@Database(entities = [ExerciseRow::class, SetRow::class, SyncMetaRow::class], version = 1, exportSchema = false)
+@Database(entities = [ExerciseRow::class, SetRow::class, SyncMetaRow::class], version = 2, exportSchema = false)
 internal abstract class WorkoutDatabase : RoomDatabase() {
     abstract fun exercises(): ExerciseDao
     abstract fun sets(): SetDao
@@ -171,7 +180,14 @@ internal abstract class WorkoutDatabase : RoomDatabase() {
 }
 
 internal fun RoomDatabase.Builder<WorkoutDatabase>.configured(): RoomDatabase.Builder<WorkoutDatabase> =
-    setDriver(AndroidSQLiteDriver()).addCallback(SeedExercises)
+    setDriver(AndroidSQLiteDriver()).addCallback(SeedExercises).addMigrations(AddSheetConfirmed)
+
+/** 既存のシートは読めていた扱いにする。さもないと、既に失われたシートで同期が止まり続ける */
+private object AddSheetConfirmed : Migration(1, 2) {
+    override suspend fun migrate(connection: SQLiteConnection) {
+        connection.execSQL("ALTER TABLE sync_meta ADD COLUMN confirmed INTEGER NOT NULL DEFAULT 1")
+    }
+}
 
 /** onCreate で投入するので、自動バックアップから復元した DB には走らない */
 private object SeedExercises : RoomDatabase.Callback() {
