@@ -1,15 +1,7 @@
 package com.github.mikan.workout
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.safeDrawingPadding
-import androidx.compose.material3.Button
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
 import androidx.navigation3.runtime.NavKey
@@ -25,6 +17,9 @@ import com.github.mikan.workout.ui.home.HomeScreen
 import com.github.mikan.workout.ui.home.HomeViewModel
 import com.github.mikan.workout.ui.record.RecordScreen
 import com.github.mikan.workout.ui.record.RecordViewModel
+import com.github.mikan.workout.ui.settings.LicensesScreen
+import com.github.mikan.workout.ui.settings.SettingsScreen
+import com.github.mikan.workout.ui.settings.SettingsViewModel
 import com.github.mikan.workout.ui.today.TodaySetsScreen
 import com.github.mikan.workout.ui.today.TodaySetsViewModel
 
@@ -74,17 +69,15 @@ fun MainNavigation() {
             onClose = { backStack.removeLastOrNull() },
           )
         }
-        entry<Settings> { Placeholder("Settings", Licenses, open = open) }
-        entry<Licenses> { Placeholder("Licenses", open = open) }
+        entry<Settings> {
+          val context = LocalContext.current
+          SettingsScreen(
+            viewModel = viewModel { SettingsViewModel(WorkoutRecorder.get(context)) },
+            onOpenLicenses = { open(Licenses) },
+            onClose = { backStack.removeLastOrNull() },
+          )
+        }
+        entry<Licenses> { LicensesScreen(onClose = { backStack.removeLastOrNull() }) }
       },
   )
-}
-
-/** 各画面ができるまでの空の画面。ボタンは行き来を確かめるためだけのもの */
-@Composable
-private fun Placeholder(name: String, vararg links: NavKey, open: (NavKey) -> Unit) {
-  Column(Modifier.fillMaxSize().safeDrawingPadding(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-    Text(name)
-    links.forEach { key -> Button(onClick = { open(key) }) { Text(key.toString()) } }
-  }
 }
