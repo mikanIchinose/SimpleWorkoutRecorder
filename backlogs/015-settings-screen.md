@@ -1,6 +1,6 @@
 ---
 id: 15
-status: in_progress
+status: done
 depends_on: [10]
 ---
 
