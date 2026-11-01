@@ -10,6 +10,7 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextReplacement
+import androidx.lifecycle.ViewModelStore
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.github.mikan.workout.recorder.ExerciseDraft
@@ -17,11 +18,13 @@ import com.github.mikan.workout.recorder.ExerciseId
 import com.github.mikan.workout.recorder.LoadType
 import com.github.mikan.workout.recorder.Muscle
 import com.github.mikan.workout.recorder.WorkoutRecorder
+import com.github.mikan.workout.ui.create
 import java.util.UUID
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
+import org.junit.After
 import org.junit.Rule
 import org.junit.runner.RunWith
 
@@ -30,6 +33,10 @@ class RecordScreenDeviceTest {
   @get:Rule val compose = createComposeRule()
 
   private val recorder = WorkoutRecorder.get(ApplicationProvider.getApplicationContext<Context>())
+  private val viewModels = ViewModelStore()
+
+  @After
+  fun stopPresenter() = compose.runOnUiThread { viewModels.clear() }
 
   /** 前の実行のセットが残っていても影響しないよう、毎回新しい種目で試す */
   private fun open(vararg loadTypes: LoadType): ExerciseId {
@@ -38,7 +45,7 @@ class RecordScreenDeviceTest {
       recorder.addExercise(ExerciseDraft(name, setOf(Muscle.Chest), loadTypes.toSet()).toForm()!!)
       recorder.exercises(Muscle.Chest).first().first { it.exercise.name == name }.exercise.id
     }
-    val viewModel = RecordViewModel(recorder, id)
+    val viewModel = viewModels.create { RecordViewModel(recorder, id) }
     compose.setContent { RecordScreen(viewModel, onClose = {}) }
     compose.waitUntil(5_000) { compose.onAllNodes(hasText("1セット目を保存")).fetchSemanticsNodes().isNotEmpty() }
     return id

@@ -23,6 +23,8 @@ import com.github.mikan.workout.ui.home.HomeScreen
 import com.github.mikan.workout.ui.home.HomeViewModel
 import com.github.mikan.workout.ui.record.RecordScreen
 import com.github.mikan.workout.ui.record.RecordViewModel
+import com.github.mikan.workout.ui.today.TodaySetsScreen
+import com.github.mikan.workout.ui.today.TodaySetsViewModel
 
 @Composable
 fun MainNavigation() {
@@ -53,7 +55,13 @@ fun MainNavigation() {
             onClose = { backStack.removeLastOrNull() },
           )
         }
-        entry<TodaySets> { Placeholder("TodaySets", open = open) }
+        entry<TodaySets> {
+          val context = LocalContext.current
+          TodaySetsScreen(
+            viewModel = viewModel { TodaySetsViewModel(WorkoutRecorder.get(context)) },
+            onClose = { backStack.removeLastOrNull() },
+          )
+        }
         entry<ExerciseEdit> { Placeholder("ExerciseEdit", open = open) }
         entry<Settings> { Placeholder("Settings", Licenses, open = open) }
         entry<Licenses> { Placeholder("Licenses", open = open) }
