@@ -77,6 +77,8 @@ class WorkoutRecorder internal constructor(
             }
         }
 
+    suspend fun exercise(id: ExerciseId): Exercise = exerciseDao.find(id.value).toExercise()
+
     /** 同じ名前の削除済みの種目があれば、同じ id で復活させて前回を引き継ぐ */
     suspend fun addExercise(form: ExerciseForm): Either<NameInUse, Unit> =
         db.withWriteTransaction {
