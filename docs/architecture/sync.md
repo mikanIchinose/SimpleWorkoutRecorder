@@ -58,7 +58,7 @@ adoptNewSheet: createSheet(ヘッダー込み) のあと、1トランザクシ�
 2. 同じ UUID が複数行あれば、最初の行以外を削除する。
 3. 生きている未反映は、最初の行があれば上書き、なければ追記。削除印は未反映かどうかを問わず全行を削除し、行がなければ何もしない。
 4. 未反映にも削除印にもない UUID は重複の除去以外で触らない。復元前のセットの行を消さないため(NFR-10)。
-5. 適用順は `上書き → 行削除(降順)→ 追記`。上書きは読み取り時の行番号のまま有効で、削除は互いにずれない。
+5. 適用順は `上書き → 行削除(降順)→ 追記`。上書きは読み取り時の行番号のまま有効で、削除は互いにずれない。`GoogleSheets.apply` は行削除があるとき、先頭に削除行数ぶんの `AppendDimension` を入れる。削除でグリッドが縮み、固定されていない行を消し切る 400 で反映が止まるのを防ぐ。末尾の空行は行番号をずらさず、追記でも再利用される。
 
 **ack(版で確定する)。** `UPDATE ... SET syncedVersion=:sent WHERE recordId=:id AND syncedVersion<:sent`。生きているセットも削除印も同じ。送信中に編集されていれば未反映のまま残る。
 
@@ -72,8 +72,9 @@ adoptNewSheet: createSheet(ヘッダー込み) のあと、1トランザクシ�
 |---|---|---|
 | シート作成(FR-12, 17) | `spreadsheets.create` | タブ1つ(`sheetId=0`)、ヘッダー行込み |
 | A列の読み取り | `values:batchGetByDataFilter`(`gridRange` で `sheetId=0` の A列、`majorDimension=COLUMNS`) | 書き込みと同じタブを id で指す。タブの並べ替えや改名で食い違わない |
-| ゴミ箱の確認 | Drive `files.get?fields=trashed` | 読み取りの前に毎回。ゴミ箱内も API で読み書きできるという報告があるため |
-| 書き込み | `spreadsheets.batchUpdate`(1回) | `UpdateCells`, `DeleteDimension`, `AppendCells` を1リクエストに。公式仕様で全適用か全不適用、かつ指定順 |
+| ゴミ箱の確認 | Drive `files.get?fields=trashed` | 読み取りの前に毎回。ゴミ箱内も完全削除の直後も Sheets API は 200 を返すため、検出はこの確認に頼る |
+| 書き込み | `spreadsheets.batchUpdate`(1回) | `AppendDimension`(行削除があるときだけ), `UpdateCells`, `DeleteDimension`, `AppendCells` を1リクエストに。公式仕様で全適用か全不適用、かつ指定順 |
+| ログアウト | `POST https://oauth2.googleapis.com/revoke?token=...` のあと `clearToken` | `RevokeAccessRequest` は `Account` を取れないので使わない |
 
 | 応答 | 変換 | 処理 |
 |---|---|---|
@@ -83,4 +84,4 @@ adoptNewSheet: createSheet(ヘッダー込み) のあと、1トランザクシ�
 | IOException、タイムアウト、429、5xx、403 の `rateLimitExceeded` と `userRateLimitExceeded` | `Unavailable` | WorkManager が再試行 |
 | 400、それ以外の 403 | `Rejected` | 再試行しない。`failed` でチップにエラーを出す。次の依頼で再度試す |
 
-認証は `Identity.getAuthorizationClient(context).authorize(...)`、スコープは `drive.file` のみ(NFR-9)。トークンは保存せず毎回 Play Services に聞く。ログアウトは `revokeAccess(RevokeAccessRequest)` で、許可とキャッシュ済みトークンを消す。ログアウトの状態を別に持たず、次の `authorize` が `hasResolution` を返すことで要ログインになる。`sheetId` は触らない。日時は `numberValue`(シリアル値)と `numberFormat` で書き、自重の重量は `fields` マスクで空にする。
+認証は `Identity.getAuthorizationClient(context).authorize(...)`、スコープは `drive.file` のみ(NFR-9)。トークンは保存せず毎回 Play Services に聞く。ログアウトは `authorize` で得たトークンを REST で revoke して許可を消し、`clearToken` でキャッシュを消す。`hasResolution` ならログアウト済みとして成功にする。revoke の 400 は失効済みとして成功にして `clearToken` へ進み、通信の失敗だけを失敗にする。ログアウトの状態を別に持たず、次の `authorize` が `hasResolution` を返すことで要ログインになる。`sheetId` は触らない。日時は `numberValue`(シリアル値)と `numberFormat` で書き、自重の重量は `fields` マスクで空にする。

@@ -65,7 +65,7 @@ stateDiagram-v2
   Unknown --> NeedsLogin : hasResolution
   LoggedIn --> NeedsLogin : 401 かつ再取得できない
   LoggedIn --> LoggingOut : 設定でログアウトをタップ
-  LoggingOut --> NeedsLogin : revokeAccess 成功
+  LoggingOut --> NeedsLogin : revoke 成功
   LoggingOut --> LoggedIn : 失敗 エラーを表示
   NeedsLogin --> Consent : 設定でログインをタップ
   NeedsLogin --> LoggedIn : 次のパスが通る

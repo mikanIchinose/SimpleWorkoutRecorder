@@ -1,6 +1,6 @@
 ---
 id: 3
-status: todo
+status: done
 depends_on: [1, 2]
 ---
 

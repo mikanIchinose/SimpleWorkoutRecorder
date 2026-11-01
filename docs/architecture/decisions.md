@@ -18,13 +18,19 @@
 ## 実機で確かめること
 
 11. `UpdateCells` の `fields` マスクで自重の重量セルが空になるか? ゴミ箱のシートを Sheets API がどう扱うか? `AppendCells` が末尾の空行をどう扱うか?
+    - **結果(2026-11-01、Pixel 10 Pro Fold、API 37):** マスクで重量セルは空になる。ゴミ箱のシートも Sheets API で読み書きでき(200)、完全削除の直後も 200 だった。Drive `files.get` だけが 404 を返すので、削除の検出は Drive の確認に頼る。`AppendCells` は、値を消して書式だけ残した末尾の行を空行として再利用する。行の間に空行があれば最後のデータ行の次に追記し、A列の空行は `""` で返るので行番号はずれない。
 12. Worker からアプリの Context で `authorize` を呼べるか? 復元後の同じアカウントで `drive.file` の許可が続くか?
+    - **結果:** 前半は呼べる。プロセスを落とした後、別の pid で起動した Worker がトークンを取得してシートを読めた(200)。許可がなければ `hasResolution=true` を返し、例外にはならない。後半の復元は未確認。別の端末で作ったシートを、同じアカウントの実機から一覧して操作できたことは確認した。
 13. OAuth の公開ステータスが Testing だと7日でログインが切れる可能性がある。`drive.file` と Android の認可で実際に起きるか? 起きるなら Google Cloud の同意画面を In production にするか?
 14. `authorize` はコンパイルまでの確認で、実行は未確認。依存の確認結果は [tech-stack.md](tech-stack.md#動作確認)。
+    - **結果:** 実行時に動く。初回は `hasResolution=true`、同意後にトークンを取得し、2回目以降は無言で取得する。`clearToken` の後は別のトークンを返す。
 15. 見出し行の固定、最後のデータ行の削除で 400 にならないか? Google Cloud の Android クライアント(パッケージ名と SHA-1)、Sheets と Drive の API 有効化は実装前に本人の作業が要る。
+    - **結果:** `frozenRowCount=1` で作成できる。行を削除するとグリッドが1行ずつ縮み、固定されていない行が1行だけのときに削除すると 400 になる(同じ batch で後に追記を続けても 400)。先頭に `AppendDimension` を入れると 200 で、グリッドの行数も保てる。[sync.md](sync.md) の適用順に入れた。
 16. Room は本人の希望で 3.0.3 と `AndroidSQLiteDriver` にする。Kotlin 2.3.20 と Lightbuild の KSP で動くことは[確認した](tech-stack.md#動作確認)。自動バックアップから復元した DB を Room 3 で開けるか(NFR-10)は実機で確かめる。
 17. `RevokeAccessRequest` に渡す `Account` は公式の例に入手元の記載がない。`AuthorizationResult.toGoogleSignInAccount()?.account` で取れる想定。取れなければ `logout()` は false を返す。
+    - **結果:** 取れない。`toGoogleSignInAccount()` は値を返すが `.account` と email は null(スコープが `drive.file` のみのため)。`email` スコープを足すのは NFR-9 に反するので、`RevokeAccessRequest` をやめて REST の `POST https://oauth2.googleapis.com/revoke` にする。その後の `clearToken` は必須で、省くと `authorize` が失効したトークンを返し続ける。取り消しの直後は古いトークンで読めることがある(実機は 200、エミュレーターは 401)が、捨てるので問題にしない。無効なトークンの revoke は 400 を返す(不正な文字列で確認)。
 18. `revokeAccess` の後に再度ログインしたとき、`drive.file` で元のシートに届くか? 届かなければ `Missing` → FR-17 の全書き出しで新しいシートへ移る。
+    - **結果:** 届く。REST の revoke と再同意の後、同じシートを読み書きできた(200)。`Missing` にはならない。
 
 ## 赤旗の自己点検
 
@@ -37,6 +43,7 @@
 - 削除印を物理削除せず残す(記録は年に数百件の見込み)ことを受け入れ、遅れて届いた行を消せるようにする。
 - 依存3つ(Room とドライバー、WorkManager、Play Services auth)を受け入れ、スケジューリングと SQL とトークン管理を自作しない。
 - Arrow、molecule、kotlinx-datetime、Room 3 を本人の希望で加える。依存の追加全体で debug APK は 11.8MB から 13.9MB に増える。WorkManager が持つ Room 2 と同じプロセスに2つの Room が載るのも受け入れる。kotlin-test も本人の希望で加える(テストだけなので APK には入らない)。
+- guava を実行時の依存に加え、debug APK が 15.8MB になるのを受け入れる。room3-compiler の影響で `listenablefuture` が空の版に解決され、なければ起動の数秒後に `NoClassDefFoundError` で落ちる。
 - 画面に自動テストがないのを受け入れ、判断は `recorder` の純粋関数に寄せて画面を薄くする。
 - オフラインの間チェーンに作業が溜まるのを受け入れる。収束後の作業は通信せず終わるので、単一実行と「最後の保存の取りこぼしなし」を一意のチェーン1行で得る。再試行中は新しい保存も同じ待ちの後ろに並ぶ(障害が長引くと待ちも伸びる)。
 
