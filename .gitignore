@@ -13,3 +13,5 @@ build/
 /captures
 .externalNativeBuild
 .cxx
+/.idea/sync.lightbuild
+/.idea/deploymentTargetSelector.xml
