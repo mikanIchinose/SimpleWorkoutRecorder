@@ -27,7 +27,7 @@ Preconditions:
 - **端末の行を確かめる。** `$C sql 'select seq, exerciseName, grams, reps, version, syncedVersion from workout_set order by seq desc limit 1'`。入れた値の行がある。重量はグラムで入る。
 - **反映を待つ。** `$C gone 未反映 --timeout 60`。行の `未反映` が消える。もう一度 `sql` を実行し、`version` と `syncedVersion` が等しいことを確かめる。
 - **シートを確かめる。** `$C sheet-url` が開始前と同じ URL か比べる。組み込みブラウザで開き、スクリーンショットを目視する。保存した行が末尾にある。
-- **片付ける。** `$C back`、`$C tap 閉じる`、ホームの `$C tap セット`。自分の行の `$C tap 編集 --nth <n>`、`$C tap 削除`、`$C tap 本当に削除`。行が消え、反映の後にシートの行も消える。
+- **片付ける。** `$C back` を2回(記録画面から種目シートへ、種目シートからホームへ)、ホームの `$C tap セット`。自分の行の `$C tap 編集 --nth <n>`、`$C tap 削除`、`$C tap 本当に削除`。行が消え、反映の後にシートの行も消える。
 - **Proof.** 上の `$C proof`、シートのスクリーンショット、`sql` の出力。保存前後の画面、端末の行、シートの行が揃っている。
 
 ## Gotchas
