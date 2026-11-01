@@ -8,11 +8,18 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
+import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
+import com.github.mikan.workout.recorder.WorkoutRecorder
+import com.github.mikan.workout.ui.home.HomeScreen
+import com.github.mikan.workout.ui.home.HomeViewModel
 
 @Composable
 fun MainNavigation() {
@@ -22,9 +29,20 @@ fun MainNavigation() {
   NavDisplay(
     backStack = backStack,
     onBack = { backStack.removeLastOrNull() },
+    entryDecorators = listOf(rememberSaveableStateHolderNavEntryDecorator(), rememberViewModelStoreNavEntryDecorator()),
     entryProvider =
       entryProvider {
-        entry<Home> { Placeholder("Home", Record(1), TodaySets, ExerciseEdit(), Settings, open = open) }
+        entry<Home> {
+          val context = LocalContext.current
+          HomeScreen(
+            viewModel = viewModel { HomeViewModel(WorkoutRecorder.get(context)) },
+            onOpenRecord = { open(Record(it.value)) },
+            onOpenToday = { open(TodaySets) },
+            onOpenSettings = { open(Settings) },
+            onAddExercise = { open(ExerciseEdit(muscle = it)) },
+            onEditExercise = { open(ExerciseEdit(exerciseId = it.value)) },
+          )
+        }
         entry<Record> { Placeholder("Record ${it.exerciseId}", open = open) }
         entry<TodaySets> { Placeholder("TodaySets", open = open) }
         entry<ExerciseEdit> { Placeholder("ExerciseEdit", open = open) }
