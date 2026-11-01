@@ -6,32 +6,38 @@ android:
   compileSdk:
     version:
       release:
-        apiLevel: 36
+        apiLevel: 37
   minSdk:
     version:
       release:
-        apiLevel: 24
+        apiLevel: 26
   dependencies:
+    module:
+      - //recorder
     maven:
-      - androidx.core:core-ktx:1.18.0
-      - androidx.lifecycle:lifecycle-runtime-ktx:2.10.0
+      - org.jetbrains.kotlinx:kotlinx-serialization-core:1.8.1
+      - app.cash.molecule:molecule-runtime:2.2.0
+      - androidx.core:core-ktx:1.19.1
+      - androidx.lifecycle:lifecycle-runtime-ktx:2.11.0
       - androidx.activity:activity-compose:1.13.0
-      - androidx.lifecycle:lifecycle-runtime-compose:2.10.0
-      - androidx.lifecycle:lifecycle-viewmodel-compose:2.10.0
-      - androidx.compose.ui:ui:1.10.4
-      - androidx.compose.ui:ui-tooling-preview:1.10.4
+      - androidx.lifecycle:lifecycle-runtime-compose:2.11.0
+      - androidx.lifecycle:lifecycle-viewmodel-compose:2.11.0
+      - androidx.compose.ui:ui:1.12.1
+      - androidx.compose.ui:ui-tooling-preview:1.12.1
       - androidx.compose.material3:material3:1.4.0
-      - androidx.navigation3:navigation3-ui:1.0.1
-      - androidx.navigation3:navigation3-runtime:1.0.1
-      - androidx.lifecycle:lifecycle-viewmodel-navigation3:2.10.0
-      - androidx.compose.ui:ui-tooling:1.10.4
-      - androidx.compose.ui:ui-test-manifest:1.10.4
+      - androidx.navigation3:navigation3-ui:1.2.0
+      - androidx.navigation3:navigation3-runtime:1.2.0
+      - androidx.lifecycle:lifecycle-viewmodel-navigation3:2.11.0
+      - androidx.compose.ui:ui-tooling:1.12.1
+      - androidx.compose.ui:ui-test-manifest:1.12.1
   tests:
     test:
       dependencies:
         maven:
           - junit:junit:4.13.2
-          - org.jetbrains.kotlinx:kotlinx-coroutines-test:1.10.2
+          - org.jetbrains.kotlin:kotlin-test:2.3.20
+          - org.jetbrains.kotlin:kotlin-test-junit:2.3.20
+          - org.jetbrains.kotlinx:kotlinx-coroutines-test:1.11.0
     androidTest:
       runner: androidx.test.runner.AndroidJUnitRunner
       dependencies:
@@ -40,4 +46,4 @@ android:
           - androidx.test.ext:junit:1.3.0
           - androidx.test:runner:1.7.0
           - androidx.test.espresso:espresso-core:3.7.0
-          - androidx.compose.ui:ui-test-junit4:1.10.4
+          - androidx.compose.ui:ui-test-junit4:1.12.1

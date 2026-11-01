@@ -4,6 +4,7 @@ project:
 modules:
   - app
   - app-core
+  - recorder
 
 repositories:
   - google
