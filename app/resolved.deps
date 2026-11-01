@@ -249,6 +249,14 @@ sourceSets:
       compile: 'off'
   - com.google.android.gms:play-services-tasks:18.2.0:
       compile: 'off'
+  - com.google.code.findbugs:jsr305:3.0.2:
+      compile: 'off'
+  - com.google.errorprone:error_prone_annotations:2.30.0:
+      compile: 'off'
+  - com.google.guava:failureaccess:1.0.2:
+      compile: 'off'
+  - com.google.guava:guava:33.2.1-jre:
+      compile: 'off'
   - com.google.guava:listenablefuture:9999.0-empty-to-avoid-conflict-with-guava:
       compile: 'off'
   - io.arrow-kt:arrow-annotations:2.3.0:
@@ -264,6 +272,8 @@ sourceSets:
   - io.arrow-kt:arrow-exception-utils:2.3.0:
       compile: 'off'
   - io.arrow-kt:arrow-exception-utils-android:2.3.0:
+      compile: 'off'
+  - org.checkerframework:checker-qual:3.42.0:
       compile: 'off'
   - org.jetbrains:annotations:23.0.0:
       compile: 'off'
