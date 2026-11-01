@@ -142,12 +142,32 @@ internal interface SetDao {
 
     @Query("SELECT recordId FROM workout_set WHERE deleted = 1")
     suspend fun tombstones(): List<String>
+
+    /** 編集で版が進んでいても、送った版までしか確定しない */
+    @Query("UPDATE workout_set SET syncedVersion = :sent WHERE recordId = :id AND syncedVersion < :sent")
+    suspend fun ack(id: String, sent: Int)
+
+    @Query("DELETE FROM workout_set WHERE deleted = 1")
+    suspend fun deleteTombstones()
+
+    @Query("UPDATE workout_set SET syncedVersion = 0")
+    suspend fun resetSynced()
+}
+
+@Dao
+internal interface SyncMetaDao {
+    @Query("SELECT sheetId FROM sync_meta WHERE id = 0")
+    suspend fun sheetId(): String?
+
+    @Query("INSERT OR REPLACE INTO sync_meta (id, sheetId) VALUES (0, :sheetId)")
+    suspend fun setSheetId(sheetId: String)
 }
 
 @Database(entities = [ExerciseRow::class, SetRow::class, SyncMetaRow::class], version = 1, exportSchema = false)
 internal abstract class WorkoutDatabase : RoomDatabase() {
     abstract fun exercises(): ExerciseDao
     abstract fun sets(): SetDao
+    abstract fun syncMeta(): SyncMetaDao
 }
 
 internal fun RoomDatabase.Builder<WorkoutDatabase>.configured(): RoomDatabase.Builder<WorkoutDatabase> =

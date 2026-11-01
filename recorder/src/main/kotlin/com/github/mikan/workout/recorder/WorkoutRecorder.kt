@@ -10,12 +10,16 @@ import com.github.mikan.workout.recorder.db.ExerciseRow
 import com.github.mikan.workout.recorder.db.SetRow
 import com.github.mikan.workout.recorder.db.WorkoutDatabase
 import com.github.mikan.workout.recorder.db.configured
+import com.github.mikan.workout.recorder.sheet.Reconciler
+import com.github.mikan.workout.recorder.sheet.SheetGateway
+import com.github.mikan.workout.recorder.sheet.SyncOutcome
 import java.util.UUID
 import kotlin.time.Clock
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
@@ -138,6 +142,16 @@ class WorkoutRecorder internal constructor(
 
     suspend fun deleteSet(id: RecordId) = commit { setDao.markDeleted(id.value) }
 
+    /** ログインと失敗の状態は保存しない。パスごとに決まるメモリ上の値 */
+    private val lastOutcome = MutableStateFlow(SyncOutcome.Converged)
+
+    val syncStatus: Flow<SyncStatus> = combine(setDao.pendingCount(), lastOutcome) { count, outcome ->
+        SyncStatus(count, outcome == SyncOutcome.NeedsLogin, outcome == SyncOutcome.Failed)
+    }
+
+    internal suspend fun reconcile(sheets: SheetGateway): SyncOutcome =
+        Reconciler(db, sheets).run().also { lastOutcome.value = it }
+
     /** 呼び出し元が取り消されても、コミットと反映の依頼を走りきる。DB の失敗は SQLiteException で呼び出し側へ */
     private suspend fun commit(write: suspend () -> Unit) = withContext(NonCancellable) {
         write()
@@ -186,7 +200,7 @@ private fun SetLoad.gramsColumn() = when (this) {
     SetLoad.Bodyweight -> null
 }
 
-private fun SetRow.toEntry(): SetEntry {
+internal fun SetRow.toEntry(): SetEntry {
     val kg = grams?.let { checkNotNull(Kg.ofGrams(it)) }
     val load = when (LoadType.valueOf(loadType)) {
         LoadType.Load -> SetLoad.Load(checkNotNull(kg))
