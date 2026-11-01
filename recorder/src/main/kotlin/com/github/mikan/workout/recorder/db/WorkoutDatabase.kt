@@ -63,7 +63,29 @@ internal data class SyncMetaRow(@PrimaryKey val id: Int = 0, val sheetId: String
 internal interface ExerciseDao {
     @Query("SELECT * FROM exercise WHERE deleted = 0 ORDER BY id")
     fun active(): Flow<List<ExerciseRow>>
+
+    /** 削除済みの種目のセットも今日の一覧に残るので、負荷種別を引くときは削除済みも含める */
+    @Query("SELECT * FROM exercise")
+    fun all(): Flow<List<ExerciseRow>>
+
+    @Query("SELECT * FROM exercise WHERE id = :id")
+    suspend fun find(id: Long): ExerciseRow
+
+    @Query("SELECT * FROM exercise WHERE name = :name")
+    suspend fun findByName(name: String): ExerciseRow?
+
+    @Insert
+    suspend fun insert(row: ExerciseRow)
+
+    @Query("UPDATE exercise SET name = :name, muscles = :muscles, loadTypes = :loadTypes WHERE id = :id")
+    suspend fun update(id: Long, name: String, muscles: String, loadTypes: String)
+
+    @Query("UPDATE exercise SET deleted = :deleted WHERE id = :id")
+    suspend fun setDeleted(id: Long, deleted: Boolean)
 }
+
+/** 種目ごとの、[day] 以前で最後の日とその日のセット数 */
+internal data class LastDay(val exerciseId: Long, val day: String, val setCount: Int)
 
 @Dao
 internal interface SetDao {
@@ -89,6 +111,26 @@ internal interface SetDao {
         ORDER BY seq""",
     )
     fun previous(exerciseId: Long, today: String): Flow<List<SetRow>>
+
+    /** SQLite は max() と一緒に選んだ列を、最大の行の値にする */
+    @Query(
+        """SELECT exerciseId, max(day) AS day, setCount FROM (
+          SELECT exerciseId, substr(recordedAt, 1, 10) AS day, count(*) AS setCount FROM workout_set
+          WHERE deleted = 0 AND recordedAt < :today
+          GROUP BY exerciseId, day
+        )
+        GROUP BY exerciseId""",
+    )
+    fun lastDays(today: String): Flow<List<LastDay>>
+
+    @Query("SELECT * FROM workout_set WHERE deleted = 0 AND exerciseId = :exerciseId ORDER BY seq DESC LIMIT 1")
+    suspend fun latest(exerciseId: Long): SetRow?
+
+    @Query("UPDATE workout_set SET loadType = :loadType, grams = :grams, reps = :reps, version = version + 1 WHERE recordId = :id AND deleted = 0")
+    suspend fun update(id: String, loadType: String, grams: Int?, reps: Int)
+
+    @Query("UPDATE workout_set SET deleted = 1, version = version + 1 WHERE recordId = :id AND deleted = 0")
+    suspend fun markDeleted(id: String)
 
     // ponytail: 未反映の判定は全行走査。10年分(7万行)でも数 ms の見込み。遅くなったら部分インデックスを足す
     @Query("SELECT * FROM workout_set WHERE version != syncedVersion ORDER BY seq LIMIT 500")

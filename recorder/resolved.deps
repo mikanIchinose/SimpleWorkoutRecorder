@@ -339,6 +339,7 @@ sourceSets:
   - org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.11.0:
       compile: public
   - org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.11.0
+  - org.jetbrains.kotlinx:kotlinx-coroutines-test-jvm:1.11.0
   - org.jetbrains.kotlinx:kotlinx-datetime-jvm:0.8.0:
       compile: public
   - org.jspecify:jspecify:1.0.0
