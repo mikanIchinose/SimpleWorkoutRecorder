@@ -1,5 +1,7 @@
 package com.github.mikan.workout.ui.home
 
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Box
@@ -10,6 +12,7 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
@@ -21,6 +24,7 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.scale
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.PathParser
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.semantics.Role
@@ -37,6 +41,8 @@ enum class BodySide { Front, Back }
 
 private const val FIGURE_WIDTH = 216f
 private const val FIGURE_HEIGHT = 556.2f
+private const val FLIP_MILLIS = 400
+private const val FLIP_CAMERA_DISTANCE = 24f // density を掛けて使う
 
 private val BOTH = setOf(BodySide.Front, BodySide.Back)
 
@@ -104,6 +110,8 @@ private fun shapeOf(muscle: Muscle): MuscleShape = when (muscle) {
   )
 }
 
+private val BodySide.restAngle: Float get() = if (this == BodySide.Front) 0f else 180f
+
 internal fun musclesOn(side: BodySide): List<Muscle> = Muscle.entries.filter { side in shapeOf(it).sides }
 
 /** 見た目が小さい筋肉でも押せるように、絵の中のどこを押しても最も近い筋肉になる。頭を押しても近い筋肉になる */
@@ -118,20 +126,30 @@ fun BodyMap(side: BodySide, selected: Set<Muscle>, onTap: (Muscle) -> Unit, modi
   val colors = MaterialTheme.workoutColors
   val hit = MaterialTheme.colorScheme.error
   val fiber = MaterialTheme.colorScheme.onError
-  val muscles = remember(side) { musclesOn(side).map { it to parse(shapeOf(it).path) } }
+  val angle = animateFloatAsState(side.restAngle, tween(FLIP_MILLIS)) // by で読むと毎フレーム再構成になる
+  val shown by remember { derivedStateOf { if (angle.value < 90f) BodySide.Front else BodySide.Back } }
+  val muscles = remember(shown) { musclesOn(shown).map { it to parse(shapeOf(it).path) } }
   val torso = remember { parse(TORSO) }
-  val fibers = remember(side) { parse(if (side == BodySide.Front) CHEST_FIBERS else BACK_FIBERS) }
+  val fibers = remember(shown) { parse(if (shown == BodySide.Front) CHEST_FIBERS else BACK_FIBERS) }
   val currentOnTap by rememberUpdatedState(onTap)
 
   BoxWithConstraints(modifier.aspectRatio(FIGURE_WIDTH / FIGURE_HEIGHT, matchHeightConstraintsFirst = true)) {
     val perUnit = maxWidth / FIGURE_WIDTH
     Canvas(
-      Modifier.fillMaxSize().pointerInput(side) {
-        detectTapGestures { tap ->
-          val unit = size.width / FIGURE_WIDTH
-          currentOnTap(nearestMuscle(side, tap / unit))
+      Modifier
+        .fillMaxSize()
+        .graphicsLayer {
+          rotationY = angle.value - shown.restAngle
+          cameraDistance = FLIP_CAMERA_DISTANCE * density
         }
-      },
+        .pointerInput(side) {
+          detectTapGestures { tap ->
+            // 当たり判定はカメラの変形を考えないので、回転中の位置は見た目とずれる。回転の始まる前のフレームも含めて無視する
+            if (angle.value != side.restAngle) return@detectTapGestures
+            val unit = size.width / FIGURE_WIDTH
+            currentOnTap(nearestMuscle(side, tap / unit))
+          }
+        },
     ) {
       scale(size.width / FIGURE_WIDTH, pivot = Offset.Zero) {
         drawOval(colors.body, Offset(81f, 6.75f), Size(54f, 67.5f))
@@ -141,7 +159,7 @@ fun BodyMap(side: BodySide, selected: Set<Muscle>, onTap: (Muscle) -> Unit, modi
         drawPath(fibers, fiber, style = Stroke(width = 1f, cap = StrokeCap.Round))
       }
     }
-    musclesOn(side).forEach { muscle ->
+    musclesOn(shown).forEach { muscle ->
       val center = shapeOf(muscle).centers.first()
       val isSelected = muscle in selected
       Box(
