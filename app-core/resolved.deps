@@ -23,6 +23,9 @@ sourceSets:
   - androidx.compose.foundation:foundation-android:1.10.0
   - androidx.compose.foundation:foundation-layout:1.10.0
   - androidx.compose.foundation:foundation-layout-android:1.10.0
+  - androidx.compose.material:material-icons-core:1.7.8
+  - androidx.compose.material:material-icons-core-android:1.7.8
+  - androidx.compose.material:material-icons-extended-android:1.7.8
   - androidx.compose.material:material-ripple:1.8.1
   - androidx.compose.material:material-ripple-android:1.8.1
   - androidx.compose.material3:material3:1.4.0
@@ -192,6 +195,7 @@ sourceSets:
       compile: 'off'
   - org.jetbrains:annotations:23.0.0
   - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
+  - org.jetbrains.kotlin:kotlin-stdlib-common:2.3.20
   - org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0
   - org.jetbrains.kotlinx:kotlinx-coroutines-bom:1.11.0
   - org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0
@@ -225,6 +229,9 @@ sourceSets:
   - androidx.compose.foundation:foundation-android:1.10.0
   - androidx.compose.foundation:foundation-layout:1.10.0
   - androidx.compose.foundation:foundation-layout-android:1.10.0
+  - androidx.compose.material:material-icons-core:1.7.8
+  - androidx.compose.material:material-icons-core-android:1.7.8
+  - androidx.compose.material:material-icons-extended-android:1.7.8
   - androidx.compose.material:material-ripple:1.8.1
   - androidx.compose.material:material-ripple-android:1.8.1
   - androidx.compose.material3:material3:1.4.0
@@ -396,6 +403,7 @@ sourceSets:
   - org.hamcrest:hamcrest-core:1.3
   - org.jetbrains:annotations:23.0.0
   - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
+  - org.jetbrains.kotlin:kotlin-stdlib-common:2.3.20
   - org.jetbrains.kotlin:kotlin-test:2.3.20
   - org.jetbrains.kotlin:kotlin-test-junit:2.3.20
   - org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0
@@ -432,6 +440,9 @@ sourceSets:
   - androidx.compose.foundation:foundation-android:1.10.0
   - androidx.compose.foundation:foundation-layout:1.10.0
   - androidx.compose.foundation:foundation-layout-android:1.10.0
+  - androidx.compose.material:material-icons-core:1.7.8
+  - androidx.compose.material:material-icons-core-android:1.7.8
+  - androidx.compose.material:material-icons-extended-android:1.7.8
   - androidx.compose.material:material-ripple:1.8.1
   - androidx.compose.material:material-ripple-android:1.8.1
   - androidx.compose.material3:material3:1.4.0
@@ -618,6 +629,9 @@ sourceSets:
   - org.hamcrest:hamcrest-library:1.3
   - org.jetbrains:annotations:23.0.0
   - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
+  - org.jetbrains.kotlin:kotlin-stdlib-common:2.3.20
+  - org.jetbrains.kotlin:kotlin-test:2.3.20
+  - org.jetbrains.kotlin:kotlin-test-junit:2.3.20
   - org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0
   - org.jetbrains.kotlinx:kotlinx-coroutines-bom:1.11.0
   - org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0
@@ -1023,6 +1037,72 @@ dependencies:
   - androidx.compose.ui:ui-util:1.12.1
   - androidx.core:core:1.19.1
   - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
+- id: androidx.compose.material:material-icons-core:1.7.8
+  resolvedVersion: 1.7.8
+  artifacts:
+    module:
+      url: https://dl.google.com/dl/android/maven2/androidx/compose/material/material-icons-core/1.7.8/material-icons-core-1.7.8.module
+      sha256: f9d63655bac19ff7f27abf68a9c0f38f5e42c85e365655b990e6e1a317f92e2f
+      cachePath: androidx/compose/material/material-icons-core/1.7.8/material-icons-core-1.7.8.module
+    pom:
+      url: https://dl.google.com/dl/android/maven2/androidx/compose/material/material-icons-core/1.7.8/material-icons-core-1.7.8.pom
+      sha256: eeefc6cd1c66baf21dbf4e916c46504017787784cd2327233cec23806422299a
+      cachePath: androidx/compose/material/material-icons-core/1.7.8/material-icons-core-1.7.8.pom
+  transitiveDependencies:
+  - androidx.compose.material:material-icons-core-android:1.7.8
+- id: androidx.compose.material:material-icons-core-android:1.7.8
+  resolvedVersion: 1.7.8
+  artifacts:
+    aar:
+      url: https://dl.google.com/dl/android/maven2/androidx/compose/material/material-icons-core-android/1.7.8/material-icons-core-android-1.7.8.aar
+      sha256: 332c06b25e662cc417fb087e76b8faa5cb249f4992ffa3360084a3d4ab882284
+      cachePath: androidx/compose/material/material-icons-core-android/1.7.8/material-icons-core-android-1.7.8.aar
+      extracted: androidx/compose/material/material-icons-core-android/1.7.8/material-icons-core-android-1.7.8-exploded
+    module:
+      url: https://dl.google.com/dl/android/maven2/androidx/compose/material/material-icons-core-android/1.7.8/material-icons-core-android-1.7.8.module
+      sha256: 99a1ca83e54261a65eb96d44ea02fae43588be45ade5e97963d73e8489ea4a54
+      cachePath: androidx/compose/material/material-icons-core-android/1.7.8/material-icons-core-android-1.7.8.module
+    pom:
+      url: https://dl.google.com/dl/android/maven2/androidx/compose/material/material-icons-core-android/1.7.8/material-icons-core-android-1.7.8.pom
+      sha256: df671e1144120b43f83464e1e94ff828d0ded8132b3b15b86de07f1b82d0d932
+      cachePath: androidx/compose/material/material-icons-core-android/1.7.8/material-icons-core-android-1.7.8.pom
+  transitiveDependencies:
+  - androidx.compose.ui:ui:1.12.1
+  - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
+- id: androidx.compose.material:material-icons-extended:1.7.8
+  requestedVersion: 1.7.8
+  resolvedVersion: 1.7.8
+  artifacts:
+    module:
+      url: https://dl.google.com/dl/android/maven2/androidx/compose/material/material-icons-extended/1.7.8/material-icons-extended-1.7.8.module
+      sha256: db90152cc18a7f2c3d0931f2032d2c3016f35f82471bf4c9f5620702a0cded95
+      cachePath: androidx/compose/material/material-icons-extended/1.7.8/material-icons-extended-1.7.8.module
+    pom:
+      url: https://dl.google.com/dl/android/maven2/androidx/compose/material/material-icons-extended/1.7.8/material-icons-extended-1.7.8.pom
+      sha256: dad3723163c1b04d0c4cce4d280e7ddc1041b08d73b8c4f8d07a67c755758515
+      cachePath: androidx/compose/material/material-icons-extended/1.7.8/material-icons-extended-1.7.8.pom
+  transitiveDependencies:
+  - androidx.compose.material:material-icons-extended-android:1.7.8
+- id: androidx.compose.material:material-icons-extended-android:1.7.8
+  requestedVersion: 1.7.8
+  resolvedVersion: 1.7.8
+  artifacts:
+    aar:
+      url: https://dl.google.com/dl/android/maven2/androidx/compose/material/material-icons-extended-android/1.7.8/material-icons-extended-android-1.7.8.aar
+      sha256: 64e86269f1106848981dd76f0046f81b46f3bd92efb22645de8fd044c0402b61
+      cachePath: androidx/compose/material/material-icons-extended-android/1.7.8/material-icons-extended-android-1.7.8.aar
+      extracted: androidx/compose/material/material-icons-extended-android/1.7.8/material-icons-extended-android-1.7.8-exploded
+    module:
+      url: https://dl.google.com/dl/android/maven2/androidx/compose/material/material-icons-extended-android/1.7.8/material-icons-extended-android-1.7.8.module
+      sha256: d4d502935e175255fd7730b1c2dce4261799c3a70ae427e1a6a845079fe297f1
+      cachePath: androidx/compose/material/material-icons-extended-android/1.7.8/material-icons-extended-android-1.7.8.module
+    pom:
+      url: https://dl.google.com/dl/android/maven2/androidx/compose/material/material-icons-extended-android/1.7.8/material-icons-extended-android-1.7.8.pom
+      sha256: e1582bfe84d5df59487c3ed2d3399601dc2a16241708ecb6721a25809df8558e
+      cachePath: androidx/compose/material/material-icons-extended-android/1.7.8/material-icons-extended-android-1.7.8.pom
+  transitiveDependencies:
+  - androidx.compose.material:material-icons-core:1.7.8
+  - org.jetbrains.kotlin:kotlin-stdlib-common:2.3.20
 - id: androidx.compose.material:material-ripple:1.8.1
   resolvedVersion: 1.8.1
   artifacts:
@@ -3934,6 +4014,19 @@ dependencies:
       cachePath: org/jetbrains/kotlin/kotlin-stdlib/2.3.20/kotlin-stdlib-2.3.20.pom
   transitiveDependencies:
   - org.jetbrains:annotations:23.0.0
+- id: org.jetbrains.kotlin:kotlin-stdlib-common:2.3.20
+  resolvedVersion: 2.3.20
+  artifacts:
+    module:
+      url: https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-stdlib-common/2.3.20/kotlin-stdlib-common-2.3.20.module
+      sha256: 7d5e33de714cddd75078642098cbcbee97c18398d034b77d32b4b074b9503939
+      cachePath: org/jetbrains/kotlin/kotlin-stdlib-common/2.3.20/kotlin-stdlib-common-2.3.20.module
+    pom:
+      url: https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-stdlib-common/2.3.20/kotlin-stdlib-common-2.3.20.pom
+      sha256: fd7b63edf6f7d6eaebc16a18560bbb928b3342561ea5c9d1f769198b0fe9b988
+      cachePath: org/jetbrains/kotlin/kotlin-stdlib-common/2.3.20/kotlin-stdlib-common-2.3.20.pom
+  transitiveDependencies:
+  - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
 - id: org.jetbrains.kotlin:kotlin-test:2.3.20
   requestedVersion: 2.3.20
   resolvedVersion: 2.3.20
