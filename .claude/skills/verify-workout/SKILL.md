@@ -49,6 +49,7 @@ $C doctor
 | 消えるのを待つ | `$C gone 未反映 --contains --timeout 60` |
 | 入力欄へ入力(ASCII のみ) | `$C tap 種目名` の後に `$C type 'verify press'` |
 | 戻る | `$C back` |
+| 戻るジェスチャー | `$C swipe-back` |
 | スクロール | `$C scroll 600` |
 | いま見えるものの一覧 | `$C texts` |
 | 端末の DB を読む(select のみ) | `$C sql 'select seq, version, syncedVersion from workout_set'` |

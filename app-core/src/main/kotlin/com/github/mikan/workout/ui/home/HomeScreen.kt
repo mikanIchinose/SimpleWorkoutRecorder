@@ -75,6 +75,7 @@ import kotlinx.datetime.number
 @Composable
 fun HomeScreen(
   viewModel: HomeViewModel,
+  isTop: Boolean,
   onOpenRecord: (ExerciseId) -> Unit,
   onOpenToday: () -> Unit,
   onOpenSettings: () -> Unit,
@@ -113,7 +114,8 @@ fun HomeScreen(
     }
   }
 
-  if (muscle != null) {
+  // 戻るジェスチャーの間はホームが下の画面として描かれる。ここでシートのウィンドウを開くとジェスチャーが取り消される
+  if (muscle != null && isTop) {
     ExerciseSheet(
       muscle = muscle,
       exercises = state.exercises,

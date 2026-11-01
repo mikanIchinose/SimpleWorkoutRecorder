@@ -38,6 +38,7 @@ fun MainNavigation() {
           val context = LocalContext.current
           HomeScreen(
             viewModel = viewModel { HomeViewModel(WorkoutRecorder.get(context)) },
+            isTop = backStack.lastOrNull() == Home,
             onOpenRecord = { open(Record(it.value)) },
             onOpenToday = { open(TodaySets) },
             onOpenSettings = { open(Settings) },
