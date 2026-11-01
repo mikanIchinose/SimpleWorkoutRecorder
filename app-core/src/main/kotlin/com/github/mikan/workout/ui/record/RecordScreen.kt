@@ -46,6 +46,7 @@ fun RecordScreen(viewModel: RecordViewModel, onClose: () -> Unit) {
   Column(
     Modifier
       .fillMaxSize()
+      .background(MaterialTheme.colorScheme.background)
       .safeDrawingPadding()
       .verticalScroll(rememberScrollState())
       .padding(horizontal = 20.dp, vertical = 8.dp),

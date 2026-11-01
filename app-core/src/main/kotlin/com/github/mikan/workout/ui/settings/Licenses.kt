@@ -23,7 +23,7 @@ private val licenses = listOf(
 
 @Composable
 fun LicensesScreen(onClose: () -> Unit) {
-  SubScreen("ライセンス", onClose) {
+  SubScreen("ライセンス", onClose, isModal = false) {
     Text(
       "このアプリが使っているオープンソース",
       color = MaterialTheme.colorScheme.onSurfaceVariant,

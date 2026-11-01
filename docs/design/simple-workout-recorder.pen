@@ -1431,7 +1431,25 @@
             },
             "yxVcG": {
               "x": 0,
-              "y": 5
+              "y": 5,
+              "width": "fit_content",
+              "height": "fit_content"
+            },
+            "UQbIn": {
+              "x": 14,
+              "y": 9.5
+            },
+            "Bh021": {
+              "x": 45,
+              "y": 8
+            },
+            "UKpzO": {
+              "x": 57,
+              "y": 9.5
+            },
+            "RKUF3": {
+              "x": 101,
+              "y": 10
             },
             "6jszM": {
               "x": 137
@@ -1560,7 +1578,25 @@
             },
             "yxVcG": {
               "x": 0,
-              "y": 5
+              "y": 5,
+              "width": "fit_content",
+              "height": "fit_content"
+            },
+            "UQbIn": {
+              "x": 14,
+              "y": 9.5
+            },
+            "Bh021": {
+              "x": 45,
+              "y": 8
+            },
+            "UKpzO": {
+              "x": 57,
+              "y": 9.5
+            },
+            "RKUF3": {
+              "x": 101,
+              "y": 10
             },
             "6jszM": {
               "x": 137
@@ -1709,7 +1745,25 @@
             },
             "yxVcG": {
               "x": 0,
-              "y": 5
+              "y": 5,
+              "width": "fit_content",
+              "height": "fit_content"
+            },
+            "UQbIn": {
+              "x": 14,
+              "y": 9.5
+            },
+            "Bh021": {
+              "x": 45,
+              "y": 8
+            },
+            "UKpzO": {
+              "x": 57,
+              "y": 9.5
+            },
+            "RKUF3": {
+              "x": 101,
+              "y": 10
             },
             "6jszM": {
               "x": 137
@@ -2022,7 +2076,25 @@
             },
             "yxVcG": {
               "x": 0,
-              "y": 5
+              "y": 5,
+              "width": "fit_content",
+              "height": "fit_content"
+            },
+            "UQbIn": {
+              "x": 14,
+              "y": 9.5
+            },
+            "Bh021": {
+              "x": 45,
+              "y": 8
+            },
+            "UKpzO": {
+              "x": 57,
+              "y": 9.5
+            },
+            "RKUF3": {
+              "x": 101,
+              "y": 10
             },
             "6jszM": {
               "x": 137
@@ -2578,7 +2650,7 @@
                   "y": 4,
                   "descendants": {
                     "Y66LE": {
-                      "x": 28.833333333333332,
+                      "x": 28.833333333333336,
                       "content": "アシスト",
                       "y": 11
                     }
@@ -2986,7 +3058,7 @@
                   "y": 4,
                   "descendants": {
                     "Y66LE": {
-                      "x": 28.833333333333332,
+                      "x": 28.833333333333336,
                       "content": "アシスト",
                       "y": 11
                     }
@@ -6858,8 +6930,21 @@
           "name": "status",
           "width": "fill_container",
           "descendants": {
+            "ZqH9p": {
+              "x": 20,
+              "y": 9
+            },
             "ldLyT": {
-              "x": 336
+              "x": 336,
+              "width": "fit_content",
+              "height": "fit_content",
+              "y": 10
+            },
+            "bHfWj": {
+              "x": 20
+            },
+            "DmBbd": {
+              "x": 40
             }
           }
         },
@@ -6869,44 +6954,48 @@
           "name": "topbar",
           "width": "fill_container",
           "height": 56,
-          "gap": 4,
+          "gap": 8,
           "padding": [
             0,
-            8
+            20
           ],
           "alignItems": "center",
           "children": [
-            {
-              "type": "frame",
-              "id": "HDM4A",
-              "name": "back",
-              "context": "戻る",
-              "width": 48,
-              "height": 48,
-              "justifyContent": "center",
-              "alignItems": "center",
-              "children": [
-                {
-                  "type": "icon_font",
-                  "id": "fii7u",
-                  "name": "backIcon",
-                  "width": 24,
-                  "height": 24,
-                  "iconFontName": "arrow_back",
-                  "iconFontFamily": "Material Symbols Rounded",
-                  "fill": "$fg"
-                }
-              ]
-            },
             {
               "type": "text",
               "id": "MwlAz",
               "name": "title",
               "fill": "$fg",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
               "content": "設定",
               "fontFamily": "$font-body",
               "fontSize": 20,
               "fontWeight": "700"
+            },
+            {
+              "type": "frame",
+              "id": "0QOw6",
+              "name": "close",
+              "context": "閉じる",
+              "width": 44,
+              "height": 44,
+              "fill": "$raised",
+              "cornerRadius": 22,
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "icon_font",
+                  "id": "efvIr",
+                  "name": "closeIcon",
+                  "width": 22,
+                  "height": 22,
+                  "iconFontName": "close",
+                  "iconFontFamily": "Material Symbols Rounded",
+                  "fill": "$fg"
+                }
+              ]
             }
           ]
         },
@@ -7090,7 +7179,8 @@
           "y": 893,
           "descendants": {
             "WjSSO": {
-              "x": 152
+              "x": 152,
+              "y": 10
             }
           }
         }
@@ -7118,8 +7208,21 @@
           "name": "status",
           "width": "fill_container",
           "descendants": {
+            "ZqH9p": {
+              "x": 20,
+              "y": 9
+            },
             "ldLyT": {
-              "x": 336
+              "x": 336,
+              "width": "fit_content",
+              "height": "fit_content",
+              "y": 10
+            },
+            "bHfWj": {
+              "x": 20
+            },
+            "DmBbd": {
+              "x": 40
             }
           }
         },
@@ -7129,44 +7232,48 @@
           "name": "topbar",
           "width": "fill_container",
           "height": 56,
-          "gap": 4,
+          "gap": 8,
           "padding": [
             0,
-            8
+            20
           ],
           "alignItems": "center",
           "children": [
-            {
-              "type": "frame",
-              "id": "QSFij",
-              "name": "back",
-              "context": "戻る",
-              "width": 48,
-              "height": 48,
-              "justifyContent": "center",
-              "alignItems": "center",
-              "children": [
-                {
-                  "type": "icon_font",
-                  "id": "cWFR3",
-                  "name": "backIcon",
-                  "width": 24,
-                  "height": 24,
-                  "iconFontName": "arrow_back",
-                  "iconFontFamily": "Material Symbols Rounded",
-                  "fill": "$fg"
-                }
-              ]
-            },
             {
               "type": "text",
               "id": "V1QO9",
               "name": "title",
               "fill": "$fg",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
               "content": "設定",
               "fontFamily": "$font-body",
               "fontSize": 20,
               "fontWeight": "700"
+            },
+            {
+              "type": "frame",
+              "id": "fQEpR",
+              "name": "close",
+              "context": "閉じる",
+              "width": 44,
+              "height": 44,
+              "fill": "$raised",
+              "cornerRadius": 22,
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "icon_font",
+                  "id": "KlzBx",
+                  "name": "closeIcon",
+                  "width": 22,
+                  "height": 22,
+                  "iconFontName": "close",
+                  "iconFontFamily": "Material Symbols Rounded",
+                  "fill": "$fg"
+                }
+              ]
             }
           ]
         },
@@ -7247,7 +7354,8 @@
                   "descendants": {
                     "BAx1r": {
                       "content": "Google でログイン",
-                      "x": 99
+                      "x": 99,
+                      "y": 15.5
                     }
                   }
                 }
@@ -7338,7 +7446,8 @@
           "y": 893,
           "descendants": {
             "WjSSO": {
-              "x": 152
+              "x": 152,
+              "y": 10
             }
           }
         }
@@ -7366,8 +7475,21 @@
           "name": "status",
           "width": "fill_container",
           "descendants": {
+            "ZqH9p": {
+              "x": 20,
+              "y": 9
+            },
             "ldLyT": {
-              "x": 336
+              "x": 336,
+              "width": "fit_content",
+              "height": "fit_content",
+              "y": 10
+            },
+            "bHfWj": {
+              "x": 20
+            },
+            "DmBbd": {
+              "x": 40
             }
           }
         },
@@ -7644,7 +7766,8 @@
           "y": 893,
           "descendants": {
             "WjSSO": {
-              "x": 152
+              "x": 152,
+              "y": 10
             }
           }
         }
@@ -7724,7 +7847,25 @@
             },
             "yxVcG": {
               "x": 0,
-              "y": 5
+              "y": 5,
+              "width": "fit_content",
+              "height": "fit_content"
+            },
+            "UQbIn": {
+              "x": 14,
+              "y": 9.5
+            },
+            "Bh021": {
+              "x": 45,
+              "y": 8
+            },
+            "UKpzO": {
+              "x": 57,
+              "y": 9.5
+            },
+            "RKUF3": {
+              "x": 101,
+              "y": 10
             },
             "6jszM": {
               "x": 137
