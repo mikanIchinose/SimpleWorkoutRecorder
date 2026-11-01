@@ -50,7 +50,6 @@ import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -70,9 +69,7 @@ import com.github.mikan.workout.recorder.SyncStatus
 import com.github.mikan.workout.theme.DisplayFont
 import com.github.mikan.workout.theme.NumberFont
 import com.github.mikan.workout.theme.workoutColors
-import com.github.mikan.workout.ui.CloseButton
 import com.github.mikan.workout.ui.SegmentedSwitch
-import kotlinx.coroutines.launch
 import kotlinx.datetime.number
 
 @Composable
@@ -185,7 +182,6 @@ private fun ExerciseSheet(
   onDelete: (ExerciseId) -> Unit,
 ) {
   val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-  val scope = rememberCoroutineScope()
   var deleting by rememberSaveable { mutableStateOf<Long?>(null) }
 
   ModalBottomSheet(
@@ -199,10 +195,7 @@ private fun ExerciseSheet(
       Modifier.padding(start = 20.dp, end = 20.dp, top = 20.dp, bottom = 8.dp).navigationBarsPadding(),
       verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-      Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        Text(muscle.label, Modifier.weight(1f), style = TextStyle(fontFamily = DisplayFont, fontSize = 24.sp))
-        CloseButton { scope.launch { sheetState.hide() }.invokeOnCompletion { onDismiss() } }
-      }
+      Text(muscle.label, style = TextStyle(fontFamily = DisplayFont, fontSize = 24.sp))
       LazyColumn(Modifier.weight(1f, fill = false), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         items(exercises, key = { it.exercise.id.value }) { summary ->
           ExerciseRow(
