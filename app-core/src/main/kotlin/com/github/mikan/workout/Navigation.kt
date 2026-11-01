@@ -4,6 +4,7 @@ import androidx.compose.animation.ContentTransform
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleOut
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutHorizontally
@@ -34,6 +35,9 @@ import com.github.mikan.workout.ui.today.TodaySetsScreen
 import com.github.mikan.workout.ui.today.TodaySetsViewModel
 
 private const val TransitionMillis = 300
+private const val ClosingScale = 0.9f
+
+private fun shrink() = scaleOut(tween(TransitionMillis), targetScale = ClosingScale)
 
 private fun transition(open: () -> ContentTransform, close: () -> ContentTransform) = metadata {
   put(NavDisplay.TransitionKey) { open() }
@@ -44,12 +48,12 @@ private fun transition(open: () -> ContentTransform, close: () -> ContentTransfo
 private val Modal = transition(
   // 下の画面を動かさず、遷移が終わるまで残す。ExitTransition.None だと遷移の始めに消える
   open = { slideInVertically(tween(TransitionMillis)) { it } togetherWith fadeOut(tween(TransitionMillis), targetAlpha = 1f) },
-  close = { EnterTransition.None togetherWith slideOutVertically(tween(TransitionMillis)) { it } },
+  close = { EnterTransition.None togetherWith (slideOutVertically(tween(TransitionMillis)) { it } + shrink()) },
 )
 
 private val Push = transition(
   open = { slideInHorizontally(tween(TransitionMillis)) { it } togetherWith slideOutHorizontally(tween(TransitionMillis)) { -it / 4 } },
-  close = { slideInHorizontally(tween(TransitionMillis)) { -it / 4 } togetherWith slideOutHorizontally(tween(TransitionMillis)) { it } },
+  close = { slideInHorizontally(tween(TransitionMillis)) { -it / 4 } togetherWith (slideOutHorizontally(tween(TransitionMillis)) { it } + shrink()) },
 )
 
 @Composable
