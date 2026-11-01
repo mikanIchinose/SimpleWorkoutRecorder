@@ -5,6 +5,7 @@ import androidx.room3.Room
 import androidx.test.core.app.ApplicationProvider
 import com.github.mikan.workout.recorder.db.WorkoutDatabase
 import com.github.mikan.workout.recorder.db.configured
+import com.github.mikan.workout.recorder.sheet.GoogleAuth
 import com.github.mikan.workout.recorder.sheet.SheetFailure
 import com.github.mikan.workout.recorder.sheet.SheetGateway
 import com.github.mikan.workout.recorder.sheet.SyncOutcome
@@ -31,6 +32,7 @@ class ReconcilerTest {
         db = db,
         clock = WallClock(object : Clock { override fun now() = this@ReconcilerTest.now }) { TimeZone.UTC },
         enqueueSync = { syncRequests++ },
+        auth = GoogleAuth(context),
     )
 
     @AfterTest

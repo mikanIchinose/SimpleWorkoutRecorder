@@ -7,6 +7,7 @@ import arrow.core.left
 import arrow.core.right
 import com.github.mikan.workout.recorder.db.WorkoutDatabase
 import com.github.mikan.workout.recorder.db.configured
+import com.github.mikan.workout.recorder.sheet.GoogleAuth
 import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -47,6 +48,7 @@ class WorkoutRecorderTest {
         db = database,
         clock = WallClock(object : Clock { override fun now() = this@WorkoutRecorderTest.now }) { TimeZone.UTC },
         enqueueSync = { syncRequests++ },
+        auth = GoogleAuth(context),
     )
 
     @AfterTest
@@ -267,6 +269,7 @@ class WorkoutRecorderTest {
             db = db,
             clock = WallClock(object : Clock { override fun now() = start + scheduler.currentTime.milliseconds }) { TimeZone.UTC },
             enqueueSync = {},
+            auth = GoogleAuth(context),
         )
         val id = benchPress()
         recorder.saveSet(id, entry("60", 8))

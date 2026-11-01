@@ -1,8 +1,15 @@
 package com.github.mikan.workout.recorder
 
 import android.content.Context
+import android.content.IntentSender
 import androidx.room3.Room
 import androidx.room3.withWriteTransaction
+import androidx.work.BackoffPolicy
+import androidx.work.Constraints
+import androidx.work.ExistingWorkPolicy
+import androidx.work.NetworkType
+import androidx.work.OneTimeWorkRequestBuilder
+import androidx.work.WorkManager
 import arrow.core.Either
 import arrow.core.left
 import arrow.core.right
@@ -10,10 +17,16 @@ import com.github.mikan.workout.recorder.db.ExerciseRow
 import com.github.mikan.workout.recorder.db.SetRow
 import com.github.mikan.workout.recorder.db.WorkoutDatabase
 import com.github.mikan.workout.recorder.db.configured
+import com.github.mikan.workout.recorder.sheet.GoogleAuth
+import com.github.mikan.workout.recorder.sheet.GoogleSheets
 import com.github.mikan.workout.recorder.sheet.Reconciler
 import com.github.mikan.workout.recorder.sheet.SheetGateway
 import com.github.mikan.workout.recorder.sheet.SyncOutcome
+import com.github.mikan.workout.recorder.sheet.SyncWorker
+import com.google.android.gms.common.api.ApiException
+import java.io.IOException
 import java.util.UUID
+import java.util.concurrent.TimeUnit
 import kotlin.time.Clock
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.NonCancellable
@@ -38,6 +51,7 @@ class WorkoutRecorder internal constructor(
     private val db: WorkoutDatabase,
     private val clock: WallClock,
     private val enqueueSync: () -> Unit,
+    private val auth: GoogleAuth,
 ) {
     private val exerciseDao = db.exercises()
     private val setDao = db.sets()
@@ -149,8 +163,27 @@ class WorkoutRecorder internal constructor(
         SyncStatus(count, outcome == SyncOutcome.NeedsLogin, outcome == SyncOutcome.Failed)
     }
 
+    /** 何度呼んでもよい */
+    fun requestSync() = enqueueSync()
+
+    /** 毎回 Play Services に聞く。保存しない */
+    suspend fun loginState(): LoginState = auth.loginState()
+
+    /** false は取り消せなかった */
+    suspend fun logout(): Boolean = try {
+        auth.revoke()
+        lastOutcome.value = SyncOutcome.NeedsLogin
+        true
+    } catch (_: IOException) {
+        false
+    } catch (_: ApiException) {
+        false
+    }
+
     internal suspend fun reconcile(sheets: SheetGateway): SyncOutcome =
         Reconciler(db, sheets).run().also { lastOutcome.value = it }
+
+    internal suspend fun reconcileWithGoogle(): SyncOutcome = reconcile(GoogleSheets(auth::accessToken, auth::invalidate))
 
     /** 呼び出し元が取り消されても、コミットと反映の依頼を走りきる。DB の失敗は SQLiteException で呼び出し側へ */
     private suspend fun commit(write: suspend () -> Unit) = withContext(NonCancellable) {
@@ -166,10 +199,32 @@ class WorkoutRecorder internal constructor(
         fun get(context: Context): WorkoutRecorder = instance ?: WorkoutRecorder(
             db = Room.databaseBuilder<WorkoutDatabase>(context.applicationContext, "workout.db").configured().build(),
             clock = WallClock(Clock.System) { TimeZone.currentSystemDefault() },
-            // ponytail: シートへの書き込みができるまで依頼先がない。SyncWorker を作るときにつなぐ
-            enqueueSync = {},
+            enqueueSync = { enqueueSyncWork(context.applicationContext) },
+            auth = GoogleAuth(context.applicationContext),
         ).also { instance = it }
     }
+}
+
+sealed interface LoginState {
+    data object LoggedIn : LoginState
+
+    /** [consent] を起動すると同意の画面が出る */
+    data class NeedsLogin(val consent: IntentSender) : LoginState
+
+    /** 確認できない。ボタンを出さない */
+    data object Unknown : LoginState
+}
+
+/** 一意のチェーンが「同時に1パス」を保証する。後ろに1つ並ぶので、走行中の保存も取りこぼさない */
+private fun enqueueSyncWork(context: Context) {
+    WorkManager.getInstance(context).enqueueUniqueWork(
+        "sync",
+        ExistingWorkPolicy.APPEND_OR_REPLACE,
+        OneTimeWorkRequestBuilder<SyncWorker>()
+            .setConstraints(Constraints(requiredNetworkType = NetworkType.CONNECTED))
+            .setBackoffCriteria(BackoffPolicy.LINEAR, 30, TimeUnit.SECONDS)
+            .build(),
+    )
 }
 
 /** "2026-10-31T10:24:05" の日付の部分 */

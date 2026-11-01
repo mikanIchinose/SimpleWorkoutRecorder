@@ -1,6 +1,6 @@
 ---
 id: 9
-status: todo
+status: done
 depends_on: [3, 8]
 ---
 
@@ -25,3 +25,7 @@ depends_on: [3, 8]
 - HTTP 状態から `SheetFailure` への変換のテストがあり、`lightbuild test recorder:hostTest` が成功する
 - `SyncOutcome` から Worker の結果への変換のテストがあり、`lightbuild test recorder:deviceTest` が成功する
 - 実機で保存すると、本物のシートに1行入る
+
+## 未確認
+
+本物のシートに1行入ることは未確認。エミュレーターに Google アカウントがなく、同意の画面もログイン画面の実装を待つ。
