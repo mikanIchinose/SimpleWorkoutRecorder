@@ -107,7 +107,7 @@ stateDiagram-v2
   state "再試行待ち" as Backoff
   state "エラー表示で停止" as Failed
   state "1回のパス" as Pass {
-    state "シート作成と付け替え" as Adopt
+    state "シートの引き取りか作成と確認の読み取り" as Adopt
     state "未反映の取り出しとA列の読み取りと差分計算" as Plan
     state "batchUpdate" as Apply
     state "ack" as Ack
@@ -138,10 +138,10 @@ stateDiagram-v2
 1. 未反映はセットの列からの導出だけで決まる。独立したキュー、件数、フラグ、「送信中」の状態はないので、プロセス死で取り残されるものがない。
 2. `0 ≤ syncedVersion ≤ version`。`syncedVersion` は単調増加で、シートの付け替えのときだけ 0 に戻る。
 3. シートの行番号は永続化しない。1回の読み取りとそれに続く1回の `batchUpdate` の間だけ有効。
-4. `syncedVersion` と `sheetId` の書き手は照合だけ。内容と `version`、`deleted` の書き手は利用者の操作だけ。
+4. `syncedVersion` と `sheetId`、`confirmed` の書き手は照合だけ。内容と `version`、`deleted` の書き手は利用者の操作だけ。
 5. ack は `batchUpdate` の 2xx の後にだけ行い、送った版を使う。今の版は読まない。
 6. `exerciseName` と `recordedAt` は INSERT 後に変わらない。
-7. 削除印は生きた状態に戻らず、版も凍結される。消えるのはシートの付け替え時だけ。
+7. 削除印は生きた状態に戻らず、版も凍結される。消えるのは新しく作ったシートへ付け替えるときだけ。既存のシートを引き取るときは、残っている行を消すために保つ。
 8. 種目の行は物理削除しない。`name` は削除済みを含めて一意。
 9. 照合が触るシートの行は、未反映の記録ID、削除印の記録ID、重複した UUID の行だけ。不明な ID、空欄、手入力の行には触らない。
 10. 同時に走るパスは1つ。編集モードの行は最大1つ(`RowEdit?`)で、今の一覧にある行だけ。

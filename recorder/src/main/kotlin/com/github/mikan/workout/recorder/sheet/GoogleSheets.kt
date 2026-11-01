@@ -7,6 +7,7 @@ import com.github.mikan.workout.recorder.SetLoad
 import java.io.IOException
 import java.net.HttpURLConnection
 import java.net.URL
+import java.net.URLEncoder
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.datetime.LocalDateTime
@@ -41,6 +42,12 @@ internal class GoogleSheets(
 ) : SheetGateway {
     override suspend fun createSheet(): Either<SheetFailure, SheetId> =
         call("POST", SHEETS, createBody()) { SheetId(it.getString("spreadsheetId")) }
+
+    override suspend fun findSheets(): Either<SheetFailure, List<SheetId>> =
+        call("GET", "$DRIVE?q=${URLEncoder.encode(FIND_QUERY, "UTF-8")}&orderBy=modifiedTime+desc&fields=files(id)", null) {
+            val files = it.getJSONArray("files")
+            List(files.length()) { i -> SheetId(files.getJSONObject(i).getString("id")) }
+        }
 
     override suspend fun readRecordIds(id: SheetId): Either<SheetFailure, List<String>> = either {
         // ゴミ箱内も完全削除の直後も Sheets API は 200 を返す。削除の検出は Drive だけが頼り
@@ -188,6 +195,8 @@ internal fun sendOverHttp(request: HttpRequest): HttpResponse {
 private const val SHEETS = "https://sheets.googleapis.com/v4/spreadsheets"
 private const val DRIVE = "https://www.googleapis.com/drive/v3/files"
 private const val SHEET_TITLE = "筋トレ記録"
+private const val FIND_QUERY =
+    "name = '$SHEET_TITLE' and mimeType = 'application/vnd.google-apps.spreadsheet' and trashed = false"
 
 /** 作成時に指定する、唯一のタブの id。名前と違い、タブの並べ替えや改名で変わらない */
 private const val TAB = 0

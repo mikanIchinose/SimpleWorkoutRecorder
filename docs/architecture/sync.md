@@ -17,6 +17,7 @@ internal fun planWrite(pending: List<PendingSet>, tombstones: Set<RecordId>, rec
 /** シートの唯一の継ぎ目。実装は GoogleSheets とテスト用の FakeSheet。HTTP の型を出さない。 */
 internal interface SheetGateway {
   suspend fun createSheet(): Either<SheetFailure, SheetId>
+  suspend fun findSheets(): Either<SheetFailure, List<SheetId>>                 // ゴミ箱を除く同名のシート。新しい順
   suspend fun readRecordIds(id: SheetId): Either<SheetFailure, List<String>>   // シートがゴミ箱でも Missing
   suspend fun apply(id: SheetId, write: SheetWrite): Either<SheetFailure, Unit> // 全部適用か、何も適用しないか
 }
@@ -41,18 +42,25 @@ internal class SyncWorker(c: Context, p: WorkerParameters) : CoroutineWorker(c, 
 
 **1回のパス(make-operations-idempotent)**
 ```text
-sheetId = meta.sheetId ?: adoptNewSheet()        // FR-12。未反映0件でも作る。未ログインならここで NeedsLogin
+sheetId = meta.sheetId ?: moveToSheet(mayCreate = true)  // FR-12。未反映0件でも用意する。未ログインならここで NeedsLogin
+confirmed でなければ sheets.readRecordIds(sheetId) で確かめ、読めたら confirmed にする
 loop:
   pending = dao.pending(limit = 500)             // 空ならネットワークに触らず Converged
   column  = sheets.readRecordIds(sheetId)        // 行番号はこの読み取りのたびに作り直す
   write   = planWrite(pending, dao.tombstoneIds(), column)
   if write が空でない: sheets.apply(sheetId, write)
   dao.ack(pending)                               // 2xx の後だけ。トランザクション
-Left(Missing) → adoptNewSheet(); loop へ戻る  /  Left(NeedsLogin, Unavailable, Rejected) → 対応する結果を返す
+Left(Missing) → moveToSheet(mayCreate = confirmed); loop へ戻る  /  Left(NeedsLogin, Unavailable, Rejected) → 対応する結果を返す
 
-adoptNewSheet: createSheet(ヘッダー込み) のあと、1トランザクションで
-  meta.sheetId を更新 / DELETE WHERE deleted=1 / UPDATE SET syncedVersion=0
+moveToSheet: findSheets() のうち今のシート以外で最も新しいものへ
+  あれば引き取る: 1トランザクションで meta.sheetId を更新(confirmed=0) / UPDATE SET syncedVersion=0。削除印は残す
+  なければ mayCreate のときだけ createSheet(ヘッダー込み) のあと、上に加えて DELETE WHERE deleted=1
+  mayCreate でなければ Unavailable で後で試す
+  移った先を読めたら confirmed にする
 ```
+シートの作成は冪等にできない(`spreadsheets.create` に冪等キーがなく、Workspace ファイルに事前生成の ID も使えない)。応答を失っても一覧で孤児を引き取り、読めたことのないシートの `Missing` では作らないことで、シートが増えるのを防ぐ。
+
+残る限界: 読めたことのあるシートが見えなくなり、移動先の作成の応答も失われ、一覧からも見えないときは、もう1つ作る(シートを失う原因1つと応答の喪失1つで計3シート)。読めたことのないシートが完全に削除されると、作らずに再試行を続ける。データは端末に残る。
 **`planWrite` の規則**
 1. A列のうち UUID 形式の値だけを `記録ID → 行番号のリスト` にする。ヘッダー、空欄、手入力の値は扱わない。
 2. 同じ UUID が複数行あれば、最初の行以外を削除する。
@@ -71,6 +79,7 @@ adoptNewSheet: createSheet(ヘッダー込み) のあと、1トランザクシ�
 | 用途 | API | 要点 |
 |---|---|---|
 | シート作成(FR-12, 17) | `spreadsheets.create` | タブ1つ(`sheetId=0`)、ヘッダー行込み |
+| シートの一覧 | Drive `files.list`(`name`、`mimeType`、`trashed = false`、`orderBy=modifiedTime desc`) | `drive.file` なので、このアプリが作ったか開いたファイルだけが対象。改名されたシートは見つからない |
 | A列の読み取り | `values:batchGetByDataFilter`(`gridRange` で `sheetId=0` の A列、`majorDimension=COLUMNS`) | 書き込みと同じタブを id で指す。タブの並べ替えや改名で食い違わない |
 | ゴミ箱の確認 | Drive `files.get?fields=trashed` | 読み取りの前に毎回。ゴミ箱内も完全削除の直後も Sheets API は 200 を返すため、検出はこの確認に頼る |
 | 書き込み | `spreadsheets.batchUpdate`(1回) | `AppendDimension`(行削除があるときだけ), `UpdateCells`, `DeleteDimension`, `AppendCells` を1リクエストに。公式仕様で全適用か全不適用、かつ指定順 |
@@ -78,7 +87,7 @@ adoptNewSheet: createSheet(ヘッダー込み) のあと、1トランザクシ�
 
 | 応答 | 変換 | 処理 |
 |---|---|---|
-| Drive 404、`trashed=true`、Sheets 404 | `Missing` | 新シートへ付け替えて全書き出し(FR-17) |
+| Drive 404、`trashed=true`、Sheets 404 | `Missing` | 別のシートがあれば引き取り、なければ新シートを作って全書き出し(FR-17)。読めたことのないシートなら作らず後で試す |
 | 401 | `clearToken` して1回だけ再取得。だめなら `NeedsLogin` | 再試行しない。チップで知らせ、ログインは設定画面で行う |
 | `authorize` が `hasResolution` | `NeedsLogin` | 同上 |
 | IOException、タイムアウト、429、5xx、403 の `rateLimitExceeded` と `userRateLimitExceeded` | `Unavailable` | WorkManager が再試行 |

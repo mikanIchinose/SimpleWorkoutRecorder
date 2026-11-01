@@ -27,9 +27,14 @@ CREATE TABLE workout_set (
 );
 CREATE INDEX set_by_exercise ON workout_set(exerciseId, recordedAt);
 CREATE INDEX set_by_time ON workout_set(recordedAt);
-CREATE TABLE sync_meta (id INTEGER PRIMARY KEY CHECK (id = 0), sheetId TEXT);
+CREATE TABLE sync_meta (
+  id        INTEGER PRIMARY KEY,
+  sheetId   TEXT,
+  confirmed INTEGER NOT NULL DEFAULT 1              -- このシートを一度でも読めたか。読めていなければ Missing でも次を作らない
+);
 ```
 - 「シートに書くべき内容」はセットの列からの純粋な写像 `toSheetRow()` で求める。別に保存しない。
+- 版1から2への移行で、既存のシートは `confirmed=1`(読めていた扱い)にする。さもないと既に失われたシートで同期が止まり続ける。
 - 削除印は行の状態であり、操作ログではない。1セットに最大1つで、順序も履歴もない。反映後も残し、遅れて届いた行を次のパスで消せるようにする。
 - `syncedVersion` を nullable にしないのは、`version != NULL` が SQL で真にならず未反映を取りこぼすから。
 - `sheetId` を Room に置くのは、シートの付け替えと全セットのリセットを1トランザクションにするため(FR-17)。トークンとログイン状態は保存せず、`needsLogin` はパスごとに決まるメモリ上の値とする。
