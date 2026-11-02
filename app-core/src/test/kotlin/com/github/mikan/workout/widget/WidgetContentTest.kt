@@ -12,7 +12,7 @@ class WidgetContentTest {
 
   @Test
   fun 今日セットがあれば今日のセット数を出す() {
-    assertEquals(Header("今日", "3 セット", "やった", done = true), calendar(LocalDate(2026, 11, 1), today to 3).header())
+    assertEquals(Header("今日", "3 セット", "✓", done = true), calendar(LocalDate(2026, 11, 1), today to 3).header())
   }
 
   @Test
@@ -27,7 +27,7 @@ class WidgetContentTest {
 
   @Test
   fun セットが一度もなければその旨だけ出す() {
-    assertEquals(Header(null, "まだセットがない", null), calendar().header())
+    assertEquals(Header(null, "記録なし", null), calendar().header())
   }
 
   @Test

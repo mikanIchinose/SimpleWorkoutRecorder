@@ -11,8 +11,8 @@ import kotlinx.datetime.plus
 internal data class Header(val label: String?, val title: String, val pill: String?, val done: Boolean = false)
 
 internal fun SetCalendar.header(): Header {
-  setsByDay[today]?.let { return Header("今日", "$it セット", "やった", done = true) }
-  val last = previousDay ?: return Header(null, "まだセットがない", null)
+  setsByDay[today]?.let { return Header("今日", "$it セット", "✓", done = true) }
+  val last = previousDay ?: return Header(null, "記録なし", null)
   val days = last.daysUntil(today)
   return Header("前回", last.text(), if (days == 1) "昨日" else "${days}日前")
 }

@@ -8003,7 +8003,7 @@
                           "id": "3lNtd",
                           "name": "pillText",
                           "fill": "$ok",
-                          "content": "やった",
+                          "content": "✓",
                           "fontFamily": "$font-body",
                           "fontSize": 13,
                           "fontWeight": "700"
@@ -12393,7 +12393,7 @@
                           "id": "QZxO1",
                           "name": "date",
                           "fill": "$fg",
-                          "content": "まだセットがない",
+                          "content": "記録なし",
                           "fontFamily": "$font-body",
                           "fontSize": 21,
                           "fontWeight": "700"
@@ -13536,7 +13536,7 @@
                           "id": "w0YwD",
                           "name": "pillText",
                           "fill": "$ok",
-                          "content": "やった",
+                          "content": "✓",
                           "fontFamily": "$font-body",
                           "fontSize": 13,
                           "fontWeight": "700"
@@ -17926,7 +17926,7 @@
                           "id": "UJ9tT",
                           "name": "date",
                           "fill": "$fg",
-                          "content": "まだセットがない",
+                          "content": "記録なし",
                           "fontFamily": "$font-body",
                           "fontSize": 21,
                           "fontWeight": "700"
