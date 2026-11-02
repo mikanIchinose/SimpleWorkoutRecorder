@@ -75,6 +75,40 @@ class WorkoutRecorderTest {
     }
 
     @Test
+    fun `セットが1件もなければカレンダーは空で前回もない`() = runBlocking {
+        assertEquals(SetCalendar(LocalDate(2026, 10, 31), null, emptyMap()), recorder.setCalendar().first())
+    }
+
+    @Test
+    fun `カレンダーは先々月の1日から日ごとのセット数を種目をまたいで数え、削除したセットを数えない`() = runBlocking {
+        val bench = benchPress()
+        val dips = exercise("ディップス").id
+        at("2026-07-31T23:00:00Z")
+        recorder.saveSet(bench, entry("60", 8))
+        at("2026-08-01T00:00:00Z")
+        recorder.saveSet(bench, entry("60", 8))
+        at("2026-10-31T10:00:00Z")
+        repeat(2) { recorder.saveSet(bench, entry("60", 8)) }
+        recorder.saveSet(dips, entry("10", 8))
+        recorder.deleteSet(recorder.todaySets().first().first().id)
+        assertEquals(
+            mapOf(LocalDate(2026, 8, 1) to 1, LocalDate(2026, 10, 31) to 2),
+            recorder.setCalendar().first().setsByDay,
+        )
+    }
+
+    @Test
+    fun `カレンダーの前回は全種目で今日より前の最後の日で、カレンダーの範囲より古くてもよい`() = runBlocking {
+        val id = benchPress()
+        at("2026-03-02T10:00:00Z")
+        recorder.saveSet(id, entry("60", 8))
+        at("2026-10-31T10:00:00Z")
+        assertEquals(LocalDate(2026, 3, 2), recorder.setCalendar().first().previousDay)
+        recorder.saveSet(id, entry("60", 8))
+        assertEquals(LocalDate(2026, 3, 2), recorder.setCalendar().first().previousDay)
+    }
+
+    @Test
     fun `種目の一覧は最後の日とその日のセット数を今日を除いて示す`() = runBlocking {
         val id = benchPress()
         assertNull(recorder.exercises(Muscle.Chest).first().first { it.exercise.id == id }.previousDay)

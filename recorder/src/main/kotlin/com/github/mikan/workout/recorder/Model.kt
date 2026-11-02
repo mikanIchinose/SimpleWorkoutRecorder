@@ -83,6 +83,9 @@ data class ExerciseSummary(val exercise: Exercise, val previousDay: LocalDate?, 
 
 data class Previous(val day: LocalDate, val sets: List<SetEntry>)
 
+/** [setsByDay] は先々月の1日から。[previousDay] はその範囲より古いこともある */
+data class SetCalendar(val today: LocalDate, val previousDay: LocalDate?, val setsByDay: Map<LocalDate, Int>)
+
 data class SyncStatus(val pendingCount: Int, val needsLogin: Boolean, val failed: Boolean)
 
 class ExerciseForm internal constructor(val name: String, val muscles: Set<Muscle>, val loadTypes: List<LoadType>)

@@ -93,6 +93,8 @@ internal interface ExerciseDao {
 /** 種目ごとの、[day] 以前で最後の日とその日のセット数 */
 internal data class LastDay(val exerciseId: Long, val day: String, val setCount: Int)
 
+internal data class DayCount(val day: String, val setCount: Int)
+
 @Dao
 internal interface SetDao {
     @Insert
@@ -128,6 +130,17 @@ internal interface SetDao {
         GROUP BY exerciseId""",
     )
     fun lastDays(today: String): Flow<List<LastDay>>
+
+    @Query(
+        """SELECT substr(recordedAt, 1, 10) AS day, count(*) AS setCount FROM workout_set
+        WHERE deleted = 0 AND recordedAt >= :from
+        GROUP BY day""",
+    )
+    fun countsByDay(from: String): Flow<List<DayCount>>
+
+    /** 全種目で [today] より前の、最後の日 */
+    @Query("SELECT max(substr(recordedAt, 1, 10)) FROM workout_set WHERE deleted = 0 AND recordedAt < :today")
+    fun previousDay(today: String): Flow<String?>
 
     @Query("SELECT * FROM workout_set WHERE deleted = 0 AND exerciseId = :exerciseId ORDER BY seq DESC LIMIT 1")
     suspend fun latest(exerciseId: Long): SetRow?

@@ -43,6 +43,7 @@ import kotlinx.coroutines.withContext
 import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.TimeZone
+import kotlinx.datetime.minus
 import kotlinx.datetime.plus
 
 /** 画面が触る唯一の入口。反映、日付、スキーマを隠す */
@@ -129,6 +130,15 @@ class WorkoutRecorder internal constructor(
                     Previous(LocalDate.parse(first.recordedAt.take(DAY_LENGTH)), rows.map { it.toEntry() })
                 }
             }
+
+    /** 反映で版だけが進んでも流れない */
+    fun setCalendar(): Flow<SetCalendar> =
+        today.flatMapLatest { day ->
+            val from = LocalDate(day.year, day.month, 1).minus(2, DateTimeUnit.MONTH)
+            combine(setDao.countsByDay(from.toString()), setDao.previousDay(day.toString())) { counts, previous ->
+                SetCalendar(day, previous?.let(LocalDate::parse), counts.associate { LocalDate.parse(it.day) to it.setCount })
+            }
+        }.distinctUntilChanged()
 
     suspend fun firstDraft(exerciseId: ExerciseId): EntryDraft =
         EntryDraft.from(

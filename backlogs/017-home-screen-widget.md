@@ -1,6 +1,6 @@
 ---
 id: 17
-status: todo
+status: done
 depends_on: []
 ---
 
@@ -12,7 +12,7 @@ depends_on: []
 
 ## 作業
 
-- Jetpack Glance を導入し、4×2 のウィジェットを manifest に登録する
+- Jetpack Glance を導入し、4×2 で横幅を変えられるウィジェットを manifest に登録する
 - `WorkoutRecorder`: 日ごとのセット数を返すメソッドを追加する(`deleted = 0` を日付でまとめる)
 - カレンダーは `provideContent` の外で Bitmap に描き、状態は今日、昨日、N 日前、セットなしの4つとする
 - 濃さはセット数 1〜9、10〜19、20 以上。実機で見て調整する
