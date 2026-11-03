@@ -16,8 +16,8 @@ from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
-APK = ROOT / "app/build/app-debug.apk"
-PACKAGE = "com.github.mikan.workout"
+APK = ROOT / "app-dev/build/app-dev-debug.apk"
+PACKAGE = "com.github.mikan.workout.debug"
 HOME_READY = "鍛えたい筋肉をタップ"
 ARTIFACTS = ROOT / "artifacts/verify-workout" / os.environ.get("WORKOUT_RUN", date.today().isoformat())
 AVD = os.environ.get("WORKOUT_AVD", "Medium_Phone_API_36.1")
@@ -203,7 +203,7 @@ def installed_md5():
 def newest_source():
     files = [
         p
-        for module in ("app", "app-core", "recorder")
+        for module in ("app-dev", "app-core", "recorder")
         for p in (ROOT / module).rglob("*")
         if p.is_file() and "build" not in p.relative_to(ROOT).parts
     ]
@@ -275,7 +275,7 @@ def lightbuild():
 def cmd_launch(a):
     start_emulator()
     if not a.no_build:
-        run(lightbuild(), "--plain", "-p", str(ROOT), "build", "app")
+        run(lightbuild(), "--plain", "-p", str(ROOT), "build", "app-dev:app-dev-debug.apk")
     adb("install", "-r", str(APK))
     adb("shell", "am", "force-stop", PACKAGE)
     if a.fresh:

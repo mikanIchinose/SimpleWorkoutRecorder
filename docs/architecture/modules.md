@@ -6,7 +6,7 @@
 
 ```mermaid
 flowchart LR
-  APP["app type application ソースなし"] --> UI
+  APP["app-release, app-dev type application ソースなし"] --> UI
   subgraph core["app-core type library"]
     UI["ui Compose"] --> VM["ViewModel + Presenter"]
   end
@@ -20,7 +20,7 @@ flowchart LR
     GW --> AU["sheet GoogleAuth"]
   end
 ```
-依存は `app → app-core → recorder` の一方向だけ。テンプレートの `app-core` は画面のモジュールとして残し、その空の `backup_rules.xml`、`data_extraction_rules.xml` は削除する。`app` のマニフェストは `allowBackup="true"` のままで、自動バックアップの対象は既定の全部とする(NFR-10)。
+依存は `app-release`(と `app-dev`)`→ app-core → recorder` の一方向だけ。テンプレートの `app-core` は画面のモジュールとして残し、その空の `backup_rules.xml`、`data_extraction_rules.xml` は削除する。`app-release` と `app-dev` のマニフェストは `allowBackup="true"` のままで、自動バックアップの対象は既定の全部とする(NFR-10)。
 
 `recorder` の公開側は `WorkoutRecorder.kt`、`Model.kt`、`EntryDraft.kt`、`RowEdit.kt`、`ExerciseDraft.kt`。internal 側は `WallClock.kt`、`db/WorkoutDatabase.kt`、`sheet/`(`SheetPlan.kt`, `Reconciler.kt`, `SheetGateway.kt`, `GoogleSheets.kt`, `GoogleAuth.kt`, `SyncWorker.kt`)。`app-core` は `MainActivity.kt`、`Navigation.kt`、`NavigationKeys.kt`、`theme/`、`ui/home`(BodyMap, SyncChip, 種目ボトムシート)、`ui/record`、`ui/today`、`ui/exercise`、`ui/settings`(`SettingsScreen.kt`, `Licenses.kt`)。
 
@@ -28,7 +28,7 @@ flowchart LR
 
 | モジュール | 隠すもの | 公開面 |
 |---|---|---|
-| `app` | マニフェストの組み立て、パッケージング | なし(最終成果物) |
+| `app-release`、`app-dev` | マニフェストの組み立て、パッケージング。`app-dev` は debug 用で、パッケージ名が `.debug` で終わる | なし(最終成果物) |
 | `app-core` | 画面構成、人体の当たり判定、ナビゲーション | `MainActivity` |
 | `recorder` | スキーマ、版の管理、照合の手順、WorkManager、HTTP、認証、日付の計算、シートの列形式 | `WorkoutRecorder`、値の型、入力の下書き(`EntryDraft`, `RowEdit`, `ExerciseDraft`) |
 

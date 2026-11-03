@@ -2,7 +2,8 @@ project:
   name: Simple Workout Recorder
 
 modules:
-  - app
+  - app-release
+  - app-dev
   - app-core
   - recorder
 
