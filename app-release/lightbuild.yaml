@@ -21,3 +21,7 @@ android:
       - //app-core
   versionCode: 1
   versionName: "1.0"
+  packaging:
+    release:
+      optimization:
+        enable: true
