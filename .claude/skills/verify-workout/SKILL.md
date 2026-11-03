@@ -19,7 +19,7 @@ C=.claude/skills/verify-workout/control-workout
 $C launch
 ```
 
-emulator がなければ起動し、`lightbuild build app` でビルドして、インストールして、起動する。ホームに `鍛えたい筋肉をタップ` が出ると `ready:` を表示して終わる。これが準備完了の判定。
+emulator がなければ起動し、`lightbuild build app-dev:app-dev-debug.apk` で debug 版(`com.github.mikan.workout.debug`)をビルドして、インストールして、起動する。ホームに `鍛えたい筋肉をタップ` が出ると `ready:` を表示して終わる。これが準備完了の判定。
 
 - `--no-build`: ビルドを飛ばす。
 - `--fresh`: アプリのデータを消して空の状態から始める。emulator 限定。種目の初期データ22件は自動で入る。
