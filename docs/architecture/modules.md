@@ -1,0 +1,51 @@
+# モジュールと層
+
+どのコードをどこに置き、何を隠すのか。 [入口へ戻る](README.md)
+
+## モジュール
+
+```mermaid
+flowchart LR
+  APP["app-release, app-dev type application ソースなし"] --> UI
+  subgraph core["app-core type library"]
+    UI["ui Compose"] --> VM["ViewModel + Presenter"]
+  end
+  VM --> F["WorkoutRecorder 公開面"]
+  subgraph recorder["recorder type library"]
+    F --> DB[("db Room")]
+    F --> WM["sheet SyncWorker"]
+    WM --> R["sheet Reconciler"]
+    R --> DB
+    R --> GW["sheet GoogleSheets"]
+    GW --> AU["sheet GoogleAuth"]
+  end
+```
+依存は `app-release`(と `app-dev`)`→ app-core → recorder` の一方向だけ。テンプレートの `app-core` は画面のモジュールとして残し、その空の `backup_rules.xml`、`data_extraction_rules.xml` は削除する。`app-release` と `app-dev` のマニフェストは `allowBackup="true"` のままで、自動バックアップの対象は既定の全部とする(NFR-10)。
+
+`recorder` の公開側は `WorkoutRecorder.kt`、`Model.kt`、`EntryDraft.kt`、`RowEdit.kt`、`ExerciseDraft.kt`。internal 側は `WallClock.kt`、`db/WorkoutDatabase.kt`、`sheet/`(`SheetPlan.kt`, `Reconciler.kt`, `SheetGateway.kt`, `GoogleSheets.kt`, `GoogleAuth.kt`, `SyncWorker.kt`)。`app-core` は `MainActivity.kt`、`Navigation.kt`、`NavigationKeys.kt`、`theme/`、`ui/home`(BodyMap, SyncChip, 種目ボトムシート)、`ui/record`、`ui/today`、`ui/exercise`、`ui/settings`(`SettingsScreen.kt`, `Licenses.kt`)。
+
+`// ponytail: ライセンスは手書きの静的リストで、名前とライセンス名だけ。oss-licenses-plugin は Gradle 用で Lightbuild に使えない。公開配布するなら全文を載せる`
+
+| モジュール | 隠すもの | 公開面 |
+|---|---|---|
+| `app-release`、`app-dev` | マニフェストの組み立て、パッケージング。`app-dev` は debug 用で、パッケージ名が `.debug` で終わる | なし(最終成果物) |
+| `app-core` | 画面構成、人体の当たり判定、ナビゲーション | `MainActivity` |
+| `recorder` | スキーマ、版の管理、照合の手順、WorkManager、HTTP、認証、日付の計算、シートの列形式 | `WorkoutRecorder`、値の型、入力の下書き(`EntryDraft`, `RowEdit`, `ExerciseDraft`) |
+
+`recorder/lightbuild.yaml` の依存は `androidx.room3:room3-runtime:3.0.3`、`androidx.sqlite:sqlite-framework:2.7.1`、`androidx.work:work-runtime-ktx:2.12.0`、`com.google.android.gms:play-services-auth:22.0.0` を既定の `compile: private` で持つ。`kotlinx-coroutines-core:1.11.0`、`io.arrow-kt:arrow-core:2.3.0`、`kotlinx-datetime:0.8.0` は `compile: public`(Flow、Either、LocalDate が公開面に出るため)。`kspProcessors` に `room3-compiler:3.0.3`。`app-core` の依存に `//recorder` と `molecule-runtime:2.2.0` を足す。版と理由は [tech-stack.md](tech-stack.md) にある。テストは `tests` の `test`(kotlin-test, kotlin-test-junit, junit, coroutines-test)と `androidTest`(kotlin-test, kotlin-test-junit, androidx.test)に置く。
+
+**なぜ3つか。** Lightbuild の `type: application` はソースを持たず `tests` も持てない(SKILL.md §3 で確認)ので、画面は library に置く。Kotlin の `internal` はモジュール単位なので、画面と同じモジュールに置くと DAO を呼べてしまう(importable internals)。この2つで3モジュールになる。
+
+## 層とデータの流れ
+
+`Compose → 薄い ViewModel(状態は molecule の Presenter が組み立てる)→ WorkoutRecorder → Room`。反映はこの流れの外にあり、Room の状態だけを見る。呼び出しの連鎖は `WorkoutRecorder → DAO`、`SyncWorker → Reconciler → GoogleSheets` で、いずれも3ファイル以内。`saveSet` はコミットして作業を積んだら戻るので、反映を待たない(NFR-7)。
+
+**画面。** ナビゲーションキーは `Home`、`Record(exerciseId)`、`TodaySets`、`ExerciseEdit(exerciseId?, muscle?)`、`Settings`、`Licenses`。種目のボトムシートは `Home` の中の状態。`BodyMap` は筋肉ごとの中心座標の表を持ち、タップを最も近い筋肉へ解決し(NFR-6)、筋肉ごとに semantics を付ける(NFR-8)。種目フォームでは正面と背面を並べて再利用する。
+
+**書き手の分離(separate-before-serializing-shared-state)。** 利用者の操作は内容の列と `version`、`deleted` だけを書く。照合は `syncedVersion` と `sheetId` だけを書く。同じ列を2者が書かないので、送信中の編集に調停が要らない。未反映かどうかは読むときに2列を比べて決まる。
+
+## DI と時刻
+
+- DI は手書き。`WorkoutRecorder.get(context)` が全部を組み立てる。ViewModel へは `viewModelFactory` で引数として渡す。テストは `internal constructor` に本物の Room、`FakeSheet`、固定時計を渡す。継ぎ目は `SheetGateway` だけで、Room は本物なので SQL の意味もテストできる。
+- 日付と時刻は kotlinx-datetime を使う(minSdk 26 で desugaring が要らない)。`WallClock(clock: kotlin.time.Clock, zone: () -> TimeZone)` の1クラスが今日、`recordedAt` の文字列、残り時間を作る。`zone` を毎回呼ぶので、端末のタイムゾーンの変更にも追従する。
+- 「今日」は `flow { while (true) { emit(clock.today()); delay(clock.millisToNextDay()) } }.distinctUntilChanged()` を `flatMapLatest` で各クエリにつなぐ。スリープで `delay` が遅れても、画面に戻ると `WhileSubscribed` の再購読で評価し直す。

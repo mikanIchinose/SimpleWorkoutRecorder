@@ -1,0 +1,341 @@
+#!/usr/bin/env python3
+"""Simple Workout Recorder を端末で動かす。使い方は SKILL.md"""
+import argparse
+import hashlib
+import json
+import os
+import re
+import shutil
+import signal
+import sqlite3
+import subprocess
+import sys
+import tempfile
+import time
+from datetime import date
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[3]
+APK = ROOT / "app-dev/build/app-dev-debug.apk"
+PACKAGE = "com.github.mikan.workout.debug"
+HOME_READY = "鍛えたい筋肉をタップ"
+ARTIFACTS = ROOT / "artifacts/verify-workout" / os.environ.get("WORKOUT_RUN", date.today().isoformat())
+AVD = os.environ.get("WORKOUT_AVD", "Medium_Phone_API_36.1")
+# ponytail: 起動した emulator の pid を1つだけ覚える。並行実行が要るなら AVD ごとに分ける
+PID_FILE = ROOT / "artifacts/verify-workout/emulator.pid"
+
+
+def die(message):
+    sys.exit(f"NG: {message}")
+
+
+def run(*command, check=True, **kwargs):
+    result = subprocess.run(command, capture_output=True, text=True, **kwargs)
+    if check and result.returncode != 0:
+        die(f"{' '.join(map(str, command))}\n{result.stdout}{result.stderr}")
+    return result.stdout.strip()
+
+
+def sdk():
+    return Path(run("android", "info", "sdk"))
+
+
+def adb_path():
+    return shutil.which("adb") or str(sdk() / "platform-tools/adb")
+
+
+def devices():
+    lines = run(adb_path(), "devices").splitlines()[1:]
+    return [line.split()[0] for line in lines if line.endswith("\tdevice")]
+
+
+def serial():
+    chosen = os.environ.get("WORKOUT_SERIAL")
+    if chosen:
+        return chosen
+    emulators = [d for d in devices() if d.startswith("emulator-")]
+    if len(emulators) != 1:
+        die(f"emulator が {len(emulators)} 台ある。launch するか WORKOUT_SERIAL で指定する: {emulators}")
+    return emulators[0]
+
+
+def adb(*args, check=True):
+    return run(adb_path(), "-s", serial(), *args, check=check)
+
+
+def elements():
+    tree = json.loads(run("android", "layout", f"--device={serial()}"))
+    found = []
+
+    def walk(node):
+        if isinstance(node, list):
+            for child in node:
+                walk(child)
+        elif isinstance(node, dict):
+            label = node.get("text") or node.get("content-desc")
+            if label:
+                found.append({**node, "label": label})
+            walk(node.get("content"))
+            walk(node.get("children"))
+
+    walk(tree)
+    return found
+
+
+def matching(items, label, contains):
+    hit = [e for e in items if (label in e["label"] if contains else label == e["label"])]
+    unique = {e["center"]: e for e in hit}
+    return list(unique.values())
+
+
+def await_element(label, contains, nth, timeout):
+    deadline = time.time() + timeout
+    while True:
+        items = elements()
+        hit = matching(items, label, contains)
+        if hit:
+            if nth is None and len(hit) > 1:
+                die(f"「{label}」が {len(hit)} 個ある。--nth で選ぶ: {[e['center'] for e in hit]}")
+            element = hit[nth or 0]
+            if element.get("off-screen"):
+                die(f"「{label}」は画面外。scroll してから押す")
+            return element
+        if time.time() > deadline:
+            die(f"「{label}」が {timeout} 秒で出ない。いま見えるもの: {[e['label'] for e in items]}")
+        time.sleep(0.5)
+
+
+def center(element):
+    return re.findall(r"\d+", element["center"])
+
+
+def cmd_tap(a):
+    x, y = center(await_element(a.label, a.contains, a.nth, a.timeout))
+    adb("shell", "input", "tap", x, y)
+
+
+def cmd_longpress(a):
+    x, y = center(await_element(a.label, a.contains, a.nth, a.timeout))
+    adb("shell", "input", "swipe", x, y, x, y, "800")
+
+
+def cmd_wait(a):
+    await_element(a.label, a.contains, a.nth if a.nth is not None else 0, a.timeout)
+
+
+def cmd_gone(a):
+    deadline = time.time() + a.timeout
+    while matching(elements(), a.label, a.contains):
+        if time.time() > deadline:
+            die(f"「{a.label}」が {a.timeout} 秒で消えない")
+        time.sleep(0.5)
+
+
+def cmd_texts(_):
+    for e in elements():
+        print(e["label"], e["center"], "off-screen" if e.get("off-screen") else "")
+
+
+def cmd_type(a):
+    if not a.text.isascii():
+        die("adb の入力は ASCII だけ。日本語の種目名は打てない")
+    adb("shell", "input", "text", a.text.replace(" ", "%s"))
+
+
+def cmd_back(_):
+    adb("shell", "input", "keyevent", "4")
+
+
+def cmd_swipe_back(_):
+    adb("shell", "input", "swipe", "2", "1200", "700", "1200", "400")
+
+
+def cmd_scroll(a):
+    adb("shell", "input", "swipe", "540", "1600", "540", "1600" if a.px == 0 else str(1600 - a.px), "500")
+
+
+def cmd_proof(a):
+    ARTIFACTS.mkdir(parents=True, exist_ok=True)
+    png, txt = ARTIFACTS / f"{a.name}.png", ARTIFACTS / f"{a.name}.txt"
+    run("android", "screen", "capture", f"--device={serial()}", "-o", str(png))
+    txt.write_text("\n".join(f"{e['label']} {e['center']}" for e in elements()) + "\n")
+    print(png)
+    print(txt)
+
+
+def query(sql):
+    """WAL も一緒に引き出す端末の DB のコピーを読むだけ。端末側は変えない"""
+    with tempfile.TemporaryDirectory() as tmp:
+        for name in ("workout.db", "workout.db-wal", "workout.db-shm"):
+            with open(Path(tmp) / name, "wb") as out:
+                subprocess.run(
+                    [adb_path(), "-s", serial(), "exec-out", "run-as", PACKAGE, "cat", f"databases/{name}"],
+                    stdout=out, stderr=subprocess.DEVNULL,
+                )
+        with sqlite3.connect(Path(tmp) / "workout.db") as connection:
+            cursor = connection.execute(sql)
+            return [d[0] for d in cursor.description or []], cursor.fetchall()
+
+
+def cmd_sql(a):
+    if not re.match(r"\s*select\b", a.query, re.I):
+        die("select だけ")
+    head, rows = query(a.query)
+    print("|".join(head))
+    for row in rows:
+        print("|".join(map(str, row)))
+
+
+def cmd_sheet_url(_):
+    rows = query("select sheetId from sync_meta")[1]
+    if not rows or not rows[0][0]:
+        die("シートはまだ作られていない")
+    print(f"https://docs.google.com/spreadsheets/d/{rows[0][0]}/edit")
+
+
+def installed_md5():
+    path = adb("shell", "pm", "path", PACKAGE, check=False).removeprefix("package:").strip()
+    if not path:
+        return None
+    return adb("shell", "md5sum", path).split()[0]
+
+
+def newest_source():
+    files = [
+        p
+        for module in ("app-dev", "app-core", "recorder")
+        for p in (ROOT / module).rglob("*")
+        if p.is_file() and "build" not in p.relative_to(ROOT).parts
+    ]
+    return max(p.stat().st_mtime for p in files)
+
+
+def cmd_doctor(_):
+    problems = []
+
+    def report(ok, line):
+        print(("OK " if ok else "NG ") + line)
+        if not ok:
+            problems.append(line)
+
+    target = serial()
+    report(adb("shell", "getprop", "sys.boot_completed") == "1", f"{target} の起動完了")
+    apk_ready = APK.exists()
+    report(apk_ready, f"APK がある: {APK}")
+    if apk_ready:
+        report(APK.stat().st_mtime >= newest_source(), "APK はソースより新しい")
+        report(installed_md5() == hashlib.md5(APK.read_bytes()).hexdigest(), "端末の APK はこのビルドと同じ")
+    report(bool(adb("shell", "pidof", PACKAGE, check=False)), "アプリのプロセスが動いている")
+    accounts = re.search(r"Accounts: (\d+)", adb("shell", "dumpsys", "account"))
+    print(f"-- Google アカウント {accounts.group(1) if accounts else '?'} 件(ログインの可否は設定画面で見る)")
+    try:
+        head, rows = query(
+            "select (select count(*) from exercise),"
+            " (select count(*) from workout_set where deleted = 0),"
+            " (select count(*) from workout_set where version != syncedVersion),"
+            " (select sheetId is not null from sync_meta)"
+        )
+        print("-- 種目 {} / セット {} / 未反映 {} / シートあり {}".format(*rows[0]))
+    except sqlite3.Error as e:
+        print(f"-- DB はまだ読めない: {e}")
+    if problems:
+        sys.exit(1)
+
+
+def start_emulator():
+    if [d for d in devices() if d.startswith("emulator-")] or os.environ.get("WORKOUT_SERIAL"):
+        return
+    PID_FILE.parent.mkdir(parents=True, exist_ok=True)
+    with open(PID_FILE.parent / "emulator.log", "w") as log:
+        # 既定の1コアとソフトウェア描画では system_server が watchdog で落ちる
+        process = subprocess.Popen(
+            [
+                str(sdk() / "emulator/emulator"), "-avd", AVD, "-no-snapshot-load", "-no-snapshot-save",
+                "-no-audio", "-no-boot-anim", "-cores", "4", "-memory", "4096", "-gpu", "host",
+            ],
+            stdout=log, stderr=log, start_new_session=True,
+        )
+    PID_FILE.write_text(str(process.pid))
+    deadline = time.time() + 300
+    while time.time() < deadline:
+        if [d for d in devices() if d.startswith("emulator-")] and adb("shell", "getprop", "sys.boot_completed", check=False) == "1":
+            return
+        time.sleep(3)
+    die("emulator が 300 秒で起動しない")
+
+
+def lightbuild():
+    found = shutil.which("lightbuild")
+    if found:
+        return found
+    version = re.search(r'version: "(.+)"', (ROOT / "project.lightbuild.yaml").read_text()).group(1)
+    return str(sdk() / f"build/lightbuild/{version}/cli/lightbuild")
+
+
+def cmd_launch(a):
+    start_emulator()
+    if not a.no_build:
+        run(lightbuild(), "--plain", "-p", str(ROOT), "build", "app-dev:app-dev-debug.apk")
+    adb("install", "-r", str(APK))
+    adb("shell", "am", "force-stop", PACKAGE)
+    if a.fresh:
+        if not serial().startswith("emulator-"):
+            die("--fresh は emulator だけ")
+        adb("shell", "pm", "clear", PACKAGE)
+    adb("shell", "monkey", "-p", PACKAGE, "-c", "android.intent.category.LAUNCHER", "1")
+    await_element(HOME_READY, False, 0, 60)
+    print(f"ready: {serial()} 証跡は {ARTIFACTS}")
+
+
+def cmd_teardown(_):
+    if devices():
+        adb("shell", "am", "force-stop", PACKAGE, check=False)
+    if not PID_FILE.exists():
+        print("このスクリプトが起動した emulator はない。止めない")
+        return
+    pid = int(PID_FILE.read_text())
+    PID_FILE.unlink()
+    try:
+        os.kill(pid, signal.SIGTERM)
+        print(f"emulator {pid} を止めた")
+    except ProcessLookupError:
+        print(f"emulator {pid} はもう止まっている")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    def add(name, handler, finder=False):
+        p = sub.add_parser(name)
+        p.set_defaults(handler=handler)
+        if finder:
+            p.add_argument("label")
+            p.add_argument("--contains", action="store_true")
+            p.add_argument("--nth", type=int)
+            p.add_argument("--timeout", type=int, default=10)
+        return p
+
+    launch = add("launch", cmd_launch)
+    launch.add_argument("--fresh", action="store_true")
+    launch.add_argument("--no-build", action="store_true")
+    add("doctor", cmd_doctor)
+    add("tap", cmd_tap, finder=True)
+    add("longpress", cmd_longpress, finder=True)
+    add("wait", cmd_wait, finder=True)
+    add("gone", cmd_gone, finder=True)
+    add("texts", cmd_texts)
+    add("type", cmd_type).add_argument("text")
+    add("back", cmd_back)
+    add("swipe-back", cmd_swipe_back)
+    add("scroll", cmd_scroll).add_argument("px", type=int, nargs="?", default=600)
+    add("proof", cmd_proof).add_argument("name")
+    add("sql", cmd_sql).add_argument("query")
+    add("sheet-url", cmd_sheet_url)
+    add("teardown", cmd_teardown)
+    args = parser.parse_args()
+    args.handler(args)
+
+
+if __name__ == "__main__":
+    main()

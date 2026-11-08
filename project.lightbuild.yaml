@@ -1,0 +1,21 @@
+project:
+  name: Simple Workout Recorder
+
+modules:
+  - app-release
+  - app-dev
+  - app-core
+  - recorder
+
+repositories:
+  - google
+  - mavenCentral
+
+lightbuild:
+  version: "0.0.30"
+
+build:
+  kotlin:
+    version: 2.3.20
+  java:
+    version: 17
