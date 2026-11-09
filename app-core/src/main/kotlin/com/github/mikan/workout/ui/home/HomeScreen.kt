@@ -35,6 +35,7 @@ import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material.icons.outlined.ErrorOutline
 import androidx.compose.material.icons.outlined.Settings
+import androidx.compose.material.icons.outlined.Sync
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -71,7 +72,6 @@ import com.github.mikan.workout.recorder.SyncStatus
 import com.github.mikan.workout.theme.DisplayFont
 import com.github.mikan.workout.theme.NumberFont
 import com.github.mikan.workout.theme.workoutColors
-import com.github.mikan.workout.ui.SegmentedSwitch
 import kotlinx.datetime.number
 
 @Composable
@@ -111,7 +111,7 @@ fun HomeScreen(
       verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
       Text("鍛えたい筋肉をタップ", color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium)
-      SegmentedSwitch(BodySide.entries, side, { if (it == BodySide.Front) "正面" else "背面" }, { side = it })
+      FlipSideButton(side) { side = if (side == BodySide.Front) BodySide.Back else BodySide.Front }
     }
   }
 
@@ -151,6 +151,17 @@ private fun SyncChip(status: SyncStatus, onClick: () -> Unit, modifier: Modifier
     ) {
       Icon(icon, null, Modifier.size(16.dp), tint = content)
       Text(status.chipLabel(), color = content, style = MaterialTheme.typography.labelMedium, maxLines = 1)
+    }
+  }
+}
+
+@Composable
+private fun FlipSideButton(side: BodySide, onClick: () -> Unit) {
+  // 今どちらの面かは人体図で分かるので、ボタンには押した先の面を読み上げだけで伝える
+  val label = if (side == BodySide.Front) "背面を表示" else "正面を表示"
+  Surface(onClick, Modifier.size(64.dp), shape = CircleShape, color = MaterialTheme.colorScheme.surfaceContainer) {
+    Box(contentAlignment = Alignment.Center) {
+      Icon(Icons.Outlined.Sync, label, Modifier.size(32.dp))
     }
   }
 }
