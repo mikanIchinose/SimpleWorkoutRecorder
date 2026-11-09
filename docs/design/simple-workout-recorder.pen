@@ -1095,6 +1095,31 @@
                   "fontWeight": "700"
                 }
               ]
+            },
+            {
+              "type": "frame",
+              "id": "uOCwf",
+              "name": "Button/Flip",
+              "context": "正面と背面を切り替える。読み上げは表示中の面に応じて「背面を表示」/「正面を表示」",
+              "reusable": true,
+              "width": 64,
+              "height": 64,
+              "fill": "$raised",
+              "cornerRadius": 999,
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "icon_font",
+                  "id": "uTUwh",
+                  "name": "icon",
+                  "width": 32,
+                  "height": 32,
+                  "iconFontName": "sync",
+                  "iconFontFamily": "Material Symbols Rounded",
+                  "fill": "$fg"
+                }
+              ]
             }
           ]
         },
@@ -1271,7 +1296,7 @@
                   "ref": "xnHsF",
                   "name": "figure",
                   "x": 98,
-                  "y": 80.39999999999998
+                  "y": 74.39999999999998
                 }
               ]
             },
@@ -1301,46 +1326,12 @@
                   "fontWeight": "500"
                 },
                 {
-                  "type": "frame",
-                  "id": "rmTEB",
-                  "name": "segment",
-                  "width": "fill_container",
-                  "fill": "$raised",
-                  "cornerRadius": 14,
-                  "gap": 4,
-                  "padding": 4,
-                  "children": [
-                    {
-                      "id": "mYqo2",
-                      "type": "ref",
-                      "ref": "VLfqA",
-                      "name": "front",
-                      "width": "fill_container",
-                      "x": 4,
-                      "y": 4,
-                      "descendants": {
-                        "Y66LE": {
-                          "x": 74.5,
-                          "y": 11
-                        }
-                      }
-                    },
-                    {
-                      "id": "ROskW",
-                      "type": "ref",
-                      "ref": "eMHjX",
-                      "name": "back",
-                      "width": "fill_container",
-                      "x": 188,
-                      "y": 4,
-                      "descendants": {
-                        "5EF5x": {
-                          "x": 74.5,
-                          "y": 11
-                        }
-                      }
-                    }
-                  ]
+                  "id": "qo7Dq",
+                  "type": "ref",
+                  "ref": "uOCwf",
+                  "name": "flip",
+                  "x": 174,
+                  "y": 32
                 }
               ]
             },
@@ -1464,35 +1455,19 @@
               "y": 84
             },
             "cPcGs": {
-              "y": 80.39999999999998
+              "y": 74.39999999999998
             },
             "lJJtv": {
               "width": "fill_container",
               "height": "fit_content",
-              "y": 801
+              "y": 789
             },
             "7Tubk": {
               "x": 136
             },
-            "rmTEB": {
-              "width": "fill_container",
-              "height": "fit_content",
-              "x": 20,
+            "qo7Dq": {
+              "x": 174,
               "y": 32
-            },
-            "mYqo2": {
-              "width": "fill_container"
-            },
-            "mYqo2/Y66LE": {
-              "x": 74.5,
-              "y": 11
-            },
-            "ROskW": {
-              "width": "fill_container"
-            },
-            "ROskW/5EF5x": {
-              "x": 74.5,
-              "y": 11
             },
             "p2FQB": {
               "width": "fill_container"
@@ -1616,55 +1591,21 @@
                   "ref": "Cx7Bq",
                   "name": "figure",
                   "x": 98,
-                  "y": 80.39999999999998
+                  "y": 74.39999999999998
                 }
               ]
             },
             "lJJtv": {
               "width": "fill_container",
               "height": "fit_content",
-              "y": 801
+              "y": 789
             },
             "7Tubk": {
               "x": 136
             },
-            "rmTEB": {
-              "width": "fill_container",
-              "height": "fit_content",
-              "x": 20,
+            "qo7Dq": {
+              "x": 174,
               "y": 32
-            },
-            "mYqo2": {
-              "id": "xUm80",
-              "type": "ref",
-              "ref": "eMHjX",
-              "name": "front",
-              "width": "fill_container",
-              "x": 4,
-              "y": 4,
-              "descendants": {
-                "5EF5x": {
-                  "content": "正面",
-                  "x": 74.5,
-                  "y": 11
-                }
-              }
-            },
-            "ROskW": {
-              "id": "BP7Iv",
-              "type": "ref",
-              "ref": "VLfqA",
-              "name": "back",
-              "width": "fill_container",
-              "x": 188,
-              "y": 4,
-              "descendants": {
-                "Y66LE": {
-                  "content": "背面",
-                  "x": 74.5,
-                  "y": 11
-                }
-              }
             },
             "p2FQB": {
               "width": "fill_container"
@@ -1778,7 +1719,7 @@
               "y": 84
             },
             "cPcGs": {
-              "y": 80.39999999999998
+              "y": 74.39999999999998
             },
             "cPcGs/FklcA": {
               "fill": "$hit"
@@ -1786,30 +1727,14 @@
             "lJJtv": {
               "width": "fill_container",
               "height": "fit_content",
-              "y": 801
+              "y": 789
             },
             "7Tubk": {
               "x": 136
             },
-            "rmTEB": {
-              "width": "fill_container",
-              "height": "fit_content",
-              "x": 20,
+            "qo7Dq": {
+              "x": 174,
               "y": 32
-            },
-            "mYqo2": {
-              "width": "fill_container"
-            },
-            "mYqo2/Y66LE": {
-              "x": 74.5,
-              "y": 11
-            },
-            "ROskW": {
-              "width": "fill_container"
-            },
-            "ROskW/5EF5x": {
-              "x": 74.5,
-              "y": 11
             },
             "p2FQB": {
               "width": "fill_container"
@@ -2109,7 +2034,7 @@
               "y": 84
             },
             "cPcGs": {
-              "y": 80.39999999999998
+              "y": 74.39999999999998
             },
             "cPcGs/FklcA": {
               "fill": "$hit"
@@ -2117,30 +2042,14 @@
             "lJJtv": {
               "width": "fill_container",
               "height": "fit_content",
-              "y": 801
+              "y": 789
             },
             "7Tubk": {
               "x": 136
             },
-            "rmTEB": {
-              "width": "fill_container",
-              "height": "fit_content",
-              "x": 20,
+            "qo7Dq": {
+              "x": 174,
               "y": 32
-            },
-            "mYqo2": {
-              "width": "fill_container"
-            },
-            "mYqo2/Y66LE": {
-              "x": 74.5,
-              "y": 11
-            },
-            "ROskW": {
-              "width": "fill_container"
-            },
-            "ROskW/5EF5x": {
-              "x": 74.5,
-              "y": 11
             },
             "p2FQB": {
               "width": "fill_container"
@@ -7880,35 +7789,19 @@
               "y": 84
             },
             "cPcGs": {
-              "y": 80.39999999999998
+              "y": 74.39999999999998
             },
             "lJJtv": {
               "width": "fill_container",
               "height": "fit_content",
-              "y": 801
+              "y": 789
             },
             "7Tubk": {
               "x": 136
             },
-            "rmTEB": {
-              "width": "fill_container",
-              "height": "fit_content",
-              "x": 20,
+            "qo7Dq": {
+              "x": 174,
               "y": 32
-            },
-            "mYqo2": {
-              "width": "fill_container"
-            },
-            "mYqo2/Y66LE": {
-              "x": 74.5,
-              "y": 11
-            },
-            "ROskW": {
-              "width": "fill_container"
-            },
-            "ROskW/5EF5x": {
-              "x": 74.5,
-              "y": 11
             },
             "p2FQB": {
               "width": "fill_container"
