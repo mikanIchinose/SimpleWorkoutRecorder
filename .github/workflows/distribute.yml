@@ -9,6 +9,8 @@ on:
 
 permissions:
   contents: read
+  # Workload Identity Federation で Google Cloud に認証するための OIDC トークンを発行する
+  id-token: write
 
 concurrency:
   group: distribute
@@ -69,9 +71,12 @@ jobs:
           printf '%s' "$RELEASE_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/workout-release.jks"
           echo "KEYSTORE=$RUNNER_TEMP/workout-release.jks" >> "$GITHUB_ENV"
 
+      # 鍵を置かず、GitHub の OIDC トークンと引き換えに短時間だけ使えるトークンを得る。
+      # プロバイダはこのリポジトリの main からの実行だけを受け入れるよう設定する（PR 本文参照）。
       - uses: google-github-actions/auth@v3
         with:
-          credentials_json: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
+          workload_identity_provider: projects/988786342719/locations/global/workloadIdentityPools/github/providers/simple-workout-recorder
+          service_account: github-distribute@simpleworkoutrecorder.iam.gserviceaccount.com
 
       - name: Build, sign and distribute
         env:
