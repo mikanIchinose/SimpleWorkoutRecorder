@@ -1,8 +1,9 @@
 name: Dependency classification
 
 # Renovate の PR を Jev で chore / medium / critical に分類し、ラベルと
-# コミットステータス jev/classification を付ける。
-# chore と medium だけを成功にし、それ以外は失敗にして Renovate の自動マージを止める。
+# コミットステータス jev/classification を付ける。jev/classification は ruleset の必須チェック。
+# chore と medium だけを成功にし、それ以外は失敗にして自動マージを止める。
+# Renovate 以外の PR は分類せずに成功にする。
 # Jev の action は pull_request_target と base のチェックアウトでしか動かない。
 on:
   pull_request_target:
@@ -19,6 +20,18 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  not-dependency-update:
+    if: ${{ !(startsWith(github.event.pull_request.head.ref, 'renovate/') && github.event.pull_request.head.repo.full_name == github.repository) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/statuses/$HEAD_SHA" \
+            -f state=success -f context=jev/classification -f description='依存の更新ではない'
+
   classify:
     if: startsWith(github.event.pull_request.head.ref, 'renovate/') && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest

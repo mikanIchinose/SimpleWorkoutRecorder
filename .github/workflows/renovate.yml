@@ -1,9 +1,8 @@
 name: Renovate
 
-# 毎日 3:00 (JST) に Renovate を動かし、依存の更新 PR を作る。
-# 同じ実行で、前回までに作った PR のうち全チェックが成功したものをマージする。
+# 毎日 3:00 (JST) に Renovate を動かし、依存の更新 PR を作って auto-merge を有効にする。
 # lightbuild.yaml の更新に合わせて resolved.deps を作り直すため（renovate.json5 の postUpgradeTasks）、
-# Lightbuild を入れたランナーの上で Renovate を直接動かす。
+# Lightbuild を入れたランナーの上で Renovate を直接動かす。ホスト版の Renovate はこのコマンドを実行できない。
 on:
   schedule:
     - cron: '0 18 * * *'

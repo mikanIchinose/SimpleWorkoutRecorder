@@ -4,12 +4,10 @@
   timezone: 'Asia/Tokyo',
   // .github/workflows/renovate.yml が毎日動かすので、Renovate 側では時間帯を絞らない
   labels: ['dependencies'],
-  // branch protection を使えない（private の無料プラン）ので、GitHub の auto-merge ではなく
-  // Renovate 自身が、PR の全チェックが成功しているのを確かめてからマージする。
-  // Jev が critical と分類した PR は jev/classification が失敗になり、マージされない。
+  // GitHub の auto-merge で、ruleset の必須チェックが通った時点でマージする。
+  // Jev が critical と分類した PR は必須チェックの jev/classification が失敗し、マージされない。
   automerge: true,
   automergeType: 'pr',
-  platformAutomerge: false,
   // lightbuild.yaml を書き換えたら、ロックファイルの resolved.deps も作り直す
   postUpgradeTasks: {
     commands: ['lightbuild --plain resolve'],
