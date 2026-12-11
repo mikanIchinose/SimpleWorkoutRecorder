@@ -47,6 +47,12 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: ./.github/actions/setup-lightbuild
 
+      - name: Free disk space
+        # エミュレーターのデータ領域に約 7.4 GB 要り、そのままのランナーでは足りない
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup "$AGENT_TOOLSDIRECTORY/CodeQL"
+          df -h /
+
       - name: Enable KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -64,8 +70,7 @@ jobs:
           target: google_apis
           arch: x86_64
           cores: 4
-          # 既定のデータ領域（約 7.2 GB）はランナーの空き容量に収まらない
-          disk-size: 4096M
+          emulator-boot-timeout: 300
           disable-animations: true
           # script は1行ずつ別のシェルで実行される
           script: |
