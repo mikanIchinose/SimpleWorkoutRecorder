@@ -1,0 +1,41 @@
+name: Renovate
+
+# 毎日 3:00 (JST) に Renovate を動かし、依存の更新 PR を作る。
+# 同じ実行で、前回までに作った PR のうち全チェックが成功したものをマージする。
+# lightbuild.yaml の更新に合わせて resolved.deps を作り直すため（renovate.json5 の postUpgradeTasks）、
+# Lightbuild を入れたランナーの上で Renovate を直接動かす。
+on:
+  schedule:
+    - cron: '0 18 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: renovate
+  cancel-in-progress: false
+
+jobs:
+  renovate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup-lightbuild
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+
+      - name: Run Renovate
+        env:
+          # GITHUB_TOKEN で作った PR では CI が起動しないので、個人のトークンを使う
+          RENOVATE_TOKEN: ${{ secrets.RENOVATE_TOKEN }}
+          RENOVATE_PLATFORM: github
+          RENOVATE_REPOSITORIES: ${{ github.repository }}
+          RENOVATE_ONBOARDING: 'false'
+          RENOVATE_REQUIRE_CONFIG: required
+          RENOVATE_ALLOWED_COMMANDS: '["^lightbuild --plain resolve$"]'
+          LOG_LEVEL: info
+        run: npx --yes renovate@45.28.5

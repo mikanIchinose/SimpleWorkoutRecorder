@@ -1,0 +1,50 @@
+name: Dependency update report
+
+# Renovate の PR について、更新内容とこのアプリへの影響を Claude Code が調べ、PR にコメントする。
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: dependency-report-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  report:
+    if: startsWith(github.head_ref, 'renovate/')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 1
+
+      - uses: anthropics/claude-code-action@d305b0f28abc435c6c13fb5a49abec683fbfc74f # v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ github.token }}
+          prompt: |
+            REPO: ${{ github.repository }}
+            PR NUMBER: ${{ github.event.pull_request.number }}
+
+            この PR は Renovate による依存ライブラリの更新です。PR のブランチはカレントディレクトリにチェックアウト済みです。
+            更新を取り込んでよいかを人が判断するための確認レポートを日本語で作り、PR に1件のコメントとして投稿してください。
+
+            手順:
+            1. `gh pr view` と `gh pr diff` で、どのライブラリがどの版からどの版へ上がるかを把握する。
+            2. 各ライブラリのリリースノートや変更履歴を WebFetch / WebSearch で読み、間の版も含めて、
+               削除・名前変更された API、既定値の変更、移行手順、最低 SDK の変更、既知の不具合を拾う。
+            3. このリポジトリのコード（*/src 配下）でそのライブラリをどこで使っているかを Grep で探し、
+               拾った変更がこのアプリのコードに当たるかを判断する。
+            4. 次の形でコメントする。
+               - 冒頭に一言の結論（そのまま取り込める / 確認が必要 / 取り込むと壊れる）
+               - ライブラリごとの表: 版の変化、主な変更、このアプリでの使用箇所（ファイルパス）、影響の有無
+               - 確認が必要な点があれば、何をどう確かめればよいか
+               - 読んだリリースノートの URL
+            推測は推測と書き、読めなかった情報は読めなかったと書くこと。コメントは `gh pr comment` で1回だけ投稿する。
+          claude_args: |
+            --allowedTools "Read,Grep,Glob,WebFetch,WebSearch,Bash(gh pr view:*),Bash(gh pr diff:*),Bash(gh pr comment:*)"

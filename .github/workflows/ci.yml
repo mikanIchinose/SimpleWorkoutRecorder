@@ -1,0 +1,70 @@
+name: CI
+
+# PR ごとにビルドとテストを流す。Renovate はこのワークフローを含む PR の全チェックが
+# 成功してからマージする（renovate.json5 の automerge）。
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build and unit test
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup-lightbuild
+
+      - name: Check resolved.deps is up to date
+        run: |
+          lightbuild --plain resolve
+          git diff --exit-code -- '*/resolved.deps' \
+            || { echo "::error::resolved.deps が lightbuild.yaml と合っていない。lightbuild resolve の結果をコミットする"; exit 1; }
+
+      - name: Build debug and release APKs
+        # release は R8 を通すので、依存の更新で keep ルールが壊れたらここで落ちる
+        run: |
+          lightbuild --plain build app-dev:app-dev-debug.apk
+          lightbuild --plain build app-release:app-release-release.apk
+
+      - name: Unit tests
+        run: |
+          lightbuild --plain test app-core:hostTest
+          lightbuild --plain test recorder:hostTest
+
+  device-test:
+    name: Device test
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup-lightbuild
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Build test APKs
+        run: |
+          lightbuild --plain build app-core:deviceTest
+          lightbuild --plain build recorder:deviceTest
+
+      - uses: reactivecircus/android-emulator-runner@c9c93e6ba9c4194322e114c40970d5983d9a07cc # v2.38.0
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          # script は1行ずつ別のシェルで実行される
+          script: |
+            lightbuild --plain test app-core:deviceTest
+            lightbuild --plain test recorder:deviceTest

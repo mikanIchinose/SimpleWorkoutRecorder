@@ -1,0 +1,69 @@
+{
+  $schema: 'https://docs.renovatebot.com/renovate-schema.json',
+  extends: ['config:recommended', 'helpers:pinGitHubActionDigests'],
+  timezone: 'Asia/Tokyo',
+  // .github/workflows/renovate.yml が毎日動かすので、Renovate 側では時間帯を絞らない
+  labels: ['dependencies'],
+  // branch protection を使えない（private の無料プラン）ので、GitHub の auto-merge ではなく
+  // Renovate 自身が、PR の全チェックが成功しているのを確かめてからマージする。
+  // Jev が critical と分類した PR は jev/classification が失敗になり、マージされない。
+  automerge: true,
+  automergeType: 'pr',
+  platformAutomerge: false,
+  // lightbuild.yaml を書き換えたら、ロックファイルの resolved.deps も作り直す
+  postUpgradeTasks: {
+    commands: ['lightbuild --plain resolve'],
+    fileFilters: ['**/resolved.deps'],
+    executionMode: 'branch',
+  },
+  customManagers: [
+    {
+      customType: 'regex',
+      description: 'lightbuild.yaml の maven 依存（group:artifact:version）',
+      managerFilePatterns: ['/(^|/)lightbuild\\.yaml$/'],
+      matchStrings: [
+        '-\\s+(?<depName>[\\w.\\-]+:[\\w.\\-]+):(?<currentValue>[^\\s:]+):?\\s*\\n',
+      ],
+      datasourceTemplate: 'maven',
+    },
+    {
+      customType: 'regex',
+      description: 'project.lightbuild.yaml の Kotlin のバージョン',
+      managerFilePatterns: ['/(^|/)project\\.lightbuild\\.yaml$/'],
+      matchStrings: ['kotlin:\\s*\\n\\s+version:\\s*"?(?<currentValue>[^\\s"]+)"?'],
+      depNameTemplate: 'org.jetbrains.kotlin:kotlin-stdlib',
+      datasourceTemplate: 'maven',
+    },
+  ],
+  packageRules: [
+    {
+      matchDatasources: ['maven'],
+      registryUrls: ['https://dl.google.com/android/maven2/', 'https://repo.maven.apache.org/maven2/'],
+    },
+    {
+      // 0.6.x の API を残した互換版で、通常の更新先ではない
+      matchPackageNames: ['org.jetbrains.kotlinx:kotlinx-datetime'],
+      allowedVersions: '!/-compat$/',
+    },
+    {
+      groupName: 'room3',
+      matchPackageNames: ['androidx.room3:**'],
+    },
+    {
+      groupName: 'compose ui',
+      matchPackageNames: ['androidx.compose.ui:**'],
+    },
+    {
+      groupName: 'lifecycle',
+      matchPackageNames: ['androidx.lifecycle:**'],
+    },
+    {
+      groupName: 'navigation3',
+      matchPackageNames: ['androidx.navigation3:**'],
+    },
+    {
+      groupName: 'androidx test',
+      matchPackageNames: ['androidx.test:**', 'androidx.test.*:**'],
+    },
+  ],
+}
