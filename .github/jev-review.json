@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "mode": "pull-request",
+  "title": "Dependency update risk",
+  "scope": "Renovate pull requests that update library or tool versions of an Android app (Kotlin, Jetpack Compose, Room, WorkManager, Google Sign-In). Judge the risk of merging the update without a human reading it, using the PR body (Renovate's release notes) and the diff. This is not a replacement for the CI build and tests.",
+  "categories": {
+    "chore": "Minor change: a patch release, build or documentation fix, or an update whose release notes list nothing that changes runtime behavior.",
+    "medium": "Adds new APIs, fixes bugs, or changes behavior, but the release notes give no sign that existing usage breaks: no removed or renamed APIs, no changed defaults that an app relies on, no migration steps.",
+    "critical": "Dangerous to take as is and needs a human review: a major version, removed or renamed APIs, required migration steps, changed defaults, database or serialization format changes, security or authentication changes, raised minimum SDK, or a Kotlin compiler update.",
+    "other": "Mixed, unclear, or insufficient evidence to choose a category."
+  },
+  "categoryConfidence": 0.7,
+  "checks": [
+    {
+      "id": "dependency_only",
+      "title": "Only dependency versions change",
+      "question": "Do the changed-file patches only change version numbers of dependencies or tools (lightbuild.yaml, project.lightbuild.yaml, resolved.deps lockfiles, GitHub Actions pins), with no change to application source code?",
+      "yes": "Every patch is a version change in a build file, lockfile, or workflow pin",
+      "no": "A patch changes application source code or something other than a version number",
+      "accept": 0.8,
+      "reject": 0.2
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+name: Dependency classification
+
+# Renovate の PR を Jev で chore / medium / critical に分類し、ラベルと
+# コミットステータス jev/classification を付ける。jev/classification は ruleset の必須チェック。
+# chore と medium だけを成功にし、それ以外は失敗にして自動マージを止める。
+# Renovate 以外の PR は分類せずに成功にする。
+# Jev の action は pull_request_target と base のチェックアウトでしか動かない。
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  pull-requests: write
+  issues: write
+  statuses: write
+
+concurrency:
+  group: jev-review-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+
+jobs:
+  not-dependency-update:
+    if: ${{ !(startsWith(github.event.pull_request.head.ref, 'renovate/') && github.event.pull_request.head.repo.full_name == github.repository) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/statuses/$HEAD_SHA" \
+            -f state=success -f context=jev/classification -f description='依存の更新ではない'
+
+  classify:
+    if: startsWith(github.event.pull_request.head.ref, 'renovate/') && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Mark classification pending
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/statuses/$HEAD_SHA" \
+            -f state=pending -f context=jev/classification -f description='Jev で分類中'
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          persist-credentials: false
+
+      - uses: fatwang2/jev-review-action@924aa31992a239734a63bae3342b435654ad18b3 # v0.2.0
+        id: jev
+        with:
+          typesafe-api-key: ${{ secrets.TYPESAFE_API_KEY }}
+
+      - name: Label and set status
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          DECISION: ${{ steps.jev.outputs.decision }}
+          CATEGORY: ${{ steps.jev.outputs.category }}
+        run: |
+          # 確信度が足りない、依存の更新以外を含む、分類に失敗した、のどれも人が見る critical に倒す
+          if [[ $DECISION == recommended && ( $CATEGORY == chore || $CATEGORY == medium ) ]]; then
+            label=$CATEGORY state=success
+          else
+            label=critical state=failure
+          fi
+          gh label create "deps:chore" --color c2e0c6 --description 'Jev: 軽微な更新' --force
+          gh label create "deps:medium" --color fbca04 --description 'Jev: アプリに影響しない振る舞いの変更' --force
+          gh label create "deps:critical" --color b60205 --description 'Jev: 人のレビューが必要' --force
+          gh pr edit "$PR" --remove-label deps:chore,deps:medium,deps:critical
+          gh pr edit "$PR" --add-label "deps:$label"
+          gh api "repos/$GITHUB_REPOSITORY/statuses/$HEAD_SHA" \
+            -f state="$state" -f context=jev/classification \
+            -f description="$label (decision=${DECISION:-none}, category=${CATEGORY:-none})" \
+            -f target_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
