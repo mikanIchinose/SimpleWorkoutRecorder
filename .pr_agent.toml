@@ -1,0 +1,17 @@
+# PR-Agent の設定。ワークフローは .github/workflows/pr-agent.yml。
+# PR-Agent はこのファイルを PR の base ブランチから読むので、変更は main にマージされてから効く。
+[config]
+response_language = "ja-JP"
+
+[pr_reviewer]
+# 指摘は人が読んで判断する。変更要求にはしない
+num_max_findings = 6
+require_tests_review = true
+require_security_review = true
+require_estimate_effort_to_review = true
+enable_review_labels_effort = false
+enable_review_labels_security = false
+extra_instructions = """
+- `**/resolved.deps` は Lightbuild が生成するロックファイルで、手では書かない。lightbuild.yaml の変更と食い違う版がないかだけを見る。
+- `**/lightbuild.yaml` の依存の版を上げる変更では、同じライブラリ群（Compose、lifecycle、Kotlin など）の版がそろっているかと、メジャー更新が含まれるかを見る。
+"""
