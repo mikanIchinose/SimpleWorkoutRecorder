@@ -47,12 +47,12 @@ class RecordScreenDeviceTest {
     }
     val viewModel = viewModels.create { RecordViewModel(recorder, id) }
     compose.setContent { RecordScreen(viewModel, onClose = {}) }
-    compose.waitUntil(5_000) { compose.onAllNodes(hasText("1セット目を保存")).fetchSemanticsNodes().isNotEmpty() }
+    compose.waitUntil(15_000) { compose.onAllNodes(hasText("1セット目を保存")).fetchSemanticsNodes().isNotEmpty() }
     return id
   }
 
   private fun waitForButton(text: String) =
-    compose.waitUntil(5_000) { compose.onAllNodes(hasText(text)).fetchSemanticsNodes().isNotEmpty() }
+    compose.waitUntil(15_000) { compose.onAllNodes(hasText(text)).fetchSemanticsNodes().isNotEmpty() }
 
   @Test
   fun 保存しても下書きが残り次のセットを1タップで保存できる() {

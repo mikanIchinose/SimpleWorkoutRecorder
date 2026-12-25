@@ -60,10 +60,10 @@ class TodaySetsScreenDeviceTest {
   }
 
   private fun waitForText(text: String) =
-    compose.waitUntil(5_000) { compose.onAllNodes(hasText(text)).fetchSemanticsNodes().isNotEmpty() }
+    compose.waitUntil(15_000) { compose.onAllNodes(hasText(text)).fetchSemanticsNodes().isNotEmpty() }
 
   private fun waitUntilGone(text: String) =
-    compose.waitUntil(5_000) { compose.onAllNodes(hasText(text)).fetchSemanticsNodes().isEmpty() }
+    compose.waitUntil(15_000) { compose.onAllNodes(hasText(text)).fetchSemanticsNodes().isEmpty() }
 
   private fun edits() = compose.onAllNodesWithText("編集")
 

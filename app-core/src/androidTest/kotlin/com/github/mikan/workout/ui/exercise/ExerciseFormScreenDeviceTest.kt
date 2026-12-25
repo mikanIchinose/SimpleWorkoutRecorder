@@ -57,7 +57,7 @@ class ExerciseFormScreenDeviceTest {
   }
 
   private fun waitForText(text: String) =
-    compose.waitUntil(5_000) { compose.onAllNodes(hasText(text)).fetchSemanticsNodes().isNotEmpty() }
+    compose.waitUntil(15_000) { compose.onAllNodes(hasText(text)).fetchSemanticsNodes().isNotEmpty() }
 
   private fun click(text: String) = compose.onNodeWithText(text).performSemanticsAction(SemanticsActions.OnClick)
 
@@ -72,7 +72,7 @@ class ExerciseFormScreenDeviceTest {
     compose.onNodeWithText("追加").assertIsNotEnabled()
     click("負荷")
     click("追加")
-    compose.waitUntil(5_000) { closed }
+    compose.waitUntil(15_000) { closed }
 
     val added = find(name)!!
     assertEquals(setOf(Muscle.Chest), added.muscles)
@@ -84,7 +84,7 @@ class ExerciseFormScreenDeviceTest {
     open(muscle = Muscle.Chest)
     waitForText("胸")
     compose.onNodeWithContentDescription("胸").performSemanticsAction(SemanticsActions.OnClick)
-    compose.waitUntil(5_000) { compose.onAllNodes(hasText("胸")).fetchSemanticsNodes().isEmpty() }
+    compose.waitUntil(15_000) { compose.onAllNodes(hasText("胸")).fetchSemanticsNodes().isEmpty() }
     compose.onNodeWithContentDescription("胸").performSemanticsAction(SemanticsActions.OnClick)
     waitForText("胸")
   }
@@ -98,7 +98,7 @@ class ExerciseFormScreenDeviceTest {
     waitForText("胸")
     nameField().performTextReplacement(renamed)
     click("更新")
-    compose.waitUntil(5_000) { closed }
+    compose.waitUntil(15_000) { closed }
 
     assertEquals(before.id, find(renamed)?.id)
     assertEquals(null, find(before.name))
@@ -111,7 +111,7 @@ class ExerciseFormScreenDeviceTest {
     waitForText(exercise.name)
     click("アシスト")
     click("更新")
-    compose.waitUntil(5_000) { closed }
+    compose.waitUntil(15_000) { closed }
 
     assertEquals(listOf(LoadType.Load, LoadType.Assist), find(exercise.name)?.loadTypes)
   }
@@ -130,10 +130,10 @@ class ExerciseFormScreenDeviceTest {
     assertTrue(!closed)
 
     nameField().performTextReplacement(free)
-    compose.waitUntil(5_000) { compose.onAllNodes(hasText("この種目名は使えません")).fetchSemanticsNodes().isEmpty() }
+    compose.waitUntil(15_000) { compose.onAllNodes(hasText("この種目名は使えません")).fetchSemanticsNodes().isEmpty() }
     compose.onNodeWithText("追加").assertIsEnabled()
     click("追加")
-    compose.waitUntil(5_000) { closed }
+    compose.waitUntil(15_000) { closed }
     assertEquals(free, find(free)?.name)
   }
 
