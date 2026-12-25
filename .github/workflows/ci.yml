@@ -53,37 +53,48 @@ jobs:
   device-test:
     name: Device test
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: ./.github/actions/setup-lightbuild
-
-      - name: Free disk space
-        # エミュレーターのデータ領域に約 7.4 GB 要り、そのままのランナーでは足りない
-        run: |
-          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup "$AGENT_TOOLSDIRECTORY/CodeQL"
-          df -h /
-
-      - name: Enable KVM
-        run: |
-          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
-          sudo udevadm control --reload-rules
-          sudo udevadm trigger --name-match=kvm
 
       - name: Build test APKs
         run: |
           lightbuild --plain build app-core:deviceTest
           lightbuild --plain build recorder:deviceTest
 
-      - uses: reactivecircus/android-emulator-runner@c9c93e6ba9c4194322e114c40970d5983d9a07cc # v2.38.0
-        with:
-          api-level: 35
-          target: google_apis
-          arch: x86_64
-          cores: 4
-          emulator-boot-timeout: 300
-          disable-animations: true
-          # script は1行ずつ別のシェルで実行される
-          script: |
-            lightbuild --plain test app-core:deviceTest
-            lightbuild --plain test recorder:deviceTest
+      # apksim.dev のシミュレーター。Google の android apksim ではない。
+      # ライブラリの自己計測 APK は、同じファイルをアプリとテストの両方に渡す。
+      - name: Run device tests on apksim
+        env:
+          APKSIM_IMAGE: ghcr.io/aglose/apksim:0.106.0@sha256:fad05f9539a7f157572a1cad51b1016af860cbfc0a4ea34b68ae296387ddc819
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/apksim"
+          mkdir -p "$work/results"
+          cp app-core/build/deviceTest/app-core-deviceTest.apk "$work/"
+          cp recorder/build/deviceTest/recorder-deviceTest.apk "$work/"
+          docker pull "$APKSIM_IMAGE"
+          run_suite() {
+            docker run --rm --init --network none -v "$work:/work" -e APKSIM_TIMINGS=off \
+              --entrypoint instrument.py "$APKSIM_IMAGE" \
+              "$1" "$1" --shards 1 --xml "results/$2" \
+              --test-timeout 600 --grant-permissions
+          }
+          run_suite app-core-deviceTest.apk app-core.xml
+          run_suite recorder-deviceTest.apk recorder.xml
+          python3 - <<'PY'
+          import os, sys, xml.etree.ElementTree as ET
+          work = os.environ["RUNNER_TEMP"] + "/apksim/results"
+          failed = False
+          for name in ("app-core.xml", "recorder.xml"):
+              root = ET.parse(f"{work}/{name}").getroot()
+              suites = [root] if root.tag == "testsuite" else list(root.findall("testsuite"))
+              tests = sum(int(s.attrib.get("tests", 0)) for s in suites)
+              failures = sum(int(s.attrib.get("failures", 0)) for s in suites)
+              errors = sum(int(s.attrib.get("errors", 0)) for s in suites)
+              print(f"{name}: tests={tests} failures={failures} errors={errors}")
+              if tests == 0 or failures or errors:
+                  failed = True
+          sys.exit(1 if failed else 0)
+          PY
