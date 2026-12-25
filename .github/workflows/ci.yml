@@ -14,19 +14,30 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build:
-    name: Build and unit test
+  lockfile:
+    name: Check resolved.deps
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: ./.github/actions/setup-lightbuild
 
+      # 既存の CI と同じく、依存更新かどうかに関係なくすべての PR で検査する。
+      # ずれていなければ通常の PR でも成功するので、マージは止まらない。
       - name: Check resolved.deps is up to date
         run: |
           lightbuild --plain resolve
           git diff --exit-code -- '*/resolved.deps' \
             || { echo "::error::resolved.deps が lightbuild.yaml と合っていない。lightbuild resolve の結果をコミットする"; exit 1; }
+
+  build:
+    name: Build and unit test
+    needs: lockfile
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup-lightbuild
 
       - name: Build debug and release APKs
         # release は R8 を通すので、依存の更新で keep ルールが壊れたらここで落ちる

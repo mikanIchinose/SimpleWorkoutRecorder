@@ -4,8 +4,9 @@
   timezone: 'Asia/Tokyo',
   // .github/workflows/renovate.yml が毎日動かすので、Renovate 側では時間帯を絞らない
   labels: ['dependencies'],
-  // GitHub の auto-merge で、ruleset の必須チェック（Build and unit test と Device test）が
-  // 通った時点でマージする。ライブラリ更新の分類はマージゲートにしない。
+  // GitHub の auto-merge で、ruleset の必須チェック
+  // （Check resolved.deps、Build and unit test、Device test）が通った時点でマージする。
+  // ライブラリ更新の分類はマージゲートにしない。
   automerge: true,
   automergeType: 'pr',
   // lightbuild.yaml を書き換えたら、ロックファイルの resolved.deps も作り直す
