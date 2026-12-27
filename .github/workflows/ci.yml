@@ -48,6 +48,7 @@ jobs:
       - name: Unit tests
         run: |
           lightbuild --plain test app-core:hostTest
+          lightbuild --plain test feature/widget:hostTest
           lightbuild --plain test recorder:hostTest
 
   device-test:

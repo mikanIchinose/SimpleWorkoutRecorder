@@ -3,6 +3,7 @@
 sourceSets:
   main:
   - //core/designsystem
+  - //feature/widget
   - //recorder
   - androidx.activity:activity:1.13.1
   - androidx.activity:activity-compose:1.13.1
@@ -60,34 +61,43 @@ sourceSets:
   - androidx.compose.ui:ui-util:1.12.1
   - androidx.compose.ui:ui-util-android:1.12.1
   - androidx.concurrent:concurrent-futures:1.1.0
-  - androidx.concurrent:concurrent-futures-ktx:1.1.0
+  - androidx.concurrent:concurrent-futures-ktx:1.1.0:
+      compile: 'off'
   - androidx.core:core:1.19.1
   - androidx.core:core-ktx:1.19.1
-  - androidx.core:core-remoteviews:1.1.0
+  - androidx.core:core-remoteviews:1.1.0:
+      compile: 'off'
   - androidx.core:core-viewtree:1.0.0
   - androidx.customview:customview:1.0.0:
       compile: 'off'
   - androidx.customview:customview-poolingcontainer:1.0.0
-  - androidx.datastore:datastore:1.0.0
-  - androidx.datastore:datastore-core:1.0.0
-  - androidx.datastore:datastore-preferences:1.0.0
-  - androidx.datastore:datastore-preferences-core:1.0.0
+  - androidx.datastore:datastore:1.0.0:
+      compile: 'off'
+  - androidx.datastore:datastore-core:1.0.0:
+      compile: 'off'
+  - androidx.datastore:datastore-preferences:1.0.0:
+      compile: 'off'
+  - androidx.datastore:datastore-preferences-core:1.0.0:
+      compile: 'off'
   - androidx.emoji2:emoji2:1.4.0
   - androidx.fragment:fragment:1.5.7:
       compile: 'off'
-  - androidx.glance:glance:1.2.0
-  - androidx.glance:glance-appwidget:1.2.0
-  - androidx.glance:glance-appwidget-external-protobuf:1.2.0
-  - androidx.glance:glance-appwidget-proto:1.2.0
+  - androidx.glance:glance:1.2.0:
+      compile: 'off'
+  - androidx.glance:glance-appwidget:1.2.0:
+      compile: 'off'
+  - androidx.glance:glance-appwidget-external-protobuf:1.2.0:
+      compile: 'off'
+  - androidx.glance:glance-appwidget-proto:1.2.0:
+      compile: 'off'
   - androidx.graphics:graphics-path:1.0.1
   - androidx.interpolator:interpolator:1.0.0
   - androidx.lifecycle:lifecycle-common:2.11.0
   - androidx.lifecycle:lifecycle-common-java8:2.11.0
   - androidx.lifecycle:lifecycle-common-jvm:2.11.0
-  - androidx.lifecycle:lifecycle-livedata:2.11.0
+  - androidx.lifecycle:lifecycle-livedata:2.11.0:
+      compile: 'off'
   - androidx.lifecycle:lifecycle-livedata-core:2.11.0
-  - androidx.lifecycle:lifecycle-livedata-core-ktx:2.11.0:
-      runtime: 'off'
   - androidx.lifecycle:lifecycle-process:2.11.0
   - androidx.lifecycle:lifecycle-runtime:2.11.0
   - androidx.lifecycle:lifecycle-runtime-android:2.11.0
@@ -95,7 +105,8 @@ sourceSets:
   - androidx.lifecycle:lifecycle-runtime-compose-android:2.11.0
   - androidx.lifecycle:lifecycle-runtime-ktx:2.11.0
   - androidx.lifecycle:lifecycle-runtime-ktx-android:2.11.0
-  - androidx.lifecycle:lifecycle-service:2.11.0
+  - androidx.lifecycle:lifecycle-service:2.11.0:
+      compile: 'off'
   - androidx.lifecycle:lifecycle-viewmodel:2.11.0
   - androidx.lifecycle:lifecycle-viewmodel-android:2.11.0
   - androidx.lifecycle:lifecycle-viewmodel-compose:2.11.0
@@ -114,10 +125,14 @@ sourceSets:
   - androidx.navigationevent:navigationevent-compose:1.1.1
   - androidx.navigationevent:navigationevent-compose-android:1.1.1
   - androidx.profileinstaller:profileinstaller:1.4.0
-  - androidx.room:room-common:2.7.0
-  - androidx.room:room-common-jvm:2.7.0
-  - androidx.room:room-runtime:2.7.0
-  - androidx.room:room-runtime-android:2.7.0
+  - androidx.room:room-common:2.7.0:
+      compile: 'off'
+  - androidx.room:room-common-jvm:2.7.0:
+      compile: 'off'
+  - androidx.room:room-runtime:2.7.0:
+      compile: 'off'
+  - androidx.room:room-runtime-android:2.7.0:
+      compile: 'off'
   - androidx.room3:room3-common:3.0.3:
       compile: 'off'
   - androidx.room3:room3-common-jvm:3.0.3:
@@ -129,25 +144,32 @@ sourceSets:
   - androidx.savedstate:savedstate-compose:1.4.0
   - androidx.savedstate:savedstate-compose-android:1.4.0
   - androidx.savedstate:savedstate-ktx:1.4.0
-  - androidx.sqlite:sqlite:2.7.1
-  - androidx.sqlite:sqlite-android:2.7.1
+  - androidx.sqlite:sqlite:2.7.1:
+      compile: 'off'
+  - androidx.sqlite:sqlite-android:2.7.1:
+      compile: 'off'
   - androidx.sqlite:sqlite-async:2.7.1:
       compile: 'off'
   - androidx.sqlite:sqlite-async-android:2.7.1:
       compile: 'off'
-  - androidx.sqlite:sqlite-framework:2.7.1
-  - androidx.sqlite:sqlite-framework-android:2.7.1
+  - androidx.sqlite:sqlite-framework:2.7.1:
+      compile: 'off'
+  - androidx.sqlite:sqlite-framework-android:2.7.1:
+      compile: 'off'
   - androidx.startup:startup-runtime:1.1.1
   - androidx.tracing:tracing:1.2.0
-  - androidx.tracing:tracing-ktx:1.2.0
+  - androidx.tracing:tracing-ktx:1.2.0:
+      compile: 'off'
   - androidx.versionedparcelable:versionedparcelable:1.1.1
   - androidx.viewpager:viewpager:1.0.0:
       compile: 'off'
   - androidx.window:window:1.5.0
   - androidx.window:window-core:1.5.0
   - androidx.window:window-core-android:1.5.0
-  - androidx.work:work-runtime:2.12.0
-  - androidx.work:work-runtime-ktx:2.12.0
+  - androidx.work:work-runtime:2.12.0:
+      compile: 'off'
+  - androidx.work:work-runtime-ktx:2.12.0:
+      compile: 'off'
   - app.cash.molecule:molecule-runtime-android:2.2.0
   - com.google.android.gms:play-services-auth:22.0.0:
       compile: 'off'
@@ -203,6 +225,7 @@ sourceSets:
   - org.jspecify:jspecify:1.0.0
   test:
   - //core/designsystem
+  - //feature/widget
   - //recorder
   - androidx.activity:activity:1.13.1
   - androidx.activity:activity-compose:1.13.1
@@ -260,34 +283,43 @@ sourceSets:
   - androidx.compose.ui:ui-util:1.12.1
   - androidx.compose.ui:ui-util-android:1.12.1
   - androidx.concurrent:concurrent-futures:1.1.0
-  - androidx.concurrent:concurrent-futures-ktx:1.1.0
+  - androidx.concurrent:concurrent-futures-ktx:1.1.0:
+      compile: 'off'
   - androidx.core:core:1.19.1
   - androidx.core:core-ktx:1.19.1
-  - androidx.core:core-remoteviews:1.1.0
+  - androidx.core:core-remoteviews:1.1.0:
+      compile: 'off'
   - androidx.core:core-viewtree:1.0.0
   - androidx.customview:customview:1.0.0:
       compile: 'off'
   - androidx.customview:customview-poolingcontainer:1.0.0
-  - androidx.datastore:datastore:1.0.0
-  - androidx.datastore:datastore-core:1.0.0
-  - androidx.datastore:datastore-preferences:1.0.0
-  - androidx.datastore:datastore-preferences-core:1.0.0
+  - androidx.datastore:datastore:1.0.0:
+      compile: 'off'
+  - androidx.datastore:datastore-core:1.0.0:
+      compile: 'off'
+  - androidx.datastore:datastore-preferences:1.0.0:
+      compile: 'off'
+  - androidx.datastore:datastore-preferences-core:1.0.0:
+      compile: 'off'
   - androidx.emoji2:emoji2:1.4.0
   - androidx.fragment:fragment:1.5.7:
       compile: 'off'
-  - androidx.glance:glance:1.2.0
-  - androidx.glance:glance-appwidget:1.2.0
-  - androidx.glance:glance-appwidget-external-protobuf:1.2.0
-  - androidx.glance:glance-appwidget-proto:1.2.0
+  - androidx.glance:glance:1.2.0:
+      compile: 'off'
+  - androidx.glance:glance-appwidget:1.2.0:
+      compile: 'off'
+  - androidx.glance:glance-appwidget-external-protobuf:1.2.0:
+      compile: 'off'
+  - androidx.glance:glance-appwidget-proto:1.2.0:
+      compile: 'off'
   - androidx.graphics:graphics-path:1.0.1
   - androidx.interpolator:interpolator:1.0.0
   - androidx.lifecycle:lifecycle-common:2.11.0
   - androidx.lifecycle:lifecycle-common-java8:2.11.0
   - androidx.lifecycle:lifecycle-common-jvm:2.11.0
-  - androidx.lifecycle:lifecycle-livedata:2.11.0
+  - androidx.lifecycle:lifecycle-livedata:2.11.0:
+      compile: 'off'
   - androidx.lifecycle:lifecycle-livedata-core:2.11.0
-  - androidx.lifecycle:lifecycle-livedata-core-ktx:2.11.0:
-      runtime: 'off'
   - androidx.lifecycle:lifecycle-process:2.11.0
   - androidx.lifecycle:lifecycle-runtime:2.11.0
   - androidx.lifecycle:lifecycle-runtime-android:2.11.0
@@ -295,7 +327,8 @@ sourceSets:
   - androidx.lifecycle:lifecycle-runtime-compose-android:2.11.0
   - androidx.lifecycle:lifecycle-runtime-ktx:2.11.0
   - androidx.lifecycle:lifecycle-runtime-ktx-android:2.11.0
-  - androidx.lifecycle:lifecycle-service:2.11.0
+  - androidx.lifecycle:lifecycle-service:2.11.0:
+      compile: 'off'
   - androidx.lifecycle:lifecycle-viewmodel:2.11.0
   - androidx.lifecycle:lifecycle-viewmodel-android:2.11.0
   - androidx.lifecycle:lifecycle-viewmodel-compose:2.11.0
@@ -314,10 +347,14 @@ sourceSets:
   - androidx.navigationevent:navigationevent-compose:1.1.1
   - androidx.navigationevent:navigationevent-compose-android:1.1.1
   - androidx.profileinstaller:profileinstaller:1.4.0
-  - androidx.room:room-common:2.7.0
-  - androidx.room:room-common-jvm:2.7.0
-  - androidx.room:room-runtime:2.7.0
-  - androidx.room:room-runtime-android:2.7.0
+  - androidx.room:room-common:2.7.0:
+      compile: 'off'
+  - androidx.room:room-common-jvm:2.7.0:
+      compile: 'off'
+  - androidx.room:room-runtime:2.7.0:
+      compile: 'off'
+  - androidx.room:room-runtime-android:2.7.0:
+      compile: 'off'
   - androidx.room3:room3-common:3.0.3:
       compile: 'off'
   - androidx.room3:room3-common-jvm:3.0.3:
@@ -329,25 +366,32 @@ sourceSets:
   - androidx.savedstate:savedstate-compose:1.4.0
   - androidx.savedstate:savedstate-compose-android:1.4.0
   - androidx.savedstate:savedstate-ktx:1.4.0
-  - androidx.sqlite:sqlite:2.7.1
-  - androidx.sqlite:sqlite-android:2.7.1
+  - androidx.sqlite:sqlite:2.7.1:
+      compile: 'off'
+  - androidx.sqlite:sqlite-android:2.7.1:
+      compile: 'off'
   - androidx.sqlite:sqlite-async:2.7.1:
       compile: 'off'
   - androidx.sqlite:sqlite-async-android:2.7.1:
       compile: 'off'
-  - androidx.sqlite:sqlite-framework:2.7.1
-  - androidx.sqlite:sqlite-framework-android:2.7.1
+  - androidx.sqlite:sqlite-framework:2.7.1:
+      compile: 'off'
+  - androidx.sqlite:sqlite-framework-android:2.7.1:
+      compile: 'off'
   - androidx.startup:startup-runtime:1.1.1
   - androidx.tracing:tracing:1.2.0
-  - androidx.tracing:tracing-ktx:1.2.0
+  - androidx.tracing:tracing-ktx:1.2.0:
+      compile: 'off'
   - androidx.versionedparcelable:versionedparcelable:1.1.1
   - androidx.viewpager:viewpager:1.0.0:
       compile: 'off'
   - androidx.window:window:1.5.0
   - androidx.window:window-core:1.5.0
   - androidx.window:window-core-android:1.5.0
-  - androidx.work:work-runtime:2.12.0
-  - androidx.work:work-runtime-ktx:2.12.0
+  - androidx.work:work-runtime:2.12.0:
+      compile: 'off'
+  - androidx.work:work-runtime-ktx:2.12.0:
+      compile: 'off'
   - app.cash.molecule:molecule-runtime-android:2.2.0
   - com.google.android.gms:play-services-auth:22.0.0:
       compile: 'off'
@@ -408,6 +452,7 @@ sourceSets:
   - org.jspecify:jspecify:1.0.0
   androidTest:
   - //core/designsystem
+  - //feature/widget
   - //recorder
   - androidx.activity:activity:1.13.1
   - androidx.activity:activity-compose:1.13.1
@@ -475,31 +520,39 @@ sourceSets:
   - androidx.concurrent:concurrent-futures-ktx:1.2.0
   - androidx.core:core:1.19.1
   - androidx.core:core-ktx:1.19.1
-  - androidx.core:core-remoteviews:1.1.0
+  - androidx.core:core-remoteviews:1.1.0:
+      compile: 'off'
   - androidx.core:core-viewtree:1.0.0
   - androidx.customview:customview:1.0.0:
       compile: 'off'
   - androidx.customview:customview-poolingcontainer:1.0.0
-  - androidx.datastore:datastore:1.0.0
-  - androidx.datastore:datastore-core:1.0.0
-  - androidx.datastore:datastore-preferences:1.0.0
-  - androidx.datastore:datastore-preferences-core:1.0.0
+  - androidx.datastore:datastore:1.0.0:
+      compile: 'off'
+  - androidx.datastore:datastore-core:1.0.0:
+      compile: 'off'
+  - androidx.datastore:datastore-preferences:1.0.0:
+      compile: 'off'
+  - androidx.datastore:datastore-preferences-core:1.0.0:
+      compile: 'off'
   - androidx.emoji2:emoji2:1.4.0
   - androidx.fragment:fragment:1.5.7:
       compile: 'off'
-  - androidx.glance:glance:1.2.0
-  - androidx.glance:glance-appwidget:1.2.0
-  - androidx.glance:glance-appwidget-external-protobuf:1.2.0
-  - androidx.glance:glance-appwidget-proto:1.2.0
+  - androidx.glance:glance:1.2.0:
+      compile: 'off'
+  - androidx.glance:glance-appwidget:1.2.0:
+      compile: 'off'
+  - androidx.glance:glance-appwidget-external-protobuf:1.2.0:
+      compile: 'off'
+  - androidx.glance:glance-appwidget-proto:1.2.0:
+      compile: 'off'
   - androidx.graphics:graphics-path:1.0.1
   - androidx.interpolator:interpolator:1.0.0
   - androidx.lifecycle:lifecycle-common:2.11.0
   - androidx.lifecycle:lifecycle-common-java8:2.11.0
   - androidx.lifecycle:lifecycle-common-jvm:2.11.0
-  - androidx.lifecycle:lifecycle-livedata:2.11.0
+  - androidx.lifecycle:lifecycle-livedata:2.11.0:
+      compile: 'off'
   - androidx.lifecycle:lifecycle-livedata-core:2.11.0
-  - androidx.lifecycle:lifecycle-livedata-core-ktx:2.11.0:
-      runtime: 'off'
   - androidx.lifecycle:lifecycle-process:2.11.0
   - androidx.lifecycle:lifecycle-runtime:2.11.0
   - androidx.lifecycle:lifecycle-runtime-android:2.11.0
@@ -507,7 +560,8 @@ sourceSets:
   - androidx.lifecycle:lifecycle-runtime-compose-android:2.11.0
   - androidx.lifecycle:lifecycle-runtime-ktx:2.11.0
   - androidx.lifecycle:lifecycle-runtime-ktx-android:2.11.0
-  - androidx.lifecycle:lifecycle-service:2.11.0
+  - androidx.lifecycle:lifecycle-service:2.11.0:
+      compile: 'off'
   - androidx.lifecycle:lifecycle-viewmodel:2.11.0
   - androidx.lifecycle:lifecycle-viewmodel-android:2.11.0
   - androidx.lifecycle:lifecycle-viewmodel-compose:2.11.0
@@ -526,10 +580,14 @@ sourceSets:
   - androidx.navigationevent:navigationevent-compose:1.1.1
   - androidx.navigationevent:navigationevent-compose-android:1.1.1
   - androidx.profileinstaller:profileinstaller:1.4.0
-  - androidx.room:room-common:2.7.0
-  - androidx.room:room-common-jvm:2.7.0
-  - androidx.room:room-runtime:2.7.0
-  - androidx.room:room-runtime-android:2.7.0
+  - androidx.room:room-common:2.7.0:
+      compile: 'off'
+  - androidx.room:room-common-jvm:2.7.0:
+      compile: 'off'
+  - androidx.room:room-runtime:2.7.0:
+      compile: 'off'
+  - androidx.room:room-runtime-android:2.7.0:
+      compile: 'off'
   - androidx.room3:room3-common:3.0.3:
       compile: 'off'
   - androidx.room3:room3-common-jvm:3.0.3:
@@ -541,14 +599,18 @@ sourceSets:
   - androidx.savedstate:savedstate-compose:1.4.0
   - androidx.savedstate:savedstate-compose-android:1.4.0
   - androidx.savedstate:savedstate-ktx:1.4.0
-  - androidx.sqlite:sqlite:2.7.1
-  - androidx.sqlite:sqlite-android:2.7.1
+  - androidx.sqlite:sqlite:2.7.1:
+      compile: 'off'
+  - androidx.sqlite:sqlite-android:2.7.1:
+      compile: 'off'
   - androidx.sqlite:sqlite-async:2.7.1:
       compile: 'off'
   - androidx.sqlite:sqlite-async-android:2.7.1:
       compile: 'off'
-  - androidx.sqlite:sqlite-framework:2.7.1
-  - androidx.sqlite:sqlite-framework-android:2.7.1
+  - androidx.sqlite:sqlite-framework:2.7.1:
+      compile: 'off'
+  - androidx.sqlite:sqlite-framework-android:2.7.1:
+      compile: 'off'
   - androidx.startup:startup-runtime:1.1.1
   - androidx.test:core:1.7.0
   - androidx.test:monitor:1.8.0
@@ -558,15 +620,18 @@ sourceSets:
   - androidx.test.ext:junit:1.3.0
   - androidx.test.services:storage:1.6.0
   - androidx.tracing:tracing:1.2.0
-  - androidx.tracing:tracing-ktx:1.2.0
+  - androidx.tracing:tracing-ktx:1.2.0:
+      compile: 'off'
   - androidx.versionedparcelable:versionedparcelable:1.1.1
   - androidx.viewpager:viewpager:1.0.0:
       compile: 'off'
   - androidx.window:window:1.5.0
   - androidx.window:window-core:1.5.0
   - androidx.window:window-core-android:1.5.0
-  - androidx.work:work-runtime:2.12.0
-  - androidx.work:work-runtime-ktx:2.12.0
+  - androidx.work:work-runtime:2.12.0:
+      compile: 'off'
+  - androidx.work:work-runtime-ktx:2.12.0:
+      compile: 'off'
   - app.cash.molecule:molecule-runtime-android:2.2.0
   - com.google.android.gms:play-services-auth:22.0.0:
       compile: 'off'
@@ -1834,7 +1899,7 @@ dependencies:
   transitiveDependencies:
   - androidx.concurrent:concurrent-futures:1.2.0
   - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
-  - org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0
+  - org.jetbrains.kotlinx:kotlinx-coroutines-core:1.10.2
 - id: androidx.core:core:1.19.1
   resolvedVersion: 1.19.1
   artifacts:
@@ -1903,8 +1968,8 @@ dependencies:
       sha256: 3272accaf7e3ad43da3e14f3ee921e43089fe65de501480cec47c8280996e850
       cachePath: androidx/core/core-remoteviews/1.1.0/core-remoteviews-1.1.0.pom
   transitiveDependencies:
-  - androidx.annotation:annotation:1.10.0
-  - androidx.core:core:1.19.1
+  - androidx.annotation:annotation:1.9.1
+  - androidx.core:core:1.16.0
   - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
 - id: androidx.core:core-viewtree:1.0.0
   resolvedVersion: 1.0.0
@@ -1975,10 +2040,10 @@ dependencies:
       sha256: d3b4f20e7a5cdeceac8e966e9d8df54131d39a3fbbc642b03457f7e278b57e33
       cachePath: androidx/datastore/datastore/1.0.0/datastore-1.0.0.pom
   transitiveDependencies:
-  - androidx.annotation:annotation:1.10.0
+  - androidx.annotation:annotation:1.9.1
   - androidx.datastore:datastore-core:1.0.0
   - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
-  - org.jetbrains.kotlinx:kotlinx-coroutines-core:1.10.2
+  - org.jetbrains.kotlinx:kotlinx-coroutines-core:1.9.0
 - id: androidx.datastore:datastore-core:1.0.0
   resolvedVersion: 1.0.0
   artifacts:
@@ -1995,9 +2060,9 @@ dependencies:
       sha256: 80c6b6611f7f9b4378711f56476fd6c9433d2822d5c3acc6d93d08cd83339d23
       cachePath: androidx/datastore/datastore-core/1.0.0/datastore-core-1.0.0.pom
   transitiveDependencies:
-  - androidx.annotation:annotation:1.10.0
+  - androidx.annotation:annotation:1.9.1
   - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
-  - org.jetbrains.kotlinx:kotlinx-coroutines-core:1.10.2
+  - org.jetbrains.kotlinx:kotlinx-coroutines-core:1.9.0
 - id: androidx.datastore:datastore-preferences:1.0.0
   resolvedVersion: 1.0.0
   artifacts:
@@ -2104,7 +2169,7 @@ dependencies:
       sha256: 4cda4b69bcc4d4d4c9fdd9fb0cc2af02a4a6b655034477df9d27a9e04126c29c
       cachePath: androidx/glance/glance/1.2.0/glance-1.2.0.pom
   transitiveDependencies:
-  - androidx.annotation:annotation:1.10.0
+  - androidx.annotation:annotation:1.9.1
   - androidx.annotation:annotation-experimental:1.4.1
   - androidx.compose.runtime:runtime:1.12.1
   - androidx.compose.ui:ui-graphics:1.12.1
@@ -2135,13 +2200,13 @@ dependencies:
       sha256: 88f36b073e53458980438905ab3c36905146f49c73d273264a98265d548269e9
       cachePath: androidx/glance/glance-appwidget/1.2.0/glance-appwidget-1.2.0.pom
   transitiveDependencies:
-  - androidx.annotation:annotation:1.10.0
+  - androidx.annotation:annotation:1.9.1
   - androidx.collection:collection-ktx:1.5.0
   - androidx.compose.runtime:runtime:1.12.1
   - androidx.compose.ui:ui-graphics:1.12.1
   - androidx.compose.ui:ui-unit:1.12.1
   - androidx.compose.ui:ui-util:1.12.1
-  - androidx.core:core-ktx:1.19.1
+  - androidx.core:core-ktx:1.16.0
   - androidx.core:core-remoteviews:1.1.0
   - androidx.datastore:datastore:1.0.0
   - androidx.datastore:datastore-core:1.0.0
@@ -2290,7 +2355,7 @@ dependencies:
   - androidx.lifecycle:lifecycle-livedata-core:2.11.0
   - androidx.lifecycle:lifecycle-livedata-core-ktx:2.11.0
   - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
-  - org.jetbrains.kotlinx:kotlinx-coroutines-core:1.10.2
+  - org.jetbrains.kotlinx:kotlinx-coroutines-core:1.9.0
   - org.jspecify:jspecify:1.0.0
 - id: androidx.lifecycle:lifecycle-livedata-core:2.11.0
   resolvedVersion: 2.11.0

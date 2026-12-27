@@ -1,5 +1,6 @@
 package com.github.mikan.workout.widget
 
+import android.content.ComponentName
 import android.content.Context
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -22,6 +23,7 @@ import androidx.glance.appwidget.appWidgetBackground
 import androidx.glance.appwidget.background
 import androidx.glance.appwidget.cornerRadius
 import androidx.glance.appwidget.provideContent
+import androidx.glance.appwidget.updateAll
 import androidx.glance.color.ColorProvider
 import androidx.glance.layout.Alignment
 import androidx.glance.layout.Box
@@ -37,13 +39,17 @@ import androidx.glance.layout.width
 import androidx.glance.text.FontWeight
 import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
-import com.github.mikan.workout.MainActivity
 import com.github.mikan.workout.recorder.WorkoutRecorder
 import com.github.mikan.workout.theme.DarkColorScheme
 import com.github.mikan.workout.theme.DarkWorkoutColors
 import com.github.mikan.workout.theme.LightColorScheme
 import com.github.mikan.workout.theme.LightWorkoutColors
 import kotlinx.coroutines.flow.first
+
+/** MainActivity はこのモジュールを参照する側にいるので、名前で指す。app-core のテストで一致を確かめる */
+const val MAIN_ACTIVITY = "com.github.mikan.workout.MainActivity"
+
+suspend fun updateWorkoutWidgets(context: Context) = WorkoutWidget().updateAll(context)
 
 class WorkoutWidgetReceiver : GlanceAppWidgetReceiver() {
   override val glanceAppWidget = WorkoutWidget()
@@ -75,7 +81,7 @@ class WorkoutWidget : GlanceAppWidget() {
           .background(LightColorScheme.surface, DarkColorScheme.surface)
           .cornerRadius(20.dp)
           .padding(14.dp)
-          .clickable(actionStartActivity<MainActivity>()),
+          .clickable(actionStartActivity(ComponentName(context, MAIN_ACTIVITY))),
       ) {
         Row(GlanceModifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
           // 狭いと1行に収まらないので、ピルと日付で伝わる見出しを省いて文字も小さくする

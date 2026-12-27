@@ -5,6 +5,8 @@ sourceSets:
   - //app-core
   - //core/designsystem:
       compile: 'off'
+  - //feature/widget:
+      compile: 'off'
   - //recorder:
       compile: 'off'
   - androidx.activity:activity:1.13.1:
@@ -1545,7 +1547,7 @@ dependencies:
   transitiveDependencies:
   - androidx.concurrent:concurrent-futures:1.2.0
   - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
-  - org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0
+  - org.jetbrains.kotlinx:kotlinx-coroutines-core:1.10.2
 - id: androidx.core:core:1.19.1
   resolvedVersion: 1.19.1
   artifacts:
@@ -1614,8 +1616,8 @@ dependencies:
       sha256: 3272accaf7e3ad43da3e14f3ee921e43089fe65de501480cec47c8280996e850
       cachePath: androidx/core/core-remoteviews/1.1.0/core-remoteviews-1.1.0.pom
   transitiveDependencies:
-  - androidx.annotation:annotation:1.10.0
-  - androidx.core:core:1.19.1
+  - androidx.annotation:annotation:1.9.1
+  - androidx.core:core:1.16.0
   - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
 - id: androidx.core:core-viewtree:1.0.0
   resolvedVersion: 1.0.0
@@ -1686,10 +1688,10 @@ dependencies:
       sha256: d3b4f20e7a5cdeceac8e966e9d8df54131d39a3fbbc642b03457f7e278b57e33
       cachePath: androidx/datastore/datastore/1.0.0/datastore-1.0.0.pom
   transitiveDependencies:
-  - androidx.annotation:annotation:1.10.0
+  - androidx.annotation:annotation:1.9.1
   - androidx.datastore:datastore-core:1.0.0
   - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
-  - org.jetbrains.kotlinx:kotlinx-coroutines-core:1.10.2
+  - org.jetbrains.kotlinx:kotlinx-coroutines-core:1.9.0
 - id: androidx.datastore:datastore-core:1.0.0
   resolvedVersion: 1.0.0
   artifacts:
@@ -1706,9 +1708,9 @@ dependencies:
       sha256: 80c6b6611f7f9b4378711f56476fd6c9433d2822d5c3acc6d93d08cd83339d23
       cachePath: androidx/datastore/datastore-core/1.0.0/datastore-core-1.0.0.pom
   transitiveDependencies:
-  - androidx.annotation:annotation:1.10.0
+  - androidx.annotation:annotation:1.9.1
   - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
-  - org.jetbrains.kotlinx:kotlinx-coroutines-core:1.10.2
+  - org.jetbrains.kotlinx:kotlinx-coroutines-core:1.9.0
 - id: androidx.datastore:datastore-preferences:1.0.0
   resolvedVersion: 1.0.0
   artifacts:
@@ -1815,7 +1817,7 @@ dependencies:
       sha256: 4cda4b69bcc4d4d4c9fdd9fb0cc2af02a4a6b655034477df9d27a9e04126c29c
       cachePath: androidx/glance/glance/1.2.0/glance-1.2.0.pom
   transitiveDependencies:
-  - androidx.annotation:annotation:1.10.0
+  - androidx.annotation:annotation:1.9.1
   - androidx.annotation:annotation-experimental:1.4.1
   - androidx.compose.runtime:runtime:1.12.1
   - androidx.compose.ui:ui-graphics:1.12.1
@@ -1846,13 +1848,13 @@ dependencies:
       sha256: 88f36b073e53458980438905ab3c36905146f49c73d273264a98265d548269e9
       cachePath: androidx/glance/glance-appwidget/1.2.0/glance-appwidget-1.2.0.pom
   transitiveDependencies:
-  - androidx.annotation:annotation:1.10.0
+  - androidx.annotation:annotation:1.9.1
   - androidx.collection:collection-ktx:1.5.0
   - androidx.compose.runtime:runtime:1.12.1
   - androidx.compose.ui:ui-graphics:1.12.1
   - androidx.compose.ui:ui-unit:1.12.1
   - androidx.compose.ui:ui-util:1.12.1
-  - androidx.core:core-ktx:1.19.1
+  - androidx.core:core-ktx:1.16.0
   - androidx.core:core-remoteviews:1.1.0
   - androidx.datastore:datastore:1.0.0
   - androidx.datastore:datastore-core:1.0.0
@@ -2001,7 +2003,7 @@ dependencies:
   - androidx.lifecycle:lifecycle-livedata-core:2.11.0
   - androidx.lifecycle:lifecycle-livedata-core-ktx:2.11.0
   - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
-  - org.jetbrains.kotlinx:kotlinx-coroutines-core:1.10.2
+  - org.jetbrains.kotlinx:kotlinx-coroutines-core:1.9.0
   - org.jspecify:jspecify:1.0.0
 - id: androidx.lifecycle:lifecycle-livedata-core:2.11.0
   resolvedVersion: 2.11.0
