@@ -2,6 +2,7 @@
 # This file should be checked into version control.
 sourceSets:
   main:
+  - //core/components
   - //core/designsystem
   - //core/model
   - //feature/widget
@@ -225,6 +226,7 @@ sourceSets:
   - org.jetbrains.kotlinx:kotlinx-serialization-core-jvm:1.8.1
   - org.jspecify:jspecify:1.0.0
   test:
+  - //core/components
   - //core/designsystem
   - //core/model
   - //feature/widget
@@ -453,6 +455,7 @@ sourceSets:
   - org.jetbrains.kotlinx:kotlinx-serialization-core-jvm:1.8.1
   - org.jspecify:jspecify:1.0.0
   androidTest:
+  - //core/components
   - //core/designsystem
   - //core/model
   - //feature/widget
