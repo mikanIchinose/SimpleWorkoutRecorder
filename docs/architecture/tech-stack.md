@@ -17,7 +17,7 @@
 | UI | compose ui `1.12.1`、material3 `1.4.0`、navigation3 `1.2.0`、lifecycle `2.11.0`、activity-compose `1.13.1`、core-ktx `1.19.1` | `app/core`(ui と material3 は `core/components`、`core/designsystem`、`feature/*`、`design/concepts` も。lifecycle は画面のある `feature/*` も、activity-compose は `design/concepts` も) |
 | 書体 | `androidx.compose.ui:ui-text-google-fonts:1.12.1` | `core/designsystem` |
 | ウィジェット | `androidx.glance:glance-appwidget:1.2.0` | `feature/widget` |
-| ナビゲーションキーの直列化 | `kotlinx-serialization-core:1.8.1` | `app/core`(直接使うので明示) |
+| ナビゲーションキーの直列化 | `kotlinx-serialization-core:1.13.0` | `app/core`(直接使うので明示) |
 | HTTP | `HttpURLConnection`、`org.json`(追加なし) | `core/recorder` |
 | DI | 手書き(追加なし) | `core/recorder` |
 | 日付と時刻 | `org.jetbrains.kotlinx:kotlinx-datetime:0.9.1` | `core/model` と `core/recorder`(どちらも `compile: public`) |
@@ -31,7 +31,7 @@ SDK は `compileSdk 37.1`、`targetSdk 36`、`minSdk 26` を全モジュール�
 |---|---|
 | `minSdk` を 24 から 26 へ | kotlinx-datetime が Android で使う `java.time` が、desugaring なしで動く |
 | `compileSdk` を 36 から 37.1 へ | compose ui `1.12.1`、navigation3 `1.2.0`、core `1.19.1` などが 37 を、compose ui と foundation の `1.13.1` が 37.1 を要求する。`targetSdk` は実行時の挙動を変えるので 36 のまま |
-| `kotlinx-serialization-core:1.8.1` を明示 | `NavigationKeys.kt` が直接使う。Room 3 では明示を外してもビルドは通るが、推移の依存に頼らない |
+| `kotlinx-serialization-core:1.13.0` を明示 | `NavigationKeys.kt` が直接使う。Room 3 では明示を外してもビルドは通るが、推移の依存に頼らない |
 
 ## Arrow と molecule の使い方
 

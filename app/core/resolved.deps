@@ -234,9 +234,9 @@ sourceSets:
   - org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.11.0:
       compile: 'off'
   - org.jetbrains.kotlinx:kotlinx-datetime-jvm:0.9.1
-  - org.jetbrains.kotlinx:kotlinx-serialization-bom:1.8.1
-  - org.jetbrains.kotlinx:kotlinx-serialization-core:1.8.1
-  - org.jetbrains.kotlinx:kotlinx-serialization-core-jvm:1.8.1
+  - org.jetbrains.kotlinx:kotlinx-serialization-bom:1.13.0
+  - org.jetbrains.kotlinx:kotlinx-serialization-core:1.13.0
+  - org.jetbrains.kotlinx:kotlinx-serialization-core-jvm:1.13.0
   - org.jetbrains.kotlinx:library-api-watchdog-plugin-annotations:0.3.1:
       compile: 'off'
   - org.jetbrains.kotlinx:library-api-watchdog-plugin-annotations-jvm:0.3.1:
@@ -479,9 +479,9 @@ sourceSets:
   - org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.11.0:
       compile: 'off'
   - org.jetbrains.kotlinx:kotlinx-datetime-jvm:0.9.1
-  - org.jetbrains.kotlinx:kotlinx-serialization-bom:1.8.1
-  - org.jetbrains.kotlinx:kotlinx-serialization-core:1.8.1
-  - org.jetbrains.kotlinx:kotlinx-serialization-core-jvm:1.8.1
+  - org.jetbrains.kotlinx:kotlinx-serialization-bom:1.13.0
+  - org.jetbrains.kotlinx:kotlinx-serialization-core:1.13.0
+  - org.jetbrains.kotlinx:kotlinx-serialization-core-jvm:1.13.0
   - org.jetbrains.kotlinx:library-api-watchdog-plugin-annotations:0.3.1:
       compile: 'off'
   - org.jetbrains.kotlinx:library-api-watchdog-plugin-annotations-jvm:0.3.1:
@@ -2497,7 +2497,7 @@ dependencies:
   - androidx.lifecycle:lifecycle-viewmodel:2.11.0
   - androidx.lifecycle:lifecycle-viewmodel-savedstate:2.11.0
   - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
-  - org.jetbrains.kotlinx:kotlinx-serialization-core:1.8.1
+  - org.jetbrains.kotlinx:kotlinx-serialization-core:1.13.0
 - id: androidx.lifecycle:lifecycle-viewmodel-ktx:2.11.0
   resolvedVersion: 2.11.0
   artifacts:
@@ -2601,7 +2601,7 @@ dependencies:
   - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
   - org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0
   - org.jetbrains.kotlinx:kotlinx-coroutines-core:1.9.0
-  - org.jetbrains.kotlinx:kotlinx-serialization-core:1.8.1
+  - org.jetbrains.kotlinx:kotlinx-serialization-core:1.13.0
 - id: androidx.loader:loader:1.1.0
   resolvedVersion: 1.1.0
   artifacts:
@@ -2661,7 +2661,7 @@ dependencies:
   - androidx.savedstate:savedstate:1.4.0
   - androidx.savedstate:savedstate-compose:1.4.0
   - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
-  - org.jetbrains.kotlinx:kotlinx-serialization-core:1.8.1
+  - org.jetbrains.kotlinx:kotlinx-serialization-core:1.13.0
 - id: androidx.navigation3:navigation3-ui:1.2.0
   requestedVersion: 1.2.0
   resolvedVersion: 1.2.0
@@ -3086,7 +3086,7 @@ dependencies:
   - androidx.lifecycle:lifecycle-common:2.11.0
   - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
   - org.jetbrains.kotlinx:kotlinx-coroutines-core:1.9.0
-  - org.jetbrains.kotlinx:kotlinx-serialization-core:1.8.1
+  - org.jetbrains.kotlinx:kotlinx-serialization-core:1.13.0
 - id: androidx.savedstate:savedstate-compose:1.4.0
   resolvedVersion: 1.4.0
   artifacts:
@@ -4362,47 +4362,47 @@ dependencies:
       cachePath: org/jetbrains/kotlinx/kotlinx-datetime-jvm/0.9.1/kotlinx-datetime-jvm-0.9.1.pom
   transitiveDependencies:
   - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
-- id: org.jetbrains.kotlinx:kotlinx-serialization-bom:1.8.1
-  resolvedVersion: 1.8.1
+- id: org.jetbrains.kotlinx:kotlinx-serialization-bom:1.13.0
+  resolvedVersion: 1.13.0
   artifacts:
     pom:
-      url: https://repo1.maven.org/maven2/org/jetbrains/kotlinx/kotlinx-serialization-bom/1.8.1/kotlinx-serialization-bom-1.8.1.pom
-      sha256: 00f3555ae7624851c67db12c308bc9ce26ae327cf0d724766a401e5ba00608c7
-      cachePath: org/jetbrains/kotlinx/kotlinx-serialization-bom/1.8.1/kotlinx-serialization-bom-1.8.1.pom
+      url: https://repo1.maven.org/maven2/org/jetbrains/kotlinx/kotlinx-serialization-bom/1.13.0/kotlinx-serialization-bom-1.13.0.pom
+      sha256: 4f8e55ba312f3ea93723e2337a3f2c3b2d27a66e715d225fa1ed5520f2f0bed0
+      cachePath: org/jetbrains/kotlinx/kotlinx-serialization-bom/1.13.0/kotlinx-serialization-bom-1.13.0.pom
   isPlatform: true
-- id: org.jetbrains.kotlinx:kotlinx-serialization-core:1.8.1
-  requestedVersion: 1.8.1
-  resolvedVersion: 1.8.1
+- id: org.jetbrains.kotlinx:kotlinx-serialization-core:1.13.0
+  requestedVersion: 1.13.0
+  resolvedVersion: 1.13.0
   artifacts:
     module:
-      url: https://repo1.maven.org/maven2/org/jetbrains/kotlinx/kotlinx-serialization-core/1.8.1/kotlinx-serialization-core-1.8.1.module
-      sha256: 78bde8305494af1b38e3966b5257ac90834016493f8bad219b8886c7fbdb25d5
-      cachePath: org/jetbrains/kotlinx/kotlinx-serialization-core/1.8.1/kotlinx-serialization-core-1.8.1.module
+      url: https://repo1.maven.org/maven2/org/jetbrains/kotlinx/kotlinx-serialization-core/1.13.0/kotlinx-serialization-core-1.13.0.module
+      sha256: 2585925596d159672fa7d77b7f2dddb2184eb6814ba0a509deab0909ee0549ea
+      cachePath: org/jetbrains/kotlinx/kotlinx-serialization-core/1.13.0/kotlinx-serialization-core-1.13.0.module
     pom:
-      url: https://repo1.maven.org/maven2/org/jetbrains/kotlinx/kotlinx-serialization-core/1.8.1/kotlinx-serialization-core-1.8.1.pom
-      sha256: 473f0aa3e4a17aab7860dca490dc42eabb6124f1d2953e6a995a08717e50c714
-      cachePath: org/jetbrains/kotlinx/kotlinx-serialization-core/1.8.1/kotlinx-serialization-core-1.8.1.pom
+      url: https://repo1.maven.org/maven2/org/jetbrains/kotlinx/kotlinx-serialization-core/1.13.0/kotlinx-serialization-core-1.13.0.pom
+      sha256: 1acbf8ab3b4318b0204020425f93e8c9d553cdd070f5175cd8f7d26a7e6c1878
+      cachePath: org/jetbrains/kotlinx/kotlinx-serialization-core/1.13.0/kotlinx-serialization-core-1.13.0.pom
   transitiveDependencies:
-  - org.jetbrains.kotlinx:kotlinx-serialization-core-jvm:1.8.1
-- id: org.jetbrains.kotlinx:kotlinx-serialization-core-jvm:1.8.1
-  requestedVersion: 1.8.1
-  resolvedVersion: 1.8.1
+  - org.jetbrains.kotlinx:kotlinx-serialization-core-jvm:1.13.0
+- id: org.jetbrains.kotlinx:kotlinx-serialization-core-jvm:1.13.0
+  requestedVersion: 1.13.0
+  resolvedVersion: 1.13.0
   artifacts:
     jar:
-      url: https://repo1.maven.org/maven2/org/jetbrains/kotlinx/kotlinx-serialization-core-jvm/1.8.1/kotlinx-serialization-core-jvm-1.8.1.jar
-      sha256: 3565b6d4d789bf70683c45566944287fc1d8dc75c23d98bd87d01059cc76f2b3
-      cachePath: org/jetbrains/kotlinx/kotlinx-serialization-core-jvm/1.8.1/kotlinx-serialization-core-jvm-1.8.1.jar
+      url: https://repo1.maven.org/maven2/org/jetbrains/kotlinx/kotlinx-serialization-core-jvm/1.13.0/kotlinx-serialization-core-jvm-1.13.0.jar
+      sha256: db2eb98f585a408970ce726af9dfbaccbdfe5df498ccd9dba9918d208974302d
+      cachePath: org/jetbrains/kotlinx/kotlinx-serialization-core-jvm/1.13.0/kotlinx-serialization-core-jvm-1.13.0.jar
     module:
-      url: https://repo1.maven.org/maven2/org/jetbrains/kotlinx/kotlinx-serialization-core-jvm/1.8.1/kotlinx-serialization-core-jvm-1.8.1.module
-      sha256: fbe19d588ad7d5f646666682034ff44e0968d22071fe6ccf9f99e03c7a5efa57
-      cachePath: org/jetbrains/kotlinx/kotlinx-serialization-core-jvm/1.8.1/kotlinx-serialization-core-jvm-1.8.1.module
+      url: https://repo1.maven.org/maven2/org/jetbrains/kotlinx/kotlinx-serialization-core-jvm/1.13.0/kotlinx-serialization-core-jvm-1.13.0.module
+      sha256: 2658976b87408f21ee017bb99fbbfaf62a69fc94a340fc92de32abd08097e872
+      cachePath: org/jetbrains/kotlinx/kotlinx-serialization-core-jvm/1.13.0/kotlinx-serialization-core-jvm-1.13.0.module
     pom:
-      url: https://repo1.maven.org/maven2/org/jetbrains/kotlinx/kotlinx-serialization-core-jvm/1.8.1/kotlinx-serialization-core-jvm-1.8.1.pom
-      sha256: 446655e8d43828bfbb387ce9d151a9371a3092b48b909e80606b53fc58979e28
-      cachePath: org/jetbrains/kotlinx/kotlinx-serialization-core-jvm/1.8.1/kotlinx-serialization-core-jvm-1.8.1.pom
+      url: https://repo1.maven.org/maven2/org/jetbrains/kotlinx/kotlinx-serialization-core-jvm/1.13.0/kotlinx-serialization-core-jvm-1.13.0.pom
+      sha256: 2145edca7a506739e416622a87e886499ac7ee02af913382968643e4a47be059
+      cachePath: org/jetbrains/kotlinx/kotlinx-serialization-core-jvm/1.13.0/kotlinx-serialization-core-jvm-1.13.0.pom
   transitiveDependencies:
   - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
-  - org.jetbrains.kotlinx:kotlinx-serialization-bom:1.8.1
+  - org.jetbrains.kotlinx:kotlinx-serialization-bom:1.13.0
 - id: org.jetbrains.kotlinx:kotlinx-serialization-json:1.8.1
   resolvedVersion: 1.8.1
   artifacts:
