@@ -44,7 +44,7 @@
 - 依存3つ(Room とドライバー、WorkManager、Play Services auth)を受け入れ、スケジューリングと SQL とトークン管理を自作しない。
 - Arrow、molecule、kotlinx-datetime、Room 3 を本人の希望で加える。依存の追加全体で debug APK は 11.8MB から 13.9MB に増える。WorkManager が持つ Room 2 と同じプロセスに2つの Room が載るのも受け入れる。kotlin-test も本人の希望で加える(テストだけなので APK には入らない)。
 - guava を実行時の依存に加え、debug APK が 15.8MB になるのを受け入れる。room3-compiler の影響で `listenablefuture` が空の版に解決され、なければ起動の数秒後に `NoClassDefFoundError` で落ちる。
-- 画面に自動テストがないのを受け入れ、判断は `recorder` の純粋関数に寄せて画面を薄くする。
+- 画面に自動テストがないのを受け入れ、判断は `core/recorder` の純粋関数に寄せて画面を薄くする。
 - オフラインの間チェーンに作業が溜まるのを受け入れる。収束後の作業は通信せず終わるので、単一実行と「最後の保存の取りこぼしなし」を一意のチェーン1行で得る。再試行中は新しい保存も同じ待ちの後ろに並ぶ(障害が長引くと待ちも伸びる)。
 
 ## 検討して捨てた案

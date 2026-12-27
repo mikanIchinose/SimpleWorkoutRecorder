@@ -2,7 +2,7 @@
 
 何をテストし、どの層で確かめるのか。 [入口へ戻る](README.md)
 
-層: **H** = `recorder` のホスト JVM テスト(純粋関数)、**D** = `recorder` の androidTest(本物の Room と `FakeSheet`)、**M** = 実機の手動確認。画面は自動テストを置かない(必要になったら `type: test` モジュールを足す)。最初に動かすのは B21 と B23。
+層: **H** = `core/recorder` のホスト JVM テスト(純粋関数)、**D** = `core/recorder` の androidTest(本物の Room と `FakeSheet`)、**M** = 実機の手動確認。画面は自動テストを置かない(必要になったら `type: test` モジュールを足す)。最初に動かすのは B21 と B23。
 
 | ID | 要件 | Given | When | Then | 層 |
 |---|---|---|---|---|---|

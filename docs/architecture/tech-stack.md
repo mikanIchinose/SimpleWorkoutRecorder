@@ -8,19 +8,19 @@
 
 | 用途 | 採用 | 置き場所 |
 |---|---|---|
-| 関数型の失敗表現 | `io.arrow-kt:arrow-core:2.3.0` | `recorder`(`compile: public`) |
+| 関数型の失敗表現 | `io.arrow-kt:arrow-core:2.3.0` | `core/recorder`(`compile: public`) |
 | 画面の状態の組み立て | `app.cash.molecule:molecule-runtime:2.2.0` | `feature/home`、`feature/record`、`feature/today`、`feature/exercise` |
-| 永続化 | `androidx.room3:room3-runtime:3.0.3`、`androidx.sqlite:sqlite-framework:2.7.1`、KSP に `room3-compiler:3.0.3` | `recorder` |
-| バックグラウンド実行 | `androidx.work:work-runtime-ktx:2.12.0` | `recorder` |
-| 認可 | `com.google.android.gms:play-services-auth:22.0.0` | `recorder` |
-| 非同期 | `kotlinx-coroutines-core:1.11.0` | `recorder`(`compile: public`) |
-| UI | compose ui `1.12.1`、material3 `1.4.0`、navigation3 `1.2.0`、lifecycle `2.11.0`、activity-compose `1.13.0`、core-ktx `1.19.1` | `app-core`(ui と material3 は `core/components`、`core/designsystem`、`feature/*` も。lifecycle は画面のある `feature/*` も) |
+| 永続化 | `androidx.room3:room3-runtime:3.0.3`、`androidx.sqlite:sqlite-framework:2.7.1`、KSP に `room3-compiler:3.0.3` | `core/recorder` |
+| バックグラウンド実行 | `androidx.work:work-runtime-ktx:2.12.0` | `core/recorder` |
+| 認可 | `com.google.android.gms:play-services-auth:22.0.0` | `core/recorder` |
+| 非同期 | `kotlinx-coroutines-core:1.11.0` | `core/recorder`(`compile: public`) |
+| UI | compose ui `1.12.1`、material3 `1.4.0`、navigation3 `1.2.0`、lifecycle `2.11.0`、activity-compose `1.13.0`、core-ktx `1.19.1` | `app/core`(ui と material3 は `core/components`、`core/designsystem`、`feature/*` も。lifecycle は画面のある `feature/*` も) |
 | 書体 | `androidx.compose.ui:ui-text-google-fonts:1.12.1` | `core/designsystem` |
 | ウィジェット | `androidx.glance:glance-appwidget:1.2.0` | `feature/widget` |
-| ナビゲーションキーの直列化 | `kotlinx-serialization-core:1.8.1` | `app-core`(直接使うので明示) |
-| HTTP | `HttpURLConnection`、`org.json`(追加なし) | `recorder` |
-| DI | 手書き(追加なし) | `recorder` |
-| 日付と時刻 | `org.jetbrains.kotlinx:kotlinx-datetime:0.8.0` | `core/model` と `recorder`(どちらも `compile: public`) |
+| ナビゲーションキーの直列化 | `kotlinx-serialization-core:1.8.1` | `app/core`(直接使うので明示) |
+| HTTP | `HttpURLConnection`、`org.json`(追加なし) | `core/recorder` |
+| DI | 手書き(追加なし) | `core/recorder` |
+| 日付と時刻 | `org.jetbrains.kotlinx:kotlinx-datetime:0.8.0` | `core/model` と `core/recorder`(どちらも `compile: public`) |
 | テスト | `org.jetbrains.kotlin:kotlin-test:2.3.20` と `kotlin-test-junit:2.3.20`(Kotlin と同じ版)、junit `4.13.2`、coroutines-test `1.11.0`、androidx.test `1.7.0` | 各モジュール |
 
 SDK は `compileSdk 37`、`targetSdk 36`、`minSdk 26` を全モジュールでそろえる。
@@ -59,13 +59,13 @@ SDK は `compileSdk 37`、`targetSdk 36`、`minSdk 26` を全モジュールで�
 | 確認 | コマンド | 結果 |
 |---|---|---|
 | 全依存の解決と APK のビルド | `build app` | 成功。debug APK は 11.8MB → 13.9MB(Room 2.8.5 のときは 13.7MB) |
-| Arrow の純粋関数、molecule の Presenter | `test recorder:hostTest`、`test feature/home:hostTest` | 成功 |
-| Room 3: Flow の再通知、`@Transaction` と `withWriteTransaction` のロールバック、ファイル DB の開き直し、`onCreate` の初期データ | `test recorder:deviceTest`(compileSdk 37、API 36.1 のエミュレーター) | 成功 |
-| Room 3: 主キー重複の例外 | `test recorder:deviceTest` | `android.database.sqlite.SQLiteException` として捕まる。ディスク満杯などほかの失敗は未確認 |
-| `CoroutineWorker` の実行と、その中での Room 3 の書き込み(WorkManager の Room 2 と同居) | `test recorder:deviceTest` | 成功 |
-| kotlinx-datetime(秒の固定形式、タイムゾーン、夏時間の日) | `test recorder:hostTest`、`test recorder:deviceTest` | 成功 |
-| kotlin-test(`kotlin.test.Test`、`assertEquals`、`assertFailsWith`) | `test recorder:hostTest`、`test app-core:hostTest`、`test recorder:deviceTest` | 成功 |
-| power-assert | `test recorder:hostTest` | 効かない。[テストの制約](#テストの制約)を参照 |
+| Arrow の純粋関数、molecule の Presenter | `test core/recorder:hostTest`、`test feature/home:hostTest` | 成功 |
+| Room 3: Flow の再通知、`@Transaction` と `withWriteTransaction` のロールバック、ファイル DB の開き直し、`onCreate` の初期データ | `test core/recorder:deviceTest`(compileSdk 37、API 36.1 のエミュレーター) | 成功 |
+| Room 3: 主キー重複の例外 | `test core/recorder:deviceTest` | `android.database.sqlite.SQLiteException` として捕まる。ディスク満杯などほかの失敗は未確認 |
+| `CoroutineWorker` の実行と、その中での Room 3 の書き込み(WorkManager の Room 2 と同居) | `test core/recorder:deviceTest` | 成功 |
+| kotlinx-datetime(秒の固定形式、タイムゾーン、夏時間の日) | `test core/recorder:hostTest`、`test core/recorder:deviceTest` | 成功 |
+| kotlin-test(`kotlin.test.Test`、`assertEquals`、`assertFailsWith`) | `test core/recorder:hostTest`、`test app/core:hostTest`、`test core/recorder:deviceTest` | 成功 |
+| power-assert | `test core/recorder:hostTest` | 効かない。[テストの制約](#テストの制約)を参照 |
 | `authorize` | `build app` | コンパイルは成功。実行は未確認 |
 
 ## テストの制約
