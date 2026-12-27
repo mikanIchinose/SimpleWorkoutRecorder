@@ -39,6 +39,14 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: ./.github/actions/setup-lightbuild
 
+      - name: Check module references
+        # 画面どうしや、共通のモジュールから画面への参照を防ぐ
+        run: |
+          if grep -nE '//(app|feature|design)[-/]' core/*/lightbuild.yaml feature/*/lightbuild.yaml; then
+            echo "::error::core と feature のモジュールから、app、feature、design のモジュールは参照できない"
+            exit 1
+          fi
+
       - name: Build debug and release APKs
         # release は R8 を通すので、依存の更新で keep ルールが壊れたらここで落ちる
         run: |
@@ -50,6 +58,10 @@ jobs:
           lightbuild --plain test app-core:hostTest
           lightbuild --plain test core/components:hostTest
           lightbuild --plain test core/model:hostTest
+          lightbuild --plain test feature/exercise:hostTest
+          lightbuild --plain test feature/home:hostTest
+          lightbuild --plain test feature/record:hostTest
+          lightbuild --plain test feature/today:hostTest
           lightbuild --plain test feature/widget:hostTest
           lightbuild --plain test recorder:hostTest
 
@@ -63,8 +75,11 @@ jobs:
 
       - name: Build test APKs
         run: |
-          lightbuild --plain build app-core:deviceTest
           lightbuild --plain build core/components:deviceTest
+          lightbuild --plain build feature/exercise:deviceTest
+          lightbuild --plain build feature/record:deviceTest
+          lightbuild --plain build feature/settings:deviceTest
+          lightbuild --plain build feature/today:deviceTest
           lightbuild --plain build recorder:deviceTest
 
       # apksim.dev のシミュレーター。Google の android apksim ではない。
@@ -76,8 +91,11 @@ jobs:
           set -euo pipefail
           work="$RUNNER_TEMP/apksim"
           mkdir -p "$work/results"
-          cp app-core/build/deviceTest/app-core-deviceTest.apk "$work/"
           cp core/components/build/deviceTest/components-deviceTest.apk "$work/"
+          cp feature/exercise/build/deviceTest/exercise-deviceTest.apk "$work/"
+          cp feature/record/build/deviceTest/record-deviceTest.apk "$work/"
+          cp feature/settings/build/deviceTest/settings-deviceTest.apk "$work/"
+          cp feature/today/build/deviceTest/today-deviceTest.apk "$work/"
           cp recorder/build/deviceTest/recorder-deviceTest.apk "$work/"
           docker pull "$APKSIM_IMAGE"
           run_suite() {
@@ -86,14 +104,17 @@ jobs:
               "$1" "$1" --shards 1 --xml "results/$2" \
               --test-timeout 600 --grant-permissions
           }
-          run_suite app-core-deviceTest.apk app-core.xml
           run_suite components-deviceTest.apk components.xml
+          run_suite exercise-deviceTest.apk exercise.xml
+          run_suite record-deviceTest.apk record.xml
+          run_suite settings-deviceTest.apk settings.xml
+          run_suite today-deviceTest.apk today.xml
           run_suite recorder-deviceTest.apk recorder.xml
           python3 - <<'PY'
           import os, sys, xml.etree.ElementTree as ET
           work = os.environ["RUNNER_TEMP"] + "/apksim/results"
           failed = False
-          for name in ("app-core.xml", "components.xml", "recorder.xml"):
+          for name in ("components.xml", "exercise.xml", "record.xml", "settings.xml", "today.xml", "recorder.xml"):
               root = ET.parse(f"{work}/{name}").getroot()
               suites = [root] if root.tag == "testsuite" else list(root.findall("testsuite"))
               tests = sum(int(s.attrib.get("tests", 0)) for s in suites)

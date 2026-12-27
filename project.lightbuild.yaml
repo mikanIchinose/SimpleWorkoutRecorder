@@ -9,6 +9,12 @@ modules:
   - core/designsystem
   - core/model
   - core/components
+  - core/testing
+  - feature/exercise
+  - feature/home
+  - feature/record
+  - feature/settings
+  - feature/today
   - feature/widget
 
 repositories:
