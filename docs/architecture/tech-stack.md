@@ -9,12 +9,12 @@
 | 用途 | 採用 | 置き場所 |
 |---|---|---|
 | 関数型の失敗表現 | `io.arrow-kt:arrow-core:2.3.0` | `recorder`(`compile: public`) |
-| 画面の状態の組み立て | `app.cash.molecule:molecule-runtime:2.2.0` | `app-core` |
+| 画面の状態の組み立て | `app.cash.molecule:molecule-runtime:2.2.0` | `feature/home`、`feature/record`、`feature/today`、`feature/exercise` |
 | 永続化 | `androidx.room3:room3-runtime:3.0.3`、`androidx.sqlite:sqlite-framework:2.7.1`、KSP に `room3-compiler:3.0.3` | `recorder` |
 | バックグラウンド実行 | `androidx.work:work-runtime-ktx:2.12.0` | `recorder` |
 | 認可 | `com.google.android.gms:play-services-auth:22.0.0` | `recorder` |
 | 非同期 | `kotlinx-coroutines-core:1.11.0` | `recorder`(`compile: public`) |
-| UI | compose ui `1.12.1`、material3 `1.4.0`、navigation3 `1.2.0`、lifecycle `2.11.0`、activity-compose `1.13.0`、core-ktx `1.19.1` | `app-core`(ui と material3 は `core/components`、`core/designsystem`、`feature/widget` も) |
+| UI | compose ui `1.12.1`、material3 `1.4.0`、navigation3 `1.2.0`、lifecycle `2.11.0`、activity-compose `1.13.0`、core-ktx `1.19.1` | `app-core`(ui と material3 は `core/components`、`core/designsystem`、`feature/*` も。lifecycle は画面のある `feature/*` も) |
 | 書体 | `androidx.compose.ui:ui-text-google-fonts:1.12.1` | `core/designsystem` |
 | ウィジェット | `androidx.glance:glance-appwidget:1.2.0` | `feature/widget` |
 | ナビゲーションキーの直列化 | `kotlinx-serialization-core:1.8.1` | `app-core`(直接使うので明示) |
@@ -59,7 +59,7 @@ SDK は `compileSdk 37`、`targetSdk 36`、`minSdk 26` を全モジュールで�
 | 確認 | コマンド | 結果 |
 |---|---|---|
 | 全依存の解決と APK のビルド | `build app` | 成功。debug APK は 11.8MB → 13.9MB(Room 2.8.5 のときは 13.7MB) |
-| Arrow の純粋関数、molecule の Presenter | `test recorder:hostTest`、`test app-core:hostTest` | 成功 |
+| Arrow の純粋関数、molecule の Presenter | `test recorder:hostTest`、`test feature/home:hostTest` | 成功 |
 | Room 3: Flow の再通知、`@Transaction` と `withWriteTransaction` のロールバック、ファイル DB の開き直し、`onCreate` の初期データ | `test recorder:deviceTest`(compileSdk 37、API 36.1 のエミュレーター) | 成功 |
 | Room 3: 主キー重複の例外 | `test recorder:deviceTest` | `android.database.sqlite.SQLiteException` として捕まる。ディスク満杯などほかの失敗は未確認 |
 | `CoroutineWorker` の実行と、その中での Room 3 の書き込み(WorkManager の Room 2 と同居) | `test recorder:deviceTest` | 成功 |
@@ -70,7 +70,7 @@ SDK は `compileSdk 37`、`targetSdk 36`、`minSdk 26` を全モジュールで�
 
 ## テストの制約
 
-- molecule を host で動かすと Compose が `android.os.Trace` を呼び、`not mocked` で落ちる。`app-core/src/test/java/android/os/Trace.java`(`android/util/Log.java` も)に空のスタブを置くと通る。`Log` のスタブがないと、合成中の例外が `Log.e` の `not mocked` に隠れる。
+- molecule を host で動かすと Compose が `android.os.Trace` を呼び、`not mocked` で落ちる。Presenter のテストがある各モジュールの `src/test/java/android/os/Trace.java`(`android/util/Log.java` も)に空のスタブを置くと通る。`Log` のスタブがないと、合成中の例外が `Log.e` の `not mocked` に隠れる。
 - Room のテストは androidTest に置く。host で動かすための Robolectric は下の理由で使えない。
 - `kotlin-test` と `kotlin-test-junit` を両方書く。片方だけだと `kotlin.test.Test` が解決できない(Room 2.8.5 の構成では自動で入ったが、Room 3 では入らない)。JUnit4 の上で動く。
 - **power-assert は Lightbuild 0.0.30 では使えない(本人の希望だが未採用)。** コンパイラプラグインを指定する設定がない。`optionalFeatures: [power-assert]` はエラー(使えるのは ksp と protobuf だけ)、`kotlin.freeCompilerArgs` はスキーマで拒否、`kotlin-power-assert-compiler-plugin-embeddable` を依存に足してもテストの classpath に入るだけで、生成された Gradle の `plugins` にプラグイン自体が適用されない。`.lightbuild/` は生成物で git の対象外なので、手で直さない。Lightbuild が対応したら足す。
