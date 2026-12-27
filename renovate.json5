@@ -44,8 +44,9 @@
       matchPackageNames: ['androidx.room3:**'],
     },
     {
-      groupName: 'compose ui',
-      matchPackageNames: ['androidx.compose.ui:**'],
+      // foundation を上げると、推移的に ui も同じ版へ上がるので、まとめて調べる
+      groupName: 'compose ui and foundation',
+      matchPackageNames: ['androidx.compose.ui:**', 'androidx.compose.foundation:**'],
     },
     {
       groupName: 'lifecycle',

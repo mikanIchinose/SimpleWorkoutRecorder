@@ -8,6 +8,7 @@ android:
     version:
       release:
         apiLevel: 37
+        minorApiLevel: 1
   minSdk:
     version:
       release:
