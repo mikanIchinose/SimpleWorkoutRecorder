@@ -9,6 +9,7 @@ modules:
   - core/designsystem
   - core/model
   - core/components
+  - feature/home
   - feature/widget
 
 repositories:

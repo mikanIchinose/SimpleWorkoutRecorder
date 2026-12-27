@@ -5,6 +5,7 @@ sourceSets:
   - //core/components
   - //core/designsystem
   - //core/model
+  - //feature/home
   - //feature/widget
   - //recorder
   - androidx.activity:activity:1.13.1
@@ -229,6 +230,7 @@ sourceSets:
   - //core/components
   - //core/designsystem
   - //core/model
+  - //feature/home
   - //feature/widget
   - //recorder
   - androidx.activity:activity:1.13.1
@@ -458,6 +460,7 @@ sourceSets:
   - //core/components
   - //core/designsystem
   - //core/model
+  - //feature/home
   - //feature/widget
   - //recorder
   - androidx.activity:activity:1.13.1

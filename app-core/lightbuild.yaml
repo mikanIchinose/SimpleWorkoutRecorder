@@ -17,6 +17,7 @@ android:
       - //core/designsystem
       - //core/model
       - //core/components
+      - //feature/home
       - //feature/widget
     maven:
       - org.jetbrains.kotlinx:kotlinx-serialization-core:1.8.1

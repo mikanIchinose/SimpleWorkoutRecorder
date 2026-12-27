@@ -9,6 +9,8 @@ sourceSets:
       compile: 'off'
   - //core/model:
       compile: 'off'
+  - //feature/home:
+      compile: 'off'
   - //feature/widget:
       compile: 'off'
   - //recorder:

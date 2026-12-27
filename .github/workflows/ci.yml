@@ -50,6 +50,7 @@ jobs:
           lightbuild --plain test app-core:hostTest
           lightbuild --plain test core/components:hostTest
           lightbuild --plain test core/model:hostTest
+          lightbuild --plain test feature/home:hostTest
           lightbuild --plain test feature/widget:hostTest
           lightbuild --plain test recorder:hostTest
 
