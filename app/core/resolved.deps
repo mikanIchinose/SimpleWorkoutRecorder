@@ -206,18 +206,18 @@ sourceSets:
   - com.google.guava:guava:33.2.1-android:
       compile: 'off'
   - com.google.guava:listenablefuture:9999.0-empty-to-avoid-conflict-with-guava
-  - io.arrow-kt:arrow-annotations:2.3.0:
+  - io.arrow-kt:arrow-annotations:2.4.0:
       compile: 'off'
-  - io.arrow-kt:arrow-annotations-android:2.3.0:
+  - io.arrow-kt:arrow-annotations-android:2.4.0:
       compile: 'off'
-  - io.arrow-kt:arrow-atomic:2.3.0:
+  - io.arrow-kt:arrow-atomic:2.4.0:
       compile: 'off'
-  - io.arrow-kt:arrow-atomic-android:2.3.0:
+  - io.arrow-kt:arrow-atomic-android:2.4.0:
       compile: 'off'
-  - io.arrow-kt:arrow-core-android:2.3.0
-  - io.arrow-kt:arrow-exception-utils:2.3.0:
+  - io.arrow-kt:arrow-core-android:2.4.0
+  - io.arrow-kt:arrow-exception-utils:2.4.0:
       compile: 'off'
-  - io.arrow-kt:arrow-exception-utils-android:2.3.0:
+  - io.arrow-kt:arrow-exception-utils-android:2.4.0:
       compile: 'off'
   - org.checkerframework:checker-qual:3.42.0:
       compile: 'off'
@@ -235,6 +235,10 @@ sourceSets:
   - org.jetbrains.kotlinx:kotlinx-serialization-bom:1.8.1
   - org.jetbrains.kotlinx:kotlinx-serialization-core:1.8.1
   - org.jetbrains.kotlinx:kotlinx-serialization-core-jvm:1.8.1
+  - org.jetbrains.kotlinx:library-api-watchdog-plugin-annotations:0.3.1:
+      compile: 'off'
+  - org.jetbrains.kotlinx:library-api-watchdog-plugin-annotations-jvm:0.3.1:
+      compile: 'off'
   - org.jspecify:jspecify:1.0.0
   test:
   - //core/components:
@@ -441,18 +445,18 @@ sourceSets:
   - com.google.guava:guava:33.2.1-android:
       compile: 'off'
   - com.google.guava:listenablefuture:9999.0-empty-to-avoid-conflict-with-guava
-  - io.arrow-kt:arrow-annotations:2.3.0:
+  - io.arrow-kt:arrow-annotations:2.4.0:
       compile: 'off'
-  - io.arrow-kt:arrow-annotations-android:2.3.0:
+  - io.arrow-kt:arrow-annotations-android:2.4.0:
       compile: 'off'
-  - io.arrow-kt:arrow-atomic:2.3.0:
+  - io.arrow-kt:arrow-atomic:2.4.0:
       compile: 'off'
-  - io.arrow-kt:arrow-atomic-android:2.3.0:
+  - io.arrow-kt:arrow-atomic-android:2.4.0:
       compile: 'off'
-  - io.arrow-kt:arrow-core-android:2.3.0
-  - io.arrow-kt:arrow-exception-utils:2.3.0:
+  - io.arrow-kt:arrow-core-android:2.4.0
+  - io.arrow-kt:arrow-exception-utils:2.4.0:
       compile: 'off'
-  - io.arrow-kt:arrow-exception-utils-android:2.3.0:
+  - io.arrow-kt:arrow-exception-utils-android:2.4.0:
       compile: 'off'
   - junit:junit:4.13.2
   - org.checkerframework:checker-qual:3.42.0:
@@ -474,6 +478,10 @@ sourceSets:
   - org.jetbrains.kotlinx:kotlinx-serialization-bom:1.8.1
   - org.jetbrains.kotlinx:kotlinx-serialization-core:1.8.1
   - org.jetbrains.kotlinx:kotlinx-serialization-core-jvm:1.8.1
+  - org.jetbrains.kotlinx:library-api-watchdog-plugin-annotations:0.3.1:
+      compile: 'off'
+  - org.jetbrains.kotlinx:library-api-watchdog-plugin-annotations-jvm:0.3.1:
+      compile: 'off'
   - org.jspecify:jspecify:1.0.0
 dependencies:
 - id: androidx.activity:activity:1.13.1
@@ -3814,135 +3822,139 @@ dependencies:
   transitiveDependencies:
   - org.jetbrains.kotlin:kotlin-reflect:2.3.20
   - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
-- id: io.arrow-kt:arrow-annotations:2.3.0
-  resolvedVersion: 2.3.0
+- id: io.arrow-kt:arrow-annotations:2.4.0
+  resolvedVersion: 2.4.0
   artifacts:
     module:
-      url: https://repo1.maven.org/maven2/io/arrow-kt/arrow-annotations/2.3.0/arrow-annotations-2.3.0.module
-      sha256: 714c5d25e05b9c13f0cdbe5c35754d62c9259c02989830da17d02bb000e4ebda
-      cachePath: io/arrow-kt/arrow-annotations/2.3.0/arrow-annotations-2.3.0.module
+      url: https://repo1.maven.org/maven2/io/arrow-kt/arrow-annotations/2.4.0/arrow-annotations-2.4.0.module
+      sha256: 0c83599ed57e60e40c5d60ac12c070c6ddcb816411b9e48d7e3caf2d40189a63
+      cachePath: io/arrow-kt/arrow-annotations/2.4.0/arrow-annotations-2.4.0.module
     pom:
-      url: https://repo1.maven.org/maven2/io/arrow-kt/arrow-annotations/2.3.0/arrow-annotations-2.3.0.pom
-      sha256: 7d23d7ad0746691f08bce33292309769c3944946e3f6d43b5db44d4bda3531f4
-      cachePath: io/arrow-kt/arrow-annotations/2.3.0/arrow-annotations-2.3.0.pom
+      url: https://repo1.maven.org/maven2/io/arrow-kt/arrow-annotations/2.4.0/arrow-annotations-2.4.0.pom
+      sha256: 0d8ddec20a665c552b1bfaf695158facbf2888beede272e1ce01ed3fcf08bb7f
+      cachePath: io/arrow-kt/arrow-annotations/2.4.0/arrow-annotations-2.4.0.pom
   transitiveDependencies:
-  - io.arrow-kt:arrow-annotations-android:2.3.0
-- id: io.arrow-kt:arrow-annotations-android:2.3.0
-  resolvedVersion: 2.3.0
-  artifacts:
-    aar:
-      url: https://repo1.maven.org/maven2/io/arrow-kt/arrow-annotations-android/2.3.0/arrow-annotations-android-2.3.0.aar
-      sha256: 0498cc241e8ff719e9e759f037a951b94f405f408cc58d7df125c831ee0eb904
-      cachePath: io/arrow-kt/arrow-annotations-android/2.3.0/arrow-annotations-android-2.3.0.aar
-      extracted: io/arrow-kt/arrow-annotations-android/2.3.0/arrow-annotations-android-2.3.0-exploded
-    module:
-      url: https://repo1.maven.org/maven2/io/arrow-kt/arrow-annotations-android/2.3.0/arrow-annotations-android-2.3.0.module
-      sha256: 170cf2d6cbcc0f0838c767bee55e23ae2f6c77009326428c8a6d362c9d38fc19
-      cachePath: io/arrow-kt/arrow-annotations-android/2.3.0/arrow-annotations-android-2.3.0.module
-    pom:
-      url: https://repo1.maven.org/maven2/io/arrow-kt/arrow-annotations-android/2.3.0/arrow-annotations-android-2.3.0.pom
-      sha256: 92cff5c8d3fd2f2910b5aa06413fd37139eccbfc8a2d807a0c4854de23cacc52
-      cachePath: io/arrow-kt/arrow-annotations-android/2.3.0/arrow-annotations-android-2.3.0.pom
-  transitiveDependencies:
-  - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
-- id: io.arrow-kt:arrow-atomic:2.3.0
-  resolvedVersion: 2.3.0
-  artifacts:
-    module:
-      url: https://repo1.maven.org/maven2/io/arrow-kt/arrow-atomic/2.3.0/arrow-atomic-2.3.0.module
-      sha256: 109e680716681bc6d3219bc3700731ea481bdd26ea0cafc0fb6097c593f15220
-      cachePath: io/arrow-kt/arrow-atomic/2.3.0/arrow-atomic-2.3.0.module
-    pom:
-      url: https://repo1.maven.org/maven2/io/arrow-kt/arrow-atomic/2.3.0/arrow-atomic-2.3.0.pom
-      sha256: 026b0be1bd4b8c9581f78a15a32d9cb36693d9ce84d65375bba4775bdbbe9ca0
-      cachePath: io/arrow-kt/arrow-atomic/2.3.0/arrow-atomic-2.3.0.pom
-  transitiveDependencies:
-  - io.arrow-kt:arrow-atomic-android:2.3.0
-- id: io.arrow-kt:arrow-atomic-android:2.3.0
-  resolvedVersion: 2.3.0
+  - io.arrow-kt:arrow-annotations-android:2.4.0
+- id: io.arrow-kt:arrow-annotations-android:2.4.0
+  resolvedVersion: 2.4.0
   artifacts:
     aar:
-      url: https://repo1.maven.org/maven2/io/arrow-kt/arrow-atomic-android/2.3.0/arrow-atomic-android-2.3.0.aar
-      sha256: 0bc88042e0c07ca97fa4c63f4393c5ecb4bd058c1c98c763646e0605547427e7
-      cachePath: io/arrow-kt/arrow-atomic-android/2.3.0/arrow-atomic-android-2.3.0.aar
-      extracted: io/arrow-kt/arrow-atomic-android/2.3.0/arrow-atomic-android-2.3.0-exploded
+      url: https://repo1.maven.org/maven2/io/arrow-kt/arrow-annotations-android/2.4.0/arrow-annotations-android-2.4.0.aar
+      sha256: 4fd26d7dcdf8200505c1beb0d78eaeb78c130203c2ec6de873c4d653f2cd42f6
+      cachePath: io/arrow-kt/arrow-annotations-android/2.4.0/arrow-annotations-android-2.4.0.aar
+      extracted: io/arrow-kt/arrow-annotations-android/2.4.0/arrow-annotations-android-2.4.0-exploded
     module:
-      url: https://repo1.maven.org/maven2/io/arrow-kt/arrow-atomic-android/2.3.0/arrow-atomic-android-2.3.0.module
-      sha256: d97bbd26cd7ace788b5043824201718150dcc9318538ada18411b65e6794d29b
-      cachePath: io/arrow-kt/arrow-atomic-android/2.3.0/arrow-atomic-android-2.3.0.module
+      url: https://repo1.maven.org/maven2/io/arrow-kt/arrow-annotations-android/2.4.0/arrow-annotations-android-2.4.0.module
+      sha256: 9e60ea86843b18c4c7bb3633a7dee6d754a486c0ec599f3a990c6476e2695780
+      cachePath: io/arrow-kt/arrow-annotations-android/2.4.0/arrow-annotations-android-2.4.0.module
     pom:
-      url: https://repo1.maven.org/maven2/io/arrow-kt/arrow-atomic-android/2.3.0/arrow-atomic-android-2.3.0.pom
-      sha256: 8ea251a0ef5f75cf3354e27d660d6f354c0d41a200285dc77bfd71df52a5dff3
-      cachePath: io/arrow-kt/arrow-atomic-android/2.3.0/arrow-atomic-android-2.3.0.pom
+      url: https://repo1.maven.org/maven2/io/arrow-kt/arrow-annotations-android/2.4.0/arrow-annotations-android-2.4.0.pom
+      sha256: 8d5d5ab6c859d2b6a8521ac4583a146477b581095d9098f255bf4ecd85d148b1
+      cachePath: io/arrow-kt/arrow-annotations-android/2.4.0/arrow-annotations-android-2.4.0.pom
   transitiveDependencies:
   - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
-- id: io.arrow-kt:arrow-core:2.3.0
-  requestedVersion: 2.3.0
-  resolvedVersion: 2.3.0
+  - org.jetbrains.kotlinx:library-api-watchdog-plugin-annotations:0.3.1
+- id: io.arrow-kt:arrow-atomic:2.4.0
+  resolvedVersion: 2.4.0
   artifacts:
     module:
-      url: https://repo1.maven.org/maven2/io/arrow-kt/arrow-core/2.3.0/arrow-core-2.3.0.module
-      sha256: 12486fa2fca13f4163a69247fe988f50839bfd07f4a3b4b622c5eeaf3728d3d5
-      cachePath: io/arrow-kt/arrow-core/2.3.0/arrow-core-2.3.0.module
+      url: https://repo1.maven.org/maven2/io/arrow-kt/arrow-atomic/2.4.0/arrow-atomic-2.4.0.module
+      sha256: 99ba0534cc7a276c758412e667d5cd175c81348189e1cab082f2a6b1261ecda9
+      cachePath: io/arrow-kt/arrow-atomic/2.4.0/arrow-atomic-2.4.0.module
     pom:
-      url: https://repo1.maven.org/maven2/io/arrow-kt/arrow-core/2.3.0/arrow-core-2.3.0.pom
-      sha256: 9a862baac1e5c873cb7ab9b187b25a8d8c1a28708bd100ad7221585aa9f9a794
-      cachePath: io/arrow-kt/arrow-core/2.3.0/arrow-core-2.3.0.pom
+      url: https://repo1.maven.org/maven2/io/arrow-kt/arrow-atomic/2.4.0/arrow-atomic-2.4.0.pom
+      sha256: 748a65956b461df226fd9fbd7eb7fbcf5a5315b65ba36594952eb4493d78dd11
+      cachePath: io/arrow-kt/arrow-atomic/2.4.0/arrow-atomic-2.4.0.pom
   transitiveDependencies:
-  - io.arrow-kt:arrow-core-android:2.3.0
-- id: io.arrow-kt:arrow-core-android:2.3.0
-  requestedVersion: 2.3.0
-  resolvedVersion: 2.3.0
+  - io.arrow-kt:arrow-atomic-android:2.4.0
+- id: io.arrow-kt:arrow-atomic-android:2.4.0
+  resolvedVersion: 2.4.0
   artifacts:
     aar:
-      url: https://repo1.maven.org/maven2/io/arrow-kt/arrow-core-android/2.3.0/arrow-core-android-2.3.0.aar
-      sha256: 718b9fa266c7e247b512d80bae3d548851af4d56e081953afa75696f76801491
-      cachePath: io/arrow-kt/arrow-core-android/2.3.0/arrow-core-android-2.3.0.aar
-      extracted: io/arrow-kt/arrow-core-android/2.3.0/arrow-core-android-2.3.0-exploded
+      url: https://repo1.maven.org/maven2/io/arrow-kt/arrow-atomic-android/2.4.0/arrow-atomic-android-2.4.0.aar
+      sha256: 21354919db38101e7a19176ac12e28a1f32cd829e887f7e0e69ca526bd6ef7d9
+      cachePath: io/arrow-kt/arrow-atomic-android/2.4.0/arrow-atomic-android-2.4.0.aar
+      extracted: io/arrow-kt/arrow-atomic-android/2.4.0/arrow-atomic-android-2.4.0-exploded
     module:
-      url: https://repo1.maven.org/maven2/io/arrow-kt/arrow-core-android/2.3.0/arrow-core-android-2.3.0.module
-      sha256: 2c2ed1a5cca7d50110d3dc23d1c4ac82749f6f6a82a10d0d3024964dc4529381
-      cachePath: io/arrow-kt/arrow-core-android/2.3.0/arrow-core-android-2.3.0.module
+      url: https://repo1.maven.org/maven2/io/arrow-kt/arrow-atomic-android/2.4.0/arrow-atomic-android-2.4.0.module
+      sha256: 72d60d73146e00248317650646f045e0a3da01e0e314f07c71cae7f15400deb4
+      cachePath: io/arrow-kt/arrow-atomic-android/2.4.0/arrow-atomic-android-2.4.0.module
     pom:
-      url: https://repo1.maven.org/maven2/io/arrow-kt/arrow-core-android/2.3.0/arrow-core-android-2.3.0.pom
-      sha256: ae387f02405374ef783fe17ba396c35967c4102792af0e3c5b07a5ef22b90be3
-      cachePath: io/arrow-kt/arrow-core-android/2.3.0/arrow-core-android-2.3.0.pom
+      url: https://repo1.maven.org/maven2/io/arrow-kt/arrow-atomic-android/2.4.0/arrow-atomic-android-2.4.0.pom
+      sha256: 9f52e32a8718bbc64b07661e3306610ddb73ddc087021f4306f7dee3db2eaf15
+      cachePath: io/arrow-kt/arrow-atomic-android/2.4.0/arrow-atomic-android-2.4.0.pom
   transitiveDependencies:
-  - io.arrow-kt:arrow-annotations:2.3.0
-  - io.arrow-kt:arrow-atomic:2.3.0
-  - io.arrow-kt:arrow-exception-utils:2.3.0
   - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
-- id: io.arrow-kt:arrow-exception-utils:2.3.0
-  resolvedVersion: 2.3.0
+  - org.jetbrains.kotlinx:library-api-watchdog-plugin-annotations:0.3.1
+- id: io.arrow-kt:arrow-core:2.4.0
+  requestedVersion: 2.4.0
+  resolvedVersion: 2.4.0
   artifacts:
     module:
-      url: https://repo1.maven.org/maven2/io/arrow-kt/arrow-exception-utils/2.3.0/arrow-exception-utils-2.3.0.module
-      sha256: 5748aaf574c667a80ebb07e2a8817d0a0f40d8cf3d023ac04b684c1ad1a2cd10
-      cachePath: io/arrow-kt/arrow-exception-utils/2.3.0/arrow-exception-utils-2.3.0.module
+      url: https://repo1.maven.org/maven2/io/arrow-kt/arrow-core/2.4.0/arrow-core-2.4.0.module
+      sha256: 4d4506bca473624ce1022886e30f12cc9933f65706c20cfcf0c064e62ec09933
+      cachePath: io/arrow-kt/arrow-core/2.4.0/arrow-core-2.4.0.module
     pom:
-      url: https://repo1.maven.org/maven2/io/arrow-kt/arrow-exception-utils/2.3.0/arrow-exception-utils-2.3.0.pom
-      sha256: ec56bdd5bd904cf71dff82e7e82f63b23f5179ba1e2d66dfe458f4889c1db531
-      cachePath: io/arrow-kt/arrow-exception-utils/2.3.0/arrow-exception-utils-2.3.0.pom
+      url: https://repo1.maven.org/maven2/io/arrow-kt/arrow-core/2.4.0/arrow-core-2.4.0.pom
+      sha256: 6b09d044ca4824f291f12ad0e1ae3d1e2423131870c73453cdf64f3daf975cf1
+      cachePath: io/arrow-kt/arrow-core/2.4.0/arrow-core-2.4.0.pom
   transitiveDependencies:
-  - io.arrow-kt:arrow-exception-utils-android:2.3.0
-- id: io.arrow-kt:arrow-exception-utils-android:2.3.0
-  resolvedVersion: 2.3.0
+  - io.arrow-kt:arrow-core-android:2.4.0
+- id: io.arrow-kt:arrow-core-android:2.4.0
+  requestedVersion: 2.4.0
+  resolvedVersion: 2.4.0
   artifacts:
     aar:
-      url: https://repo1.maven.org/maven2/io/arrow-kt/arrow-exception-utils-android/2.3.0/arrow-exception-utils-android-2.3.0.aar
-      sha256: 5f591ac8fea87473cbddfe94c6466fce67df76c0d70a6194d8943f67d5d038ac
-      cachePath: io/arrow-kt/arrow-exception-utils-android/2.3.0/arrow-exception-utils-android-2.3.0.aar
-      extracted: io/arrow-kt/arrow-exception-utils-android/2.3.0/arrow-exception-utils-android-2.3.0-exploded
+      url: https://repo1.maven.org/maven2/io/arrow-kt/arrow-core-android/2.4.0/arrow-core-android-2.4.0.aar
+      sha256: 163aa50af29b6f8a0a307b163726219cee9075b31d10f75ab5c692e6ba79086d
+      cachePath: io/arrow-kt/arrow-core-android/2.4.0/arrow-core-android-2.4.0.aar
+      extracted: io/arrow-kt/arrow-core-android/2.4.0/arrow-core-android-2.4.0-exploded
     module:
-      url: https://repo1.maven.org/maven2/io/arrow-kt/arrow-exception-utils-android/2.3.0/arrow-exception-utils-android-2.3.0.module
-      sha256: a7f36f01a233b6adf4a673831094bf67f611240820fbd9a158e946ee7792a2bd
-      cachePath: io/arrow-kt/arrow-exception-utils-android/2.3.0/arrow-exception-utils-android-2.3.0.module
+      url: https://repo1.maven.org/maven2/io/arrow-kt/arrow-core-android/2.4.0/arrow-core-android-2.4.0.module
+      sha256: 84f56df78d1f621143fdf0a493865cc40ad6b4dea3d438498d32bea689592107
+      cachePath: io/arrow-kt/arrow-core-android/2.4.0/arrow-core-android-2.4.0.module
     pom:
-      url: https://repo1.maven.org/maven2/io/arrow-kt/arrow-exception-utils-android/2.3.0/arrow-exception-utils-android-2.3.0.pom
-      sha256: dcfed276aaca23919fd518a1308ae4352c1640d4a74ddd803b000daccf6038e9
-      cachePath: io/arrow-kt/arrow-exception-utils-android/2.3.0/arrow-exception-utils-android-2.3.0.pom
+      url: https://repo1.maven.org/maven2/io/arrow-kt/arrow-core-android/2.4.0/arrow-core-android-2.4.0.pom
+      sha256: 433498bb32b337f189f2c8c8dd1002ea4ddcbc591bf07c15d92e46a400c407e2
+      cachePath: io/arrow-kt/arrow-core-android/2.4.0/arrow-core-android-2.4.0.pom
+  transitiveDependencies:
+  - io.arrow-kt:arrow-annotations:2.4.0
+  - io.arrow-kt:arrow-atomic:2.4.0
+  - io.arrow-kt:arrow-exception-utils:2.4.0
+  - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
+  - org.jetbrains.kotlinx:library-api-watchdog-plugin-annotations:0.3.1
+- id: io.arrow-kt:arrow-exception-utils:2.4.0
+  resolvedVersion: 2.4.0
+  artifacts:
+    module:
+      url: https://repo1.maven.org/maven2/io/arrow-kt/arrow-exception-utils/2.4.0/arrow-exception-utils-2.4.0.module
+      sha256: 7688707c3576b1dec1025446a577ddea02189f5da5212473e18f20539a2ce0b2
+      cachePath: io/arrow-kt/arrow-exception-utils/2.4.0/arrow-exception-utils-2.4.0.module
+    pom:
+      url: https://repo1.maven.org/maven2/io/arrow-kt/arrow-exception-utils/2.4.0/arrow-exception-utils-2.4.0.pom
+      sha256: 4deb1102a2e2ffdeccfb6210509d268caa6bd5d6692fd2e148a01ed96620c16d
+      cachePath: io/arrow-kt/arrow-exception-utils/2.4.0/arrow-exception-utils-2.4.0.pom
+  transitiveDependencies:
+  - io.arrow-kt:arrow-exception-utils-android:2.4.0
+- id: io.arrow-kt:arrow-exception-utils-android:2.4.0
+  resolvedVersion: 2.4.0
+  artifacts:
+    aar:
+      url: https://repo1.maven.org/maven2/io/arrow-kt/arrow-exception-utils-android/2.4.0/arrow-exception-utils-android-2.4.0.aar
+      sha256: ba6075f189d4b99e1bba9f5493f801ba25ba9d8e98bc804aabad0d332b7a1bf1
+      cachePath: io/arrow-kt/arrow-exception-utils-android/2.4.0/arrow-exception-utils-android-2.4.0.aar
+      extracted: io/arrow-kt/arrow-exception-utils-android/2.4.0/arrow-exception-utils-android-2.4.0-exploded
+    module:
+      url: https://repo1.maven.org/maven2/io/arrow-kt/arrow-exception-utils-android/2.4.0/arrow-exception-utils-android-2.4.0.module
+      sha256: 5ee5baee65873aaaea24a3ccedb6ab32c0ddbe24bdf0a8524e64c5162fd22606
+      cachePath: io/arrow-kt/arrow-exception-utils-android/2.4.0/arrow-exception-utils-android-2.4.0.module
+    pom:
+      url: https://repo1.maven.org/maven2/io/arrow-kt/arrow-exception-utils-android/2.4.0/arrow-exception-utils-android-2.4.0.pom
+      sha256: 07c2c9cb74646bfbd720e16946ffd15b9d8fd431d28de1c006a88e05b86ad553
+      cachePath: io/arrow-kt/arrow-exception-utils-android/2.4.0/arrow-exception-utils-android-2.4.0.pom
   transitiveDependencies:
   - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
+  - org.jetbrains.kotlinx:library-api-watchdog-plugin-annotations:0.3.1
 - id: javax.inject:javax.inject:1
   resolvedVersion: '1'
   artifacts:
@@ -4332,6 +4344,36 @@ dependencies:
   - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
   - org.jetbrains.kotlinx:kotlinx-serialization-bom:1.8.1
   - org.jetbrains.kotlinx:kotlinx-serialization-core:1.8.1
+- id: org.jetbrains.kotlinx:library-api-watchdog-plugin-annotations:0.3.1
+  resolvedVersion: 0.3.1
+  artifacts:
+    module:
+      url: https://repo1.maven.org/maven2/org/jetbrains/kotlinx/library-api-watchdog-plugin-annotations/0.3.1/library-api-watchdog-plugin-annotations-0.3.1.module
+      sha256: b863d0fe24bce3346c60cc8515a89abe2763add047e6d94c31ac260b9c00096c
+      cachePath: org/jetbrains/kotlinx/library-api-watchdog-plugin-annotations/0.3.1/library-api-watchdog-plugin-annotations-0.3.1.module
+    pom:
+      url: https://repo1.maven.org/maven2/org/jetbrains/kotlinx/library-api-watchdog-plugin-annotations/0.3.1/library-api-watchdog-plugin-annotations-0.3.1.pom
+      sha256: 3812642ab3e28f50a3ad3d0b308f0850626144a190427e94845488d435fc0abe
+      cachePath: org/jetbrains/kotlinx/library-api-watchdog-plugin-annotations/0.3.1/library-api-watchdog-plugin-annotations-0.3.1.pom
+  transitiveDependencies:
+  - org.jetbrains.kotlinx:library-api-watchdog-plugin-annotations-jvm:0.3.1
+- id: org.jetbrains.kotlinx:library-api-watchdog-plugin-annotations-jvm:0.3.1
+  resolvedVersion: 0.3.1
+  artifacts:
+    jar:
+      url: https://repo1.maven.org/maven2/org/jetbrains/kotlinx/library-api-watchdog-plugin-annotations-jvm/0.3.1/library-api-watchdog-plugin-annotations-jvm-0.3.1.jar
+      sha256: 341f513db3378ff8acda50864d3e3590316cd6c8168e49331cc93ee9422684df
+      cachePath: org/jetbrains/kotlinx/library-api-watchdog-plugin-annotations-jvm/0.3.1/library-api-watchdog-plugin-annotations-jvm-0.3.1.jar
+    module:
+      url: https://repo1.maven.org/maven2/org/jetbrains/kotlinx/library-api-watchdog-plugin-annotations-jvm/0.3.1/library-api-watchdog-plugin-annotations-jvm-0.3.1.module
+      sha256: d0d726aac93e941a03e36055f9060af9f1b3f0ee0bca58fe35e4f61b9a6b151a
+      cachePath: org/jetbrains/kotlinx/library-api-watchdog-plugin-annotations-jvm/0.3.1/library-api-watchdog-plugin-annotations-jvm-0.3.1.module
+    pom:
+      url: https://repo1.maven.org/maven2/org/jetbrains/kotlinx/library-api-watchdog-plugin-annotations-jvm/0.3.1/library-api-watchdog-plugin-annotations-jvm-0.3.1.pom
+      sha256: 3176502262834efad3355bb9134e96af425f5d9dc9d3d7d0d02ac66575064230
+      cachePath: org/jetbrains/kotlinx/library-api-watchdog-plugin-annotations-jvm/0.3.1/library-api-watchdog-plugin-annotations-jvm-0.3.1.pom
+  transitiveDependencies:
+  - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
 - id: org.jspecify:jspecify:1.0.0
   resolvedVersion: 1.0.0
   artifacts:
