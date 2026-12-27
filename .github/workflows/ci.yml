@@ -42,7 +42,7 @@ jobs:
       - name: Check module references
         # 画面どうしや、共通のモジュールから画面への参照を防ぐ
         run: |
-          if grep -nE '//(app|feature|design)[-/]' core/*/lightbuild.yaml feature/*/lightbuild.yaml; then
+          if grep -nE '//(app|feature|design)/' core/*/lightbuild.yaml feature/*/lightbuild.yaml; then
             echo "::error::core と feature のモジュールから、app、feature、design のモジュールは参照できない"
             exit 1
           fi
@@ -50,12 +50,12 @@ jobs:
       - name: Build debug and release APKs
         # release は R8 を通すので、依存の更新で keep ルールが壊れたらここで落ちる
         run: |
-          lightbuild --plain build app-dev:app-dev-debug.apk
-          lightbuild --plain build app-release:app-release-release.apk
+          lightbuild --plain build app/dev:dev-debug.apk
+          lightbuild --plain build app/release:release-release.apk
 
       - name: Unit tests
         run: |
-          lightbuild --plain test app-core:hostTest
+          lightbuild --plain test app/core:hostTest
           lightbuild --plain test core/components:hostTest
           lightbuild --plain test core/model:hostTest
           lightbuild --plain test feature/exercise:hostTest
