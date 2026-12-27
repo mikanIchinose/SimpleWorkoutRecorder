@@ -2,6 +2,7 @@
 # This file should be checked into version control.
 sourceSets:
   main:
+  - //core/designsystem
   - //recorder
   - androidx.activity:activity:1.13.1
   - androidx.activity:activity-compose:1.13.1
@@ -47,7 +48,8 @@ sourceSets:
   - androidx.compose.ui:ui-test-manifest:1.12.1
   - androidx.compose.ui:ui-text:1.12.1
   - androidx.compose.ui:ui-text-android:1.12.1
-  - androidx.compose.ui:ui-text-google-fonts:1.12.1
+  - androidx.compose.ui:ui-text-google-fonts:1.12.1:
+      compile: 'off'
   - androidx.compose.ui:ui-tooling-android:1.12.1
   - androidx.compose.ui:ui-tooling-data:1.12.1
   - androidx.compose.ui:ui-tooling-data-android:1.12.1
@@ -81,31 +83,27 @@ sourceSets:
   - androidx.interpolator:interpolator:1.0.0
   - androidx.lifecycle:lifecycle-common:2.11.0
   - androidx.lifecycle:lifecycle-common-java8:2.11.0
-  - androidx.lifecycle:lifecycle-common-jvm:2.11.0:
-      runtime: 'off'
+  - androidx.lifecycle:lifecycle-common-jvm:2.11.0
   - androidx.lifecycle:lifecycle-livedata:2.11.0
   - androidx.lifecycle:lifecycle-livedata-core:2.11.0
   - androidx.lifecycle:lifecycle-livedata-core-ktx:2.11.0:
       runtime: 'off'
   - androidx.lifecycle:lifecycle-process:2.11.0
   - androidx.lifecycle:lifecycle-runtime:2.11.0
-  - androidx.lifecycle:lifecycle-runtime-android:2.11.0:
-      runtime: 'off'
+  - androidx.lifecycle:lifecycle-runtime-android:2.11.0
   - androidx.lifecycle:lifecycle-runtime-compose:2.11.0
   - androidx.lifecycle:lifecycle-runtime-compose-android:2.11.0
   - androidx.lifecycle:lifecycle-runtime-ktx:2.11.0
   - androidx.lifecycle:lifecycle-runtime-ktx-android:2.11.0
   - androidx.lifecycle:lifecycle-service:2.11.0
   - androidx.lifecycle:lifecycle-viewmodel:2.11.0
-  - androidx.lifecycle:lifecycle-viewmodel-android:2.11.0:
-      runtime: 'off'
+  - androidx.lifecycle:lifecycle-viewmodel-android:2.11.0
   - androidx.lifecycle:lifecycle-viewmodel-compose:2.11.0
   - androidx.lifecycle:lifecycle-viewmodel-compose-android:2.11.0
   - androidx.lifecycle:lifecycle-viewmodel-ktx:2.11.0
   - androidx.lifecycle:lifecycle-viewmodel-navigation3-android:2.11.0
   - androidx.lifecycle:lifecycle-viewmodel-savedstate:2.11.0
-  - androidx.lifecycle:lifecycle-viewmodel-savedstate-android:2.11.0:
-      runtime: 'off'
+  - androidx.lifecycle:lifecycle-viewmodel-savedstate-android:2.11.0
   - androidx.loader:loader:1.1.0:
       compile: 'off'
   - androidx.navigation3:navigation3-runtime:1.2.0
@@ -127,8 +125,7 @@ sourceSets:
   - androidx.room3:room3-runtime-android:3.0.3:
       compile: 'off'
   - androidx.savedstate:savedstate:1.4.0
-  - androidx.savedstate:savedstate-android:1.4.0:
-      runtime: 'off'
+  - androidx.savedstate:savedstate-android:1.4.0
   - androidx.savedstate:savedstate-compose:1.4.0
   - androidx.savedstate:savedstate-compose-android:1.4.0
   - androidx.savedstate:savedstate-ktx:1.4.0
@@ -205,6 +202,7 @@ sourceSets:
   - org.jetbrains.kotlinx:kotlinx-serialization-core-jvm:1.8.1
   - org.jspecify:jspecify:1.0.0
   test:
+  - //core/designsystem
   - //recorder
   - androidx.activity:activity:1.13.1
   - androidx.activity:activity-compose:1.13.1
@@ -250,7 +248,8 @@ sourceSets:
   - androidx.compose.ui:ui-test-manifest:1.12.1
   - androidx.compose.ui:ui-text:1.12.1
   - androidx.compose.ui:ui-text-android:1.12.1
-  - androidx.compose.ui:ui-text-google-fonts:1.12.1
+  - androidx.compose.ui:ui-text-google-fonts:1.12.1:
+      compile: 'off'
   - androidx.compose.ui:ui-tooling-android:1.12.1
   - androidx.compose.ui:ui-tooling-data:1.12.1
   - androidx.compose.ui:ui-tooling-data-android:1.12.1
@@ -284,31 +283,27 @@ sourceSets:
   - androidx.interpolator:interpolator:1.0.0
   - androidx.lifecycle:lifecycle-common:2.11.0
   - androidx.lifecycle:lifecycle-common-java8:2.11.0
-  - androidx.lifecycle:lifecycle-common-jvm:2.11.0:
-      runtime: 'off'
+  - androidx.lifecycle:lifecycle-common-jvm:2.11.0
   - androidx.lifecycle:lifecycle-livedata:2.11.0
   - androidx.lifecycle:lifecycle-livedata-core:2.11.0
   - androidx.lifecycle:lifecycle-livedata-core-ktx:2.11.0:
       runtime: 'off'
   - androidx.lifecycle:lifecycle-process:2.11.0
   - androidx.lifecycle:lifecycle-runtime:2.11.0
-  - androidx.lifecycle:lifecycle-runtime-android:2.11.0:
-      runtime: 'off'
+  - androidx.lifecycle:lifecycle-runtime-android:2.11.0
   - androidx.lifecycle:lifecycle-runtime-compose:2.11.0
   - androidx.lifecycle:lifecycle-runtime-compose-android:2.11.0
   - androidx.lifecycle:lifecycle-runtime-ktx:2.11.0
   - androidx.lifecycle:lifecycle-runtime-ktx-android:2.11.0
   - androidx.lifecycle:lifecycle-service:2.11.0
   - androidx.lifecycle:lifecycle-viewmodel:2.11.0
-  - androidx.lifecycle:lifecycle-viewmodel-android:2.11.0:
-      runtime: 'off'
+  - androidx.lifecycle:lifecycle-viewmodel-android:2.11.0
   - androidx.lifecycle:lifecycle-viewmodel-compose:2.11.0
   - androidx.lifecycle:lifecycle-viewmodel-compose-android:2.11.0
   - androidx.lifecycle:lifecycle-viewmodel-ktx:2.11.0
   - androidx.lifecycle:lifecycle-viewmodel-navigation3-android:2.11.0
   - androidx.lifecycle:lifecycle-viewmodel-savedstate:2.11.0
-  - androidx.lifecycle:lifecycle-viewmodel-savedstate-android:2.11.0:
-      runtime: 'off'
+  - androidx.lifecycle:lifecycle-viewmodel-savedstate-android:2.11.0
   - androidx.loader:loader:1.1.0:
       compile: 'off'
   - androidx.navigation3:navigation3-runtime:1.2.0
@@ -330,8 +325,7 @@ sourceSets:
   - androidx.room3:room3-runtime-android:3.0.3:
       compile: 'off'
   - androidx.savedstate:savedstate:1.4.0
-  - androidx.savedstate:savedstate-android:1.4.0:
-      runtime: 'off'
+  - androidx.savedstate:savedstate-android:1.4.0
   - androidx.savedstate:savedstate-compose:1.4.0
   - androidx.savedstate:savedstate-compose-android:1.4.0
   - androidx.savedstate:savedstate-ktx:1.4.0
@@ -413,6 +407,7 @@ sourceSets:
   - org.jetbrains.kotlinx:kotlinx-serialization-core-jvm:1.8.1
   - org.jspecify:jspecify:1.0.0
   androidTest:
+  - //core/designsystem
   - //recorder
   - androidx.activity:activity:1.13.1
   - androidx.activity:activity-compose:1.13.1
@@ -461,7 +456,8 @@ sourceSets:
   - androidx.compose.ui:ui-test-manifest:1.12.1
   - androidx.compose.ui:ui-text:1.12.1
   - androidx.compose.ui:ui-text-android:1.12.1
-  - androidx.compose.ui:ui-text-google-fonts:1.12.1
+  - androidx.compose.ui:ui-text-google-fonts:1.12.1:
+      compile: 'off'
   - androidx.compose.ui:ui-tooling-android:1.12.1
   - androidx.compose.ui:ui-tooling-data:1.12.1
   - androidx.compose.ui:ui-tooling-data-android:1.12.1
@@ -499,31 +495,27 @@ sourceSets:
   - androidx.interpolator:interpolator:1.0.0
   - androidx.lifecycle:lifecycle-common:2.11.0
   - androidx.lifecycle:lifecycle-common-java8:2.11.0
-  - androidx.lifecycle:lifecycle-common-jvm:2.11.0:
-      runtime: 'off'
+  - androidx.lifecycle:lifecycle-common-jvm:2.11.0
   - androidx.lifecycle:lifecycle-livedata:2.11.0
   - androidx.lifecycle:lifecycle-livedata-core:2.11.0
   - androidx.lifecycle:lifecycle-livedata-core-ktx:2.11.0:
       runtime: 'off'
   - androidx.lifecycle:lifecycle-process:2.11.0
   - androidx.lifecycle:lifecycle-runtime:2.11.0
-  - androidx.lifecycle:lifecycle-runtime-android:2.11.0:
-      runtime: 'off'
+  - androidx.lifecycle:lifecycle-runtime-android:2.11.0
   - androidx.lifecycle:lifecycle-runtime-compose:2.11.0
   - androidx.lifecycle:lifecycle-runtime-compose-android:2.11.0
   - androidx.lifecycle:lifecycle-runtime-ktx:2.11.0
   - androidx.lifecycle:lifecycle-runtime-ktx-android:2.11.0
   - androidx.lifecycle:lifecycle-service:2.11.0
   - androidx.lifecycle:lifecycle-viewmodel:2.11.0
-  - androidx.lifecycle:lifecycle-viewmodel-android:2.11.0:
-      runtime: 'off'
+  - androidx.lifecycle:lifecycle-viewmodel-android:2.11.0
   - androidx.lifecycle:lifecycle-viewmodel-compose:2.11.0
   - androidx.lifecycle:lifecycle-viewmodel-compose-android:2.11.0
   - androidx.lifecycle:lifecycle-viewmodel-ktx:2.11.0
   - androidx.lifecycle:lifecycle-viewmodel-navigation3-android:2.11.0
   - androidx.lifecycle:lifecycle-viewmodel-savedstate:2.11.0
-  - androidx.lifecycle:lifecycle-viewmodel-savedstate-android:2.11.0:
-      runtime: 'off'
+  - androidx.lifecycle:lifecycle-viewmodel-savedstate-android:2.11.0
   - androidx.loader:loader:1.1.0:
       compile: 'off'
   - androidx.navigation3:navigation3-runtime:1.2.0
@@ -545,8 +537,7 @@ sourceSets:
   - androidx.room3:room3-runtime-android:3.0.3:
       compile: 'off'
   - androidx.savedstate:savedstate:1.4.0
-  - androidx.savedstate:savedstate-android:1.4.0:
-      runtime: 'off'
+  - androidx.savedstate:savedstate-android:1.4.0
   - androidx.savedstate:savedstate-compose:1.4.0
   - androidx.savedstate:savedstate-compose-android:1.4.0
   - androidx.savedstate:savedstate-ktx:1.4.0
@@ -1622,7 +1613,7 @@ dependencies:
   - androidx.compose.runtime:runtime:1.12.1
   - androidx.compose.ui:ui-text:1.12.1
   - androidx.compose.ui:ui-util:1.12.1
-  - androidx.core:core:1.19.1
+  - androidx.core:core:1.19.0
   - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
 - id: androidx.compose.ui:ui-tooling:1.12.1
   requestedVersion: 1.12.1

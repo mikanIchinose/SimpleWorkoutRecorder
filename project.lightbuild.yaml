@@ -6,6 +6,7 @@ modules:
   - app-dev
   - app-core
   - recorder
+  - core/designsystem
 
 repositories:
   - google

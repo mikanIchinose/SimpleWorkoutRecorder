@@ -3,6 +3,8 @@
 sourceSets:
   main:
   - //app-core
+  - //core/designsystem:
+      compile: 'off'
   - //recorder:
       compile: 'off'
   - androidx.activity:activity:1.13.1:
@@ -157,6 +159,8 @@ sourceSets:
       compile: 'off'
   - androidx.lifecycle:lifecycle-common-java8:2.11.0:
       compile: 'off'
+  - androidx.lifecycle:lifecycle-common-jvm:2.11.0:
+      compile: 'off'
   - androidx.lifecycle:lifecycle-livedata:2.11.0:
       compile: 'off'
   - androidx.lifecycle:lifecycle-livedata-core:2.11.0:
@@ -164,6 +168,8 @@ sourceSets:
   - androidx.lifecycle:lifecycle-process:2.11.0:
       compile: 'off'
   - androidx.lifecycle:lifecycle-runtime:2.11.0:
+      compile: 'off'
+  - androidx.lifecycle:lifecycle-runtime-android:2.11.0:
       compile: 'off'
   - androidx.lifecycle:lifecycle-runtime-compose:2.11.0:
       compile: 'off'
@@ -177,6 +183,8 @@ sourceSets:
       compile: 'off'
   - androidx.lifecycle:lifecycle-viewmodel:2.11.0:
       compile: 'off'
+  - androidx.lifecycle:lifecycle-viewmodel-android:2.11.0:
+      compile: 'off'
   - androidx.lifecycle:lifecycle-viewmodel-compose:2.11.0:
       compile: 'off'
   - androidx.lifecycle:lifecycle-viewmodel-compose-android:2.11.0:
@@ -186,6 +194,8 @@ sourceSets:
   - androidx.lifecycle:lifecycle-viewmodel-navigation3-android:2.11.0:
       compile: 'off'
   - androidx.lifecycle:lifecycle-viewmodel-savedstate:2.11.0:
+      compile: 'off'
+  - androidx.lifecycle:lifecycle-viewmodel-savedstate-android:2.11.0:
       compile: 'off'
   - androidx.loader:loader:1.1.0:
       compile: 'off'
@@ -220,6 +230,8 @@ sourceSets:
   - androidx.room3:room3-runtime-android:3.0.3:
       compile: 'off'
   - androidx.savedstate:savedstate:1.4.0:
+      compile: 'off'
+  - androidx.savedstate:savedstate-android:1.4.0:
       compile: 'off'
   - androidx.savedstate:savedstate-compose:1.4.0:
       compile: 'off'
@@ -1312,7 +1324,7 @@ dependencies:
   - androidx.compose.runtime:runtime:1.12.1
   - androidx.compose.ui:ui-text:1.12.1
   - androidx.compose.ui:ui-util:1.12.1
-  - androidx.core:core:1.19.1
+  - androidx.core:core:1.19.0
   - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
 - id: androidx.compose.ui:ui-tooling:1.12.1
   requestedVersion: 1.12.1

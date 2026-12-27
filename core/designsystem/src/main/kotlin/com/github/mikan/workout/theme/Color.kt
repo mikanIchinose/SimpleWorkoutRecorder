@@ -9,7 +9,7 @@ import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 
-internal val DarkColorScheme =
+val DarkColorScheme =
   darkColorScheme(
     background = Color(0xFF141A19),
     onBackground = Color(0xFFEAF0EE),
@@ -24,7 +24,7 @@ internal val DarkColorScheme =
     onError = Color(0xFF1B0806),
   )
 
-internal val LightColorScheme =
+val LightColorScheme =
   lightColorScheme(
     background = Color(0xFFE9EDEB),
     onBackground = Color(0xFF18211F),
@@ -50,7 +50,7 @@ data class WorkoutColors(
   val muscle: Color,
 )
 
-internal val DarkWorkoutColors =
+val DarkWorkoutColors =
   WorkoutColors(
     ok = Color(0xFF7FD6A8),
     okBackground = Color(0xFF143026),
@@ -60,7 +60,7 @@ internal val DarkWorkoutColors =
     muscle = Color(0xFF4D5C58),
   )
 
-internal val LightWorkoutColors =
+val LightWorkoutColors =
   WorkoutColors(
     ok = Color(0xFF1D6F49),
     okBackground = Color(0xFFD8EFE2),
