@@ -4,7 +4,7 @@ sourceSets:
   main:
   - org.jetbrains:annotations:13.0
   - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
-  - org.jetbrains.kotlinx:kotlinx-datetime-jvm:0.8.0:
+  - org.jetbrains.kotlinx:kotlinx-datetime-jvm:0.9.1:
       compile: public
   test:
   - junit:junit:4.13.2
@@ -13,7 +13,7 @@ sourceSets:
   - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
   - org.jetbrains.kotlin:kotlin-test:2.3.20
   - org.jetbrains.kotlin:kotlin-test-junit:2.3.20
-  - org.jetbrains.kotlinx:kotlinx-datetime-jvm:0.8.0:
+  - org.jetbrains.kotlinx:kotlinx-datetime-jvm:0.9.1:
       compile: public
 dependencies:
 - id: junit:junit:4.13.2
@@ -106,35 +106,35 @@ dependencies:
   transitiveDependencies:
   - junit:junit:4.13.2
   - org.jetbrains.kotlin:kotlin-test:2.3.20
-- id: org.jetbrains.kotlinx:kotlinx-datetime:0.8.0
-  requestedVersion: 0.8.0
-  resolvedVersion: 0.8.0
+- id: org.jetbrains.kotlinx:kotlinx-datetime:0.9.1
+  requestedVersion: 0.9.1
+  resolvedVersion: 0.9.1
   artifacts:
     module:
-      url: https://repo1.maven.org/maven2/org/jetbrains/kotlinx/kotlinx-datetime/0.8.0/kotlinx-datetime-0.8.0.module
-      sha256: 34793c0991afd4d6cd0df8737d5c380fb84da097147c70ecec1a1d68b06ccc63
-      cachePath: org/jetbrains/kotlinx/kotlinx-datetime/0.8.0/kotlinx-datetime-0.8.0.module
+      url: https://repo1.maven.org/maven2/org/jetbrains/kotlinx/kotlinx-datetime/0.9.1/kotlinx-datetime-0.9.1.module
+      sha256: 014577f34bfc9abd66311cb8af46f2d839677ef02a6162e9f935d78e225603ad
+      cachePath: org/jetbrains/kotlinx/kotlinx-datetime/0.9.1/kotlinx-datetime-0.9.1.module
     pom:
-      url: https://repo1.maven.org/maven2/org/jetbrains/kotlinx/kotlinx-datetime/0.8.0/kotlinx-datetime-0.8.0.pom
-      sha256: f34c1faf46e5406e72e63cb38ea3e43ee8dfed31c2bf41660c12f25b4678b5a9
-      cachePath: org/jetbrains/kotlinx/kotlinx-datetime/0.8.0/kotlinx-datetime-0.8.0.pom
+      url: https://repo1.maven.org/maven2/org/jetbrains/kotlinx/kotlinx-datetime/0.9.1/kotlinx-datetime-0.9.1.pom
+      sha256: aba2b153508633dee21a08add0fd5fdcc38fa882898c0f5302633d721f942426
+      cachePath: org/jetbrains/kotlinx/kotlinx-datetime/0.9.1/kotlinx-datetime-0.9.1.pom
   transitiveDependencies:
-  - org.jetbrains.kotlinx:kotlinx-datetime-jvm:0.8.0
-- id: org.jetbrains.kotlinx:kotlinx-datetime-jvm:0.8.0
-  requestedVersion: 0.8.0
-  resolvedVersion: 0.8.0
+  - org.jetbrains.kotlinx:kotlinx-datetime-jvm:0.9.1
+- id: org.jetbrains.kotlinx:kotlinx-datetime-jvm:0.9.1
+  requestedVersion: 0.9.1
+  resolvedVersion: 0.9.1
   artifacts:
     jar:
-      url: https://repo1.maven.org/maven2/org/jetbrains/kotlinx/kotlinx-datetime-jvm/0.8.0/kotlinx-datetime-jvm-0.8.0.jar
-      sha256: ee44b51f8977c2f51d575299a4fc6782ab3700eba4cfc7fad548cced1543936a
-      cachePath: org/jetbrains/kotlinx/kotlinx-datetime-jvm/0.8.0/kotlinx-datetime-jvm-0.8.0.jar
+      url: https://repo1.maven.org/maven2/org/jetbrains/kotlinx/kotlinx-datetime-jvm/0.9.1/kotlinx-datetime-jvm-0.9.1.jar
+      sha256: d059881ebfbd404eaaab6ade0f8a1a5f866a28ced27abb46ded187e397bc37c3
+      cachePath: org/jetbrains/kotlinx/kotlinx-datetime-jvm/0.9.1/kotlinx-datetime-jvm-0.9.1.jar
     module:
-      url: https://repo1.maven.org/maven2/org/jetbrains/kotlinx/kotlinx-datetime-jvm/0.8.0/kotlinx-datetime-jvm-0.8.0.module
-      sha256: 5fe52da3877cebe3eae765f9dea8758009a894d2441cdd6e8ac6fba538f171e7
-      cachePath: org/jetbrains/kotlinx/kotlinx-datetime-jvm/0.8.0/kotlinx-datetime-jvm-0.8.0.module
+      url: https://repo1.maven.org/maven2/org/jetbrains/kotlinx/kotlinx-datetime-jvm/0.9.1/kotlinx-datetime-jvm-0.9.1.module
+      sha256: e8c0052cf527753d11657e3ade4128ca875db8ba4a7c86798141ce6a969af971
+      cachePath: org/jetbrains/kotlinx/kotlinx-datetime-jvm/0.9.1/kotlinx-datetime-jvm-0.9.1.module
     pom:
-      url: https://repo1.maven.org/maven2/org/jetbrains/kotlinx/kotlinx-datetime-jvm/0.8.0/kotlinx-datetime-jvm-0.8.0.pom
-      sha256: 66a49c6f5379910651a2732ab73858f888a686a569c9b1cbf2f600a034582827
-      cachePath: org/jetbrains/kotlinx/kotlinx-datetime-jvm/0.8.0/kotlinx-datetime-jvm-0.8.0.pom
+      url: https://repo1.maven.org/maven2/org/jetbrains/kotlinx/kotlinx-datetime-jvm/0.9.1/kotlinx-datetime-jvm-0.9.1.pom
+      sha256: 1a416ead082e2561b30b1875380af2ab8534d93b04f8706dbfc87a9a05ec7598
+      cachePath: org/jetbrains/kotlinx/kotlinx-datetime-jvm/0.9.1/kotlinx-datetime-jvm-0.9.1.pom
   transitiveDependencies:
   - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
