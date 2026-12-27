@@ -1,0 +1,39 @@
+name: Set up Lightbuild
+description: JDK、Android CLI、このプロジェクトが固定した版の Lightbuild を入れ、依存のキャッシュを戻す
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-java@77dd5b2ce225ea11469928ac317850245a74ae78 # v6.2.0
+      with:
+        distribution: temurin
+        java-version: 21
+
+    - name: Install Android CLI
+      shell: bash
+      env:
+        ANDROID_CLI_VERSION: 1.1.16717390
+        ANDROID_CLI_SHA256: 43204dcc42955f4698b7a7ca945f26c26f594f9239f5f8e11b3b73d4ceaa11ae
+      run: |
+        mkdir -p "$RUNNER_TEMP/android-cli"
+        curl -fsSL -o "$RUNNER_TEMP/android-cli/android" \
+          "https://dl.google.com/android/cli/$ANDROID_CLI_VERSION/linux_x86_64/android"
+        echo "$ANDROID_CLI_SHA256  $RUNNER_TEMP/android-cli/android" | sha256sum --check
+        chmod +x "$RUNNER_TEMP/android-cli/android"
+        echo "$RUNNER_TEMP/android-cli" >> "$GITHUB_PATH"
+
+    - name: Install Lightbuild
+      shell: bash
+      run: |
+        version=$(sed -n 's/^  version: "\(.*\)"$/\1/p' project.lightbuild.yaml)
+        "$RUNNER_TEMP/android-cli/android" --sdk="$ANDROID_HOME" sdk install "build/lightbuild/$version"
+        echo "$ANDROID_HOME/build/lightbuild/$version/cli" >> "$GITHUB_PATH"
+
+    - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: |
+          ~/.gradle/caches
+          ~/.gradle/wrapper
+          ~/.lightbuild
+        key: lightbuild-${{ runner.os }}-${{ hashFiles('project.lightbuild.yaml', '**/lightbuild.yaml', '**/resolved.deps') }}
+        restore-keys: lightbuild-${{ runner.os }}-
