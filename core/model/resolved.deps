@@ -3,16 +3,16 @@
 sourceSets:
   main:
   - org.jetbrains:annotations:13.0
-  - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
+  - org.jetbrains.kotlin:kotlin-stdlib:2.4.21
   - org.jetbrains.kotlinx:kotlinx-datetime-jvm:0.8.0:
       compile: public
   test:
   - junit:junit:4.13.2
   - org.hamcrest:hamcrest-core:1.3
   - org.jetbrains:annotations:13.0
-  - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
-  - org.jetbrains.kotlin:kotlin-test:2.3.20
-  - org.jetbrains.kotlin:kotlin-test-junit:2.3.20
+  - org.jetbrains.kotlin:kotlin-stdlib:2.4.21
+  - org.jetbrains.kotlin:kotlin-test:2.4.21
+  - org.jetbrains.kotlin:kotlin-test-junit:2.4.21
   - org.jetbrains.kotlinx:kotlinx-datetime-jvm:0.8.0:
       compile: public
 dependencies:
@@ -52,60 +52,60 @@ dependencies:
       url: https://repo1.maven.org/maven2/org/jetbrains/annotations/13.0/annotations-13.0.pom
       sha256: 965aeb2bedff369819bdde1bf7a0b3b89b8247dd69c88b86375d76163bb8c397
       cachePath: org/jetbrains/annotations/13.0/annotations-13.0.pom
-- id: org.jetbrains.kotlin:kotlin-stdlib:2.3.20
-  resolvedVersion: 2.3.20
+- id: org.jetbrains.kotlin:kotlin-stdlib:2.4.21
+  resolvedVersion: 2.4.21
   artifacts:
     jar:
-      url: https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/2.3.20/kotlin-stdlib-2.3.20.jar
-      sha256: 0ae12504a5040ebaf37703908483420d1a5624dd1d93f357665f8c77c848a01e
-      cachePath: org/jetbrains/kotlin/kotlin-stdlib/2.3.20/kotlin-stdlib-2.3.20.jar
+      url: https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/2.4.21/kotlin-stdlib-2.4.21.jar
+      sha256: bd8250210584cb659847dce9cda660f8e9906e5def7fbebcea93dc6dcb6a88a3
+      cachePath: org/jetbrains/kotlin/kotlin-stdlib/2.4.21/kotlin-stdlib-2.4.21.jar
     module:
-      url: https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/2.3.20/kotlin-stdlib-2.3.20.module
-      sha256: f4eb344fc4d1e3a28ae16c086ec3e42f52373b466d4308182fb386e392c0efa3
-      cachePath: org/jetbrains/kotlin/kotlin-stdlib/2.3.20/kotlin-stdlib-2.3.20.module
+      url: https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/2.4.21/kotlin-stdlib-2.4.21.module
+      sha256: 03b0df67c0cd74a948a45c5b03c4bbcfb31ab9b9879fb380adf7c187b6594b7f
+      cachePath: org/jetbrains/kotlin/kotlin-stdlib/2.4.21/kotlin-stdlib-2.4.21.module
     pom:
-      url: https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/2.3.20/kotlin-stdlib-2.3.20.pom
-      sha256: c83c02d9a7e2e954730491c33c2f1dc03c27662e27b566ec2b44d2d018639b98
-      cachePath: org/jetbrains/kotlin/kotlin-stdlib/2.3.20/kotlin-stdlib-2.3.20.pom
+      url: https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/2.4.21/kotlin-stdlib-2.4.21.pom
+      sha256: b92b23ec9c444b2578b9852447565efc72c24b3ea77b4c3bf4e644f685eeef07
+      cachePath: org/jetbrains/kotlin/kotlin-stdlib/2.4.21/kotlin-stdlib-2.4.21.pom
   transitiveDependencies:
   - org.jetbrains:annotations:13.0
-- id: org.jetbrains.kotlin:kotlin-test:2.3.20
-  requestedVersion: 2.3.20
-  resolvedVersion: 2.3.20
+- id: org.jetbrains.kotlin:kotlin-test:2.4.21
+  requestedVersion: 2.4.21
+  resolvedVersion: 2.4.21
   artifacts:
     jar:
-      url: https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-test/2.3.20/kotlin-test-2.3.20.jar
-      sha256: d6c9ccf82f67e6cf7fdaf9e0cea419dac4dfa58620a1653d3dba45f544a289ac
-      cachePath: org/jetbrains/kotlin/kotlin-test/2.3.20/kotlin-test-2.3.20.jar
+      url: https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-test/2.4.21/kotlin-test-2.4.21.jar
+      sha256: 4b43f419bf41a9ede07094652db97b5034984a8cdc642f3c5b2bfd4767f6e365
+      cachePath: org/jetbrains/kotlin/kotlin-test/2.4.21/kotlin-test-2.4.21.jar
     module:
-      url: https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-test/2.3.20/kotlin-test-2.3.20.module
-      sha256: 1e456d246b073914861e163330d36f8383a164b06767966a549ecde437ee0496
-      cachePath: org/jetbrains/kotlin/kotlin-test/2.3.20/kotlin-test-2.3.20.module
+      url: https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-test/2.4.21/kotlin-test-2.4.21.module
+      sha256: 9073c451baeadb4e4ee813788a69f37f61778278d9b4583d4292eedeaf3d6ba0
+      cachePath: org/jetbrains/kotlin/kotlin-test/2.4.21/kotlin-test-2.4.21.module
     pom:
-      url: https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-test/2.3.20/kotlin-test-2.3.20.pom
-      sha256: 5d4f0b2f525902a046dfdd9b6654a4fe7b6c9ec49cb7b85ab8315c0eff5b73b1
-      cachePath: org/jetbrains/kotlin/kotlin-test/2.3.20/kotlin-test-2.3.20.pom
+      url: https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-test/2.4.21/kotlin-test-2.4.21.pom
+      sha256: 44f23b486c4a005b19cb6f7e4a7574395bbd188c16999ff152455acc00b78efe
+      cachePath: org/jetbrains/kotlin/kotlin-test/2.4.21/kotlin-test-2.4.21.pom
   transitiveDependencies:
-  - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
-- id: org.jetbrains.kotlin:kotlin-test-junit:2.3.20
-  requestedVersion: 2.3.20
-  resolvedVersion: 2.3.20
+  - org.jetbrains.kotlin:kotlin-stdlib:2.4.21
+- id: org.jetbrains.kotlin:kotlin-test-junit:2.4.21
+  requestedVersion: 2.4.21
+  resolvedVersion: 2.4.21
   artifacts:
     jar:
-      url: https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-test-junit/2.3.20/kotlin-test-junit-2.3.20.jar
-      sha256: a1c7f029c044553f1d425ec5810ca7997325e8c181fe92cce0cf0d4a2b0be727
-      cachePath: org/jetbrains/kotlin/kotlin-test-junit/2.3.20/kotlin-test-junit-2.3.20.jar
+      url: https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-test-junit/2.4.21/kotlin-test-junit-2.4.21.jar
+      sha256: ed178dcb76ea94acc8e9317178213a65092f4ecd0133ba748b23c40a11865ebd
+      cachePath: org/jetbrains/kotlin/kotlin-test-junit/2.4.21/kotlin-test-junit-2.4.21.jar
     module:
-      url: https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-test-junit/2.3.20/kotlin-test-junit-2.3.20.module
-      sha256: 3f83a74aea37fbd65d532354a838e18601a65d1815a1d60347b149ff96e9983a
-      cachePath: org/jetbrains/kotlin/kotlin-test-junit/2.3.20/kotlin-test-junit-2.3.20.module
+      url: https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-test-junit/2.4.21/kotlin-test-junit-2.4.21.module
+      sha256: b4ad48b5ab0e8f34371fcb3b28f0898213ead94fc42554d29b8ceb3b668f1569
+      cachePath: org/jetbrains/kotlin/kotlin-test-junit/2.4.21/kotlin-test-junit-2.4.21.module
     pom:
-      url: https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-test-junit/2.3.20/kotlin-test-junit-2.3.20.pom
-      sha256: faef93830e3ed9ed5bd7f12e9aab428ee1e96281bac47f4f2245e62ab8d175ec
-      cachePath: org/jetbrains/kotlin/kotlin-test-junit/2.3.20/kotlin-test-junit-2.3.20.pom
+      url: https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-test-junit/2.4.21/kotlin-test-junit-2.4.21.pom
+      sha256: 78efaa3352a96aa68fcc265e87154a6a0b2ef6ffd9da228b9315e04447ee97fd
+      cachePath: org/jetbrains/kotlin/kotlin-test-junit/2.4.21/kotlin-test-junit-2.4.21.pom
   transitiveDependencies:
   - junit:junit:4.13.2
-  - org.jetbrains.kotlin:kotlin-test:2.3.20
+  - org.jetbrains.kotlin:kotlin-test:2.4.21
 - id: org.jetbrains.kotlinx:kotlinx-datetime:0.8.0
   requestedVersion: 0.8.0
   resolvedVersion: 0.8.0
@@ -137,4 +137,4 @@ dependencies:
       sha256: 66a49c6f5379910651a2732ab73858f888a686a569c9b1cbf2f600a034582827
       cachePath: org/jetbrains/kotlinx/kotlinx-datetime-jvm/0.8.0/kotlinx-datetime-jvm-0.8.0.pom
   transitiveDependencies:
-  - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
+  - org.jetbrains.kotlin:kotlin-stdlib:2.4.21
