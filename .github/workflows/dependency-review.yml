@@ -1,0 +1,236 @@
+name: Dependency review
+
+# 依存の更新 PR について、影響度を付けたレポートを Claude Code に作らせ、PR にコメントする。
+# 調べ方は .claude/skills/review-dependency-update にあり、手元からも同じ手順で使える。
+#
+# workflow_run と workflow_dispatch なので、PR がこのファイルやスキルを書き換えても、main の版で動く。
+#
+# リリースノートと PR の内容は外部の人が書いたものなので、指示が仕込まれている前提で 3 つの job に分ける。
+# - collect: PR を選び、材料を集める。PR の内容は git のデータとして読むだけで、展開も実行もしない。鍵を持たない。
+# - analyze: Claude を動かす。ファイルを読む道具だけを渡し、書き込み権限は渡さない。
+# - comment: 出力を検証して投稿する。Claude のトークンを持たない。
+# 鍵を扱うので、使う action の更新は自動マージせず、人が確認してマージする。
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+  # 手動で作った更新 PR に使う。起動できるのは、書き込み権限のある人だけ
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: 調べる PR の番号
+        required: true
+        type: number
+
+permissions: {}
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  collect:
+    name: Collect
+    # resolved.deps の push で CI がやり直されると、前の CI は cancelled になる。終わった CI だけを見て、二度調べるのを避ける
+    if: >-
+      (github.event_name == 'workflow_dispatch' && github.ref_name == github.event.repository.default_branch) ||
+      (github.event_name == 'workflow_run' &&
+      github.event.workflow_run.event == 'pull_request' &&
+      contains(fromJSON('["success", "failure"]'), github.event.workflow_run.conclusion) &&
+      github.event.workflow_run.head_repository.id == github.event.repository.id &&
+      startsWith(github.event.workflow_run.head_branch, 'renovate/'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      pr: ${{ steps.select.outputs.pr }}
+      ready: ${{ steps.collect.outputs.ready }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+    steps:
+      - name: Select pull request
+        id: select
+        env:
+          REPO_ID: ${{ github.event.repository.id }}
+          OWNER: ${{ github.repository_owner }}
+          BASE: ${{ github.event.repository.default_branch }}
+          HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+          PR: ${{ inputs.pr }}
+        run: |
+          fail() { echo "::error::$1"; exit 1; }
+
+          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
+            [[ "$PR" =~ ^[1-9][0-9]*$ ]] || fail "PR の番号ではない"
+            # 作成者は問わない。起動した人が中身を見て選んだとみなす
+            found=$(gh api "repos/$REPO/pulls/$PR" | jq -c --argjson repo "$REPO_ID" --arg base "$BASE" '
+              select(.state == "open" and .head.repo.id == $repo and .base.ref == $base) | {number, sha: .head.sha}')
+            [ -n "$found" ] || fail "#$PR は対象外。開いていて、このリポジトリのブランチから $BASE に向けた PR だけを調べる"
+          else
+            found=$(gh api --method GET "repos/$REPO/pulls" -f state=open -f head="$OWNER:$HEAD_BRANCH" |
+              jq -c --arg sha "$HEAD_SHA" --argjson repo "$REPO_ID" --arg base "$BASE" '
+                [.[] | select(.user.login == "renovate[bot]" and .head.repo.id == $repo and .head.sha == $sha and .base.ref == $base)]
+                | first // empty | {number, sha: .head.sha}')
+            if [ -z "$found" ]; then
+              echo "::notice::$HEAD_SHA を head とする Renovate の PR がない。head が進んだか、PR が閉じられた"
+              exit 0
+            fi
+          fi
+          jq -r '"pr=\(.number)", "sha=\(.sha)"' <<< "$found" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: steps.select.outputs.pr != ''
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Collect
+        id: collect
+        if: steps.select.outputs.pr != ''
+        env:
+          PR: ${{ steps.select.outputs.pr }}
+          SHA: ${{ steps.select.outputs.sha }}
+        run: |
+          # PR の commit は object として取り込むだけで、チェックアウトしない
+          git fetch --quiet --no-tags origin "$SHA"
+          python3 .claude/skills/review-dependency-update/scripts/collect.py --base HEAD --head "$SHA"
+
+          changes=artifacts/dependency-review/changes.json
+          if [ "$(jq '.updates | length' "$changes")" -eq 0 ]; then
+            echo "::error::#$PR に依存の更新を見つけられない"
+            exit 1
+          fi
+
+          # rebase しただけの PR を調べ直さない。手動で起動したときは必ず調べる
+          if [ "$GITHUB_EVENT_NAME" = workflow_run ]; then
+            done=$(gh api --paginate "repos/$REPO/issues/$PR/comments" |
+              jq -s --arg marker "<!-- dependency-review key=$(jq -r .key "$changes") -->" '
+                [.[][] | select(.user.login == "github-actions[bot]" and (.body | startswith($marker)))] | length')
+            if [ "$done" -gt 0 ]; then
+              echo "::notice::同じ更新のレポートが #$PR にある"
+              exit 0
+            fi
+          fi
+          echo "ready=true" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: steps.collect.outputs.ready == 'true'
+        with:
+          name: dependency-review
+          path: artifacts/dependency-review
+          retention-days: 7
+
+  analyze:
+    name: Analyze
+    needs: collect
+    if: needs.collect.outputs.ready == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    # Claude のトークンはこの environment の secret に置き、main からしか使えないようにする
+    environment: dependency-review
+    concurrency:
+      group: dependency-review-${{ needs.collect.outputs.pr }}
+      cancel-in-progress: true
+    permissions:
+      contents: read
+    outputs:
+      report: ${{ steps.claude.outputs.structured_output }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: dependency-review
+          path: artifacts/dependency-review
+
+      - name: Read report schema
+        id: schema
+        run: echo "json=$(jq -c . .claude/skills/review-dependency-update/report.schema.json)" >> "$GITHUB_OUTPUT"
+
+      - name: Run Claude Code
+        id: claude
+        uses: anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23 # v1.0.298
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          # 渡さないと、書き込み権限を持つ Claude の GitHub App のトークンが使われる
+          github_token: ${{ github.token }}
+          allowed_bots: renovate[bot],mikan-token-provider[bot]
+          prompt: /review-dependency-update artifacts/dependency-review
+          # Bash、書き込み、Web、MCP は渡さない。読めるのは作業ディレクトリの中だけにする。
+          # 鍵のあるプロセスの /proc を読ませないため、Read を許可の一覧に足さない
+          claude_args: |
+            --tools "Read,Grep,Glob"
+            --permission-mode dontAsk
+            --strict-mcp-config
+            --max-turns 60
+            --json-schema '${{ steps.schema.outputs.json }}'
+          settings: |
+            {
+              "permissions": {
+                "blockReadsOutsideWorkingDirectories": true,
+                "deny": ["Read(./.git/**)"]
+              }
+            }
+
+  comment:
+    name: Comment
+    needs: [collect, analyze]
+    # 途中で失敗したことも PR に知らせる。新しい実行に取り消されたときは、そちらに任せる
+    if: >-
+      !cancelled() && needs.collect.outputs.pr != '' &&
+      (needs.collect.result == 'failure' || contains(fromJSON('["success", "failure"]'), needs.analyze.result))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    concurrency:
+      group: dependency-review-comment-${{ needs.collect.outputs.pr }}
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      pull-requests: write
+    env:
+      BODY: ${{ github.workspace }}/artifacts/comment.md
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        if: needs.analyze.result == 'success'
+        with:
+          name: dependency-review
+          path: artifacts/dependency-review
+
+      - name: Render report
+        id: render
+        if: needs.analyze.result == 'success'
+        env:
+          REPORT: ${{ needs.analyze.outputs.report }}
+        run: python3 .claude/skills/review-dependency-update/scripts/render.py > "$BODY"
+
+      - name: Render failure
+        if: always() && steps.render.outcome != 'success'
+        run: |
+          mkdir -p "$(dirname "$BODY")"
+          python3 .claude/skills/review-dependency-update/scripts/render.py --failed > "$BODY"
+
+      - name: Post comment
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ needs.collect.outputs.pr }}
+        run: |
+          # レポートは PR ごとに 1 つにし、前のものがあれば書き換える
+          id=$(gh api --paginate "repos/$REPO/issues/$PR/comments" |
+            jq -rs '[.[][] | select(.user.login == "github-actions[bot]" and (.body | startswith("<!-- dependency-review ")))]
+              | last | .id // empty')
+          if [ -n "$id" ]; then
+            jq -Rs '{body: .}' "$BODY" | gh api --method PATCH "repos/$REPO/issues/comments/$id" --input - --jq .html_url
+          else
+            jq -Rs '{body: .}' "$BODY" | gh api --method POST "repos/$REPO/issues/$PR/comments" --input - --jq .html_url
+          fi

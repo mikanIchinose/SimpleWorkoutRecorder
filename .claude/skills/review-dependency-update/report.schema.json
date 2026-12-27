@@ -1,0 +1,76 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["summary", "dependencies", "checks", "unknowns"],
+  "properties": {
+    "summary": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 600,
+      "description": "この PR が何を変え、このアプリに何が起きるか。3 文まで"
+    },
+    "dependencies": {
+      "type": "array",
+      "maxItems": 60,
+      "description": "changes.json の updates と 1 対 1",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "impact", "reason", "changes", "usages", "readUrls"],
+        "properties": {
+          "id": { "type": "string", "maxLength": 200, "description": "changes.json の updates[].id" },
+          "impact": { "type": "string", "enum": ["なし", "低", "中", "高", "不明"] },
+          "reason": { "type": "string", "minLength": 1, "maxLength": 600, "description": "その影響度にした根拠" },
+          "changes": {
+            "type": "array",
+            "maxItems": 10,
+            "description": "範囲内のリリースノートにある主な変更。このアプリに関係するものを先に書く",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["text", "guess"],
+              "properties": {
+                "version": { "type": "string", "maxLength": 40, "description": "その変更が入った版" },
+                "text": { "type": "string", "minLength": 1, "maxLength": 400 },
+                "guess": { "type": "boolean", "description": "リリースノートに書かれておらず、推測で書いたなら true" }
+              }
+            }
+          },
+          "usages": {
+            "type": "array",
+            "maxItems": 12,
+            "description": "このリポジトリで実際に使っている箇所",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["path", "line", "note"],
+              "properties": {
+                "path": { "type": "string", "maxLength": 300, "description": "リポジトリのルートからのパス" },
+                "line": { "type": "integer", "minimum": 1 },
+                "note": { "type": "string", "maxLength": 200, "description": "使っている API や設定" }
+              }
+            }
+          },
+          "readUrls": {
+            "type": "array",
+            "maxItems": 10,
+            "description": "本文を実際に読んだリリースノートの URL。changes.json の notes[].url",
+            "items": { "type": "string", "maxLength": 300 }
+          }
+        }
+      }
+    },
+    "checks": {
+      "type": "array",
+      "maxItems": 10,
+      "description": "マージの前に人が確かめること。CI が見ることは書かない",
+      "items": { "type": "string", "minLength": 1, "maxLength": 400 }
+    },
+    "unknowns": {
+      "type": "array",
+      "maxItems": 10,
+      "description": "読めなかったこと、確かめられなかったこと",
+      "items": { "type": "string", "minLength": 1, "maxLength": 400 }
+    }
+  }
+}

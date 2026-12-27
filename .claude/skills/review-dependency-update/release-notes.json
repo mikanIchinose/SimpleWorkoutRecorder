@@ -1,0 +1,168 @@
+{
+  "entries": [
+    {
+      "dependencies": ["androidx.activity:activity-compose"],
+      "urls": ["https://developer.android.com/jetpack/androidx/releases/activity"]
+    },
+    {
+      "dependencies": ["androidx.core:core-ktx"],
+      "urls": ["https://developer.android.com/jetpack/androidx/releases/core"]
+    },
+    {
+      "dependencies": [
+        "androidx.lifecycle:lifecycle-runtime-ktx",
+        "androidx.lifecycle:lifecycle-runtime-compose",
+        "androidx.lifecycle:lifecycle-viewmodel-compose",
+        "androidx.lifecycle:lifecycle-viewmodel-navigation3"
+      ],
+      "urls": ["https://developer.android.com/jetpack/androidx/releases/lifecycle"]
+    },
+    {
+      "dependencies": [
+        "androidx.compose.ui:ui",
+        "androidx.compose.ui:ui-text-google-fonts",
+        "androidx.compose.ui:ui-tooling-preview",
+        "androidx.compose.ui:ui-tooling",
+        "androidx.compose.ui:ui-test-manifest",
+        "androidx.compose.ui:ui-test-junit4"
+      ],
+      "urls": ["https://developer.android.com/jetpack/androidx/releases/compose-ui"]
+    },
+    {
+      "dependencies": ["androidx.compose.material3:material3"],
+      "urls": ["https://developer.android.com/jetpack/androidx/releases/compose-material3"]
+    },
+    {
+      "dependencies": ["androidx.compose.material:material-icons-extended"],
+      "urls": ["https://developer.android.com/jetpack/androidx/releases/compose-material"]
+    },
+    {
+      "dependencies": ["androidx.navigation3:navigation3-ui", "androidx.navigation3:navigation3-runtime"],
+      "urls": ["https://developer.android.com/jetpack/androidx/releases/navigation3"]
+    },
+    {
+      "dependencies": ["androidx.glance:glance-appwidget"],
+      "urls": ["https://developer.android.com/jetpack/androidx/releases/glance"]
+    },
+    {
+      "dependencies": [
+        "androidx.test:core",
+        "androidx.test:runner",
+        "androidx.test.ext:junit",
+        "androidx.test.espresso:espresso-core"
+      ],
+      "urls": ["https://developer.android.com/jetpack/androidx/releases/test"]
+    },
+    {
+      "dependencies": ["androidx.room3:room3-runtime", "androidx.room3:room3-compiler"],
+      "urls": ["https://developer.android.com/jetpack/androidx/releases/room3"]
+    },
+    {
+      "dependencies": ["androidx.sqlite:sqlite-framework"],
+      "urls": ["https://developer.android.com/jetpack/androidx/releases/sqlite"]
+    },
+    {
+      "dependencies": ["androidx.work:work-runtime-ktx"],
+      "urls": ["https://developer.android.com/jetpack/androidx/releases/work"]
+    },
+    {
+      "dependencies": ["com.google.android.gms:play-services-auth"],
+      "urls": ["https://developers.google.com/android/guides/releases"]
+    },
+    {
+      "dependencies": ["com.google.guava:guava"],
+      "urls": ["https://github.com/google/guava/releases"]
+    },
+    {
+      "dependencies": ["org.jetbrains.kotlinx:kotlinx-coroutines-core", "org.jetbrains.kotlinx:kotlinx-coroutines-test"],
+      "urls": ["https://github.com/Kotlin/kotlinx.coroutines/releases"]
+    },
+    {
+      "dependencies": ["org.jetbrains.kotlinx:kotlinx-datetime"],
+      "urls": ["https://github.com/Kotlin/kotlinx-datetime/releases"]
+    },
+    {
+      "dependencies": ["org.jetbrains.kotlinx:kotlinx-serialization-core"],
+      "urls": ["https://github.com/Kotlin/kotlinx.serialization/releases"]
+    },
+    {
+      "dependencies": ["kotlin", "org.jetbrains.kotlin:kotlin-test", "org.jetbrains.kotlin:kotlin-test-junit"],
+      "urls": ["https://github.com/JetBrains/kotlin/releases", "https://kotlinlang.org/docs/releases.html"]
+    },
+    {
+      "dependencies": ["io.arrow-kt:arrow-core"],
+      "urls": ["https://github.com/arrow-kt/arrow/releases"]
+    },
+    {
+      "dependencies": ["app.cash.molecule:molecule-runtime"],
+      "urls": ["https://github.com/cashapp/molecule/releases"]
+    },
+    {
+      "dependencies": ["junit:junit"],
+      "urls": [
+        "https://github.com/junit-team/junit4/releases",
+        "https://github.com/junit-team/junit4/blob/HEAD/doc/ReleaseNotes4.13.md"
+      ]
+    },
+    {
+      "dependencies": ["lightbuild"],
+      "urls": ["https://developer.android.com/tools/agents/lightbuild/release-notes"]
+    },
+    {
+      "dependencies": ["android-cli"],
+      "urls": ["https://developer.android.com/tools/agents/android-cli/release-notes"]
+    },
+    {
+      "dependencies": ["ghcr.io/aglose/apksim"],
+      "urls": ["https://github.com/aglose/apksim/releases"]
+    },
+    {
+      "dependencies": ["java-jdk"],
+      "urls": ["https://www.oracle.com/java/technologies/javase/{major}-relnote-issues.html"]
+    },
+    {
+      "dependencies": ["node"],
+      "urls": ["https://github.com/nodejs/node/blob/main/doc/changelogs/CHANGELOG_V{major}.md"]
+    },
+    {
+      "dependencies": ["firebase-tools"],
+      "urls": ["https://github.com/firebase/firebase-tools/releases"]
+    },
+    {
+      "dependencies": ["actions/checkout"],
+      "urls": ["https://github.com/actions/checkout/releases"]
+    },
+    {
+      "dependencies": ["actions/cache"],
+      "urls": ["https://github.com/actions/cache/releases"]
+    },
+    {
+      "dependencies": ["actions/setup-java"],
+      "urls": ["https://github.com/actions/setup-java/releases"]
+    },
+    {
+      "dependencies": ["actions/setup-node"],
+      "urls": ["https://github.com/actions/setup-node/releases"]
+    },
+    {
+      "dependencies": ["actions/upload-artifact"],
+      "urls": ["https://github.com/actions/upload-artifact/releases"]
+    },
+    {
+      "dependencies": ["actions/download-artifact"],
+      "urls": ["https://github.com/actions/download-artifact/releases"]
+    },
+    {
+      "dependencies": ["actions/create-github-app-token"],
+      "urls": ["https://github.com/actions/create-github-app-token/releases"]
+    },
+    {
+      "dependencies": ["google-github-actions/auth"],
+      "urls": ["https://github.com/google-github-actions/auth/releases"]
+    },
+    {
+      "dependencies": ["anthropics/claude-code-action"],
+      "urls": ["https://github.com/anthropics/claude-code-action/releases"]
+    }
+  ]
+}
