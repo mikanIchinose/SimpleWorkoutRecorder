@@ -2,21 +2,20 @@
 
 画面の見た目とアニメーションを決め、アプリ本体へ渡すまでの手順。
 
-**カタログアプリはまだ無い。** 整うまで進められるのは手順1だけ。始める前に[まだ無いもの](#まだ無いもの)を読む。
+**カタログの配信はまだ使えない。** 今進められるのは手順2まで。始める前に[まだ無いもの](#まだ無いもの)を読む。
 
 - **ユーザー**: mikan。望みを出し、端末で触って決め、PR をマージする。
-- **カタログアプリ**: 本体とは別に、デザイン案だけを入れて触るためのアプリ。
+- **カタログアプリ**: 本体とは別に、デザイン案だけを入れて触るためのアプリ。試作は [`design/concepts`](../../design/concepts/)、APK の組み立ては [`app/catalog`](../../app/catalog/)。
 - **main プロジェクト**: `SimpleWorkoutRecorder:main`。アプリ本体を担当する。直接連絡できないときは、依頼文をユーザーかコーディネーターに渡す。
 
 そのほかの用語は [GLOSSARY.md](../../GLOSSARY.md) に従う。
 
 ## 編集する範囲
 
-| 編集してよい | 編集しない |
-|---|---|
-| カタログアプリ、`docs/design/`、`docs/playbook/`、`app-core` の [`theme/`](../../app-core/src/main/kotlin/com/github/mikan/workout/theme/) | ビジネスロジック、`recorder/`、`app-core` の `ui/`、`widget/`、`Navigation.kt`、CI、そのほかすべて |
+- **自分で編集する**: `design/concepts`、`app/catalog`、`docs/design/`、`docs/playbook/`、`core/designsystem` の [`Color.kt`、`Type.kt`、`Theme.kt`](../../core/designsystem/src/main/kotlin/com/github/mikan/workout/theme/) と `themes.xml`([`values`](../../core/designsystem/src/main/res/values/themes.xml)、[`values-night`](../../core/designsystem/src/main/res/values-night/themes.xml))
+- **main プロジェクトに頼む**: `core/components`(`BodyMap.kt` など)、`app/core`(`Navigation.kt` など)、`feature/*`(画面とウィジェット)、`core/recorder`、CI など、そのほかすべて。`BodyMap.kt` と `Navigation.kt` は、アニメーションの値だけの変更も頼む
 
-編集しない場所の変更は、main プロジェクトに頼む。`theme/` は本体も使っている。今ある値を変えると、マージした時点で本体の見た目も変わる。変えるときは、マージ前に本体の画面の変更前後もユーザーに見せ、了解をもらう。
+`core/designsystem` は本体も使っている。今ある値を変えると、マージした時点で本体の見た目も変わる。変えるときは、マージ前に本体の画面の変更前後もユーザーに見せ、了解をもらう。
 
 ## 流れ
 
@@ -43,7 +42,7 @@
 - 決めたこと: (質問と答え、自分で決めたことと理由)
 ```
 
-- 要件は [requirements.md](../requirements.md)、画面の状態は [states.md](../architecture/states.md)、見た目は [`docs/design/`](../design/) の PNG、動きは [Navigation.kt](../../app-core/src/main/kotlin/com/github/mikan/workout/Navigation.kt)(画面遷移)と [BodyMap.kt](../../app-core/src/main/kotlin/com/github/mikan/workout/ui/home/BodyMap.kt)(人体図の回転)で調べる。PNG とコードが違えば、コードを現状とする。
+- 要件は [requirements.md](../requirements.md)、画面の状態は [states.md](../architecture/states.md)、見た目は [`docs/design/`](../design/) の PNG、動きは [Navigation.kt](../../app/core/src/main/kotlin/com/github/mikan/workout/Navigation.kt)(画面遷移)と [BodyMap.kt](../../core/components/src/main/kotlin/com/github/mikan/workout/ui/home/BodyMap.kt)(人体図の回転)で調べる。PNG とコードが違えば、コードを現状とする。
 - 要件の「対象外」に当たるときや、要件を変えないと実現できないときは、ユーザーに聞く。
 - 質問するのは、調べても分からず、答えで結果が変わることだけ。選択肢と推奨を付け、1回にまとめる。ほかは自分で決めてメモに残す。
 - **何を変えるかが分かれる言葉は、先に質問する。** 「軽くしたい」なら、時間、動きの大きさ、カクつきのどれか。変えるものが決まり、程度だけが残るなら、質問せず手順2の案で比べてもらう。
@@ -51,9 +50,12 @@
 
 ## 2. カタログに案を作る
 
-- 比べる価値があれば2〜3案を並べる。比べる基準として、今の本体の値のものも入れる。
-- 仮のデータだけを使う。端末の記録、ログイン、シートには触れない。
-- 本体の部品が値を外から受け取れないときは、必要な部分をカタログに写す。写した元のパスとコミットを残す。本体の部品は書き換えない。
+案の足し方、使ってよい本体の部品、ビルドのコマンドは [design/concepts/README.md](../../design/concepts/README.md) に従う。
+
+- 比べる価値があれば2〜3案を並べる。比べる基準として、今の本体の値のものも入れる。1つの画面に並べてよい。例の [BodyMapFlip.kt](../../design/concepts/src/main/kotlin/com/github/mikan/workout/catalog/concepts/BodyMapFlip.kt) は、人体図の回転の現行と調整版を同時に動かす。
+- 仮のデータだけを使う。
+- `core/designsystem` の値を変えると、カタログの中の本体の部品も一緒に変わる。基準に使う今の値は、案の中に写しておく。
+- 手元の端末では debug 版で見る。コミットしたら `scripts/catalog.sh build` で release のビルドと検査も通す。できる APK は署名前なので、端末にはそのまま入らない。カタログか共通のモジュールを変えた PR では、[`Build catalog`](../../.github/workflows/catalog.yml) が同じ検査を動かす。必須チェックではないので、結果は自分で見る。
 
 ### 動きを先に決める
 
@@ -88,11 +90,13 @@ adb shell settings put global animator_duration_scale 0
 adb shell cmd uimode night yes   # ライトは no
 ```
 
-途中の操作は、時計を1コマずつ進めるテストでも確かめられる。手本は [BodyMapDeviceTest.kt](../../app-core/src/androidTest/kotlin/com/github/mikan/workout/ui/home/BodyMapDeviceTest.kt)。端末もエミュレーターも使えないときは、コードと動かせるテストで分かる範囲を確かめ、残りを手順3の「まだ確かめていないこと」に書いてユーザーに見てもらう。
+途中の操作は、時計を1コマずつ進めるテストでも確かめられる。手本は [BodyMapDeviceTest.kt](../../core/components/src/androidTest/kotlin/com/github/mikan/workout/ui/home/BodyMapDeviceTest.kt)。`design/concepts` にテストの設定はまだ無い。端末もエミュレーターも使えないときは、コードと動かせるテストで分かる範囲を確かめ、残りを手順3の「まだ確かめていないこと」に書いてユーザーに見てもらう。
 
 ## 3. 触ってもらう
 
-1. 配信に入れる変更をすべてコミットして push する。`theme/` の変更もここまでに入れる。
+カタログの配信が使えるようになるまで、ここから先へは進まない。
+
+1. 配信に入れる変更をすべてコミットして push する。`core/designsystem` の変更もここまでに入れる。
 2. そのコミットから**最適化した release ビルド**を作り、Firebase App Distribution で配信する。debug ビルドは動きが重くなりやすいので、手触りの判断に使わない。
 3. 次の文を添えてユーザーに知らせ、答えを待つ。
 
@@ -102,7 +106,7 @@ adb shell cmd uimode night yes   # ライトは no
 案の違い: (案ごとに1行)
 見てほしい点: (3つまで)
 教えてほしいこと: 良い案と、画面に出ている値。違うと感じた所
-本体の画面への影響: (`theme/` の今ある値を変えるときだけ。変更前後の画面)
+本体の画面への影響: (`core/designsystem` の今ある値を変えるときだけ。変更前後の画面)
 まだ確かめていないこと:
 ```
 
@@ -128,7 +132,7 @@ PR を書いていないエージェントが、最後のコミットをこの�
 
 ## 5. 本体への実装を頼む
 
-次の文を埋めて main プロジェクトに送る。`theme/` の変更だけで本体に反映され、残る実装が無ければ、送らずに比較だけをする。
+次の文を埋めて main プロジェクトに送る。`core/designsystem` の変更だけで本体に反映され、残る実装が無ければ、送らずに比較だけをする。
 
 ```markdown
 SimpleWorkoutRecorder:main への実装の依頼
@@ -168,18 +172,15 @@ SimpleWorkoutRecorder:main への実装の依頼
 - 時間や奥行き: コードの値を採用値と比べる。debug 版の録画で測らない。
 - 手触り: マージ後に配信された本体の release 版と、カタログの release 版をユーザーに触り比べてもらう。
 
-差があれば、場所、期待、実際を書いて main プロジェクトに返す。差を残すなら、ユーザーの了解と理由をデザインの PR にコメントする。
+差があれば、場所、期待、実際を書いて main プロジェクトに返す。差を残すなら、ユーザーの了解と理由をデザインの PR にコメントする。比較が終わったら、採用した案も別の PR でカタログから消す。
 
 ## まだ無いもの
 
-後で埋める場所はここだけ。main プロジェクトから知らせを受けたら書き換え、すべて埋まったらこの節と冒頭の注意を消す。
+後で埋める場所はここだけ。すべて埋まったら、この節と冒頭の注意を消す。
 
 | 項目 | 今の状態 | 決まったら書くこと |
 |---|---|---|
-| カタログアプリ | 無い。main プロジェクトに依頼済み | モジュール名、案を置く場所、本体の部品の使い方 |
-| カタログのビルド | 無い | 手元で動かすコマンド、最適化した release ビルドのコマンド |
-| カタログの配信 | Firebase の設定も手順も無い。[distribute.sh](../../scripts/distribute.sh) は本体専用で、distribute.yml の認証は main からの実行だけを受け入れる | マージ前のブランチから配信する方法、ビルド番号の付け方(配信のたびに増やす)、ユーザーへの届き方 |
+| カタログの配信 | 使えない。`/distribute catalog` は準備中 | 手順3と4の本文を、別の PR で次の順に変える。下書き PR → `/distribute catalog <SHA>` で配信 → ユーザーの OK → PR をレビュー待ちに変更。バージョン名は `<番号>-<コミット7桁>` |
 | `.pen` と PNG | `.pen` の編集方法と PNG の書き出し方がどこにも書かれていない | 使う道具、書き出す手順と倍率 |
-| PR の必須チェック | main は3つのチェックを必須にしているが、動かす `ci.yml` は [#36](https://github.com/mikanIchinose/SimpleWorkoutRecorder/pull/36) にしか無い。それまでの PR はチェックが報告されない | #36 が入ったらこの行を消す |
 
-カタログアプリが無い間は、手順1を終えたら止まり、main プロジェクトに状況を確かめてユーザーに伝える。本体やその配信で代用しない。
+配信が使えない間は、手順2を終えたら案をコミットして push し、確かめた結果をユーザーに伝えて止まる。本体の配信で代用しない。
