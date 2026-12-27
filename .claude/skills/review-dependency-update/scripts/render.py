@@ -29,8 +29,7 @@ CONCLUSION = {
     "不明": "影響を判断する材料が足りない。リリースノートを人が読んでからマージする。",
     "高": "このままマージすると壊れるか、振る舞いが変わる。この PR に修正が要る。",
 }
-COMMIT = "https://android.googlesource.com/platform/frameworks/support/+/"
-CL_LIMIT = 30
+LIST_LIMITS = (30, 5, 0)
 SECRET = re.compile(r"sk-ant-|gh[pousr]_[A-Za-z0-9]{8}|github_pat_|-----BEGIN")
 TYPES = {"object": dict, "array": list, "string": str, "integer": int, "boolean": bool}
 
@@ -111,17 +110,26 @@ def usage_line(usage, tracked, sha):
     return f"- {label} {note}"
 
 
-def commit_link(sha):
-    return f"[{code(sha[:10])}]({COMMIT}{sha})"
+def commit_link(source, sha):
+    return f"[{code(sha[:10])}]({source['link']}{sha})"
 
 
-def change_line(change, commits):
+def folded(title, items, limit):
+    """長い一覧を折りたたむ。空なら何も出さない。"""
+    if not items:
+        return []
+    more = [f"- ほか {len(items) - limit} 件"] if len(items) > limit else []
+    return ["", f"<details><summary>{title}</summary>", "", *items[:limit], *more, "", "</details>"]
+
+
+def change_line(change, source):
     label = f"{code(change['version'])} " if change.get("version") else ""
     line = f"- {label}{'（推測）' if change['guess'] else ''}{prose(change['text'])}"
-    named = change.get("cl")
+    named = change.get("commit")
     if named:
+        commits = source["commits"] if source else []
         found = [c["sha"] for c in commits if len(named) >= 7 and c["sha"].startswith(named)]
-        line += f"（CL {commit_link(found[0])}）" if len(found) == 1 else f"（CL {code(named)} は一覧に無い）"
+        line += f"（{commit_link(source, found[0])}）" if len(found) == 1 else f"（{code(named)} は commit の一覧に無い）"
     return line
 
 
@@ -147,8 +155,8 @@ def merge(changes, report):
             gaps.append("リリースノートを取得できなかった")
         elif not read:
             gaps.append("リリースノートを読んでいない")
-        if update["cls"] and update["cls"]["status"] == "failed":
-            gaps.append("CL を取得できなかった")
+        if update["code"] and update["code"]["status"] == "failed":
+            gaps.append("版の間のコードを取得できなかった")
         if update["pin"] == "mismatch":
             gaps.append("固定した SHA が、コメントに書かれた版の tag と一致しない。マージの前に出どころを確かめる")
         if not item:
@@ -160,7 +168,7 @@ def merge(changes, report):
     return result
 
 
-def render(changes, report):
+def render(changes, report, limit):
     tracked = set(git("ls-files", "-z").split("\0"))
     sha = git("rev-parse", "HEAD").strip()
     merged = merge(changes, report)
@@ -188,8 +196,7 @@ def render(changes, report):
                 lines.append("")
             lines.append(prose(item["reason"]))
             lines += ["", "**主な変更**", ""]
-            commits = update["cls"]["commits"] if update["cls"] else []
-            lines += [change_line(change, commits) for change in item["changes"]] or ["- 挙げられた変更はない"]
+            lines += [change_line(change, update["code"]) for change in item["changes"]] or ["- 挙げられた変更はない"]
             lines += ["", "**このアプリでの使用箇所**", ""]
             lines += [usage_line(usage, tracked, sha) for usage in item["usages"]] or ["- 見つからなかった"]
         if update["notes"]:
@@ -198,15 +205,11 @@ def render(changes, report):
                 state = "読んだ" if note["url"] in read else "取得したが読んでいない" if note["file"] else "読めなかった"
                 lines.append(f"- {state}: <{note['url']}>（{prose(note['detail'] or '')}）")
 
-        if update["cls"]:
-            commits = update["cls"]["commits"]
-            lines += ["", f"**CL**: {prose(update['cls']['detail'])}"]
-            if commits:
-                lines += ["", "<details><summary>CL の一覧</summary>", ""]
-                lines += [f"- {commit_link(c['sha'])} {prose(c['subject'])}" for c in commits[:CL_LIMIT]]
-                if len(commits) > CL_LIMIT:
-                    lines.append(f"- ほか {len(commits) - CL_LIMIT} 件")
-                lines += ["", "</details>"]
+        source = update["code"]
+        if source:
+            lines += ["", f"**版の間のコード**: {prose(source['detail'])}"]
+            lines += folded("commit の一覧", [f"- {commit_link(source, c['sha'])} {prose(c['subject'])}" for c in source["commits"]], limit)
+            lines += folded("変わったが、中身を見ていないファイル", [f"- {code(path)}" for path in source["unseen"]], limit)
 
     lines += ["", "### 確認すること", ""]
     lines += [f"- [ ] {prose(check)}" for check in report["checks"]] or ["- 特にない"]
@@ -250,10 +253,14 @@ def main():
         validate(report, json.loads((SKILL / "report.schema.json").read_text(encoding="utf-8")))
         changes = json.loads((args.dir / "changes.json").read_text(encoding="utf-8"))
         for update in changes["updates"]:
-            if update["cls"]:
-                listed = update["cls"].get("list")
-                update["cls"]["commits"] = json.loads((args.dir / listed).read_text(encoding="utf-8")) if listed else []
-        text = render(changes, report)
+            if update["code"]:
+                listed = update["code"].get("list")
+                update["code"] |= json.loads((args.dir / listed).read_text(encoding="utf-8")) if listed else {"commits": [], "unseen": []}
+        # commit などの一覧が長いだけで、レポート全体を失わないようにする
+        for limit in LIST_LIMITS:
+            text = render(changes, report, limit)
+            if len(text) <= LIMIT:
+                break
         if len(text) > LIMIT:
             raise Invalid(f"コメントが長すぎる: {len(text)} 文字")
     except (Invalid, ValueError, RecursionError) as error:

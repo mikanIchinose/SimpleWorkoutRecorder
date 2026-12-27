@@ -4,10 +4,9 @@
 範囲だけをリンクから取り、中身は公開されている git から読む。チェックアウトはしない。
 """
 import json
-import os
 import re
-import subprocess
-import tempfile
+
+from clone import Clone, NoRange
 
 PAGE = "https://developer.android.com/jetpack/androidx/releases/"
 REPOSITORY = "https://android.googlesource.com/platform/frameworks/support"
@@ -23,10 +22,6 @@ NOT_SHIPPED = re.compile(
     r"(?:^|/)(?:test|benchmark|samples|integration-tests|\w+Test|[\w-]+-(?:samples|benchmark|tests?))/|\.(?:png|webp|jpg)$")
 
 
-class NoLink(Exception):
-    """リリースノートに CL の範囲が書かれていない。"""
-
-
 def find_range(page, old, new):
     ends = {old: set(), new: set()}
     for section in SECTION.split(page):
@@ -35,7 +30,7 @@ def find_range(page, old, new):
             ends[heading[1]].add(link.groups())
     for version, links in ends.items():
         if len(links) != 1:
-            raise NoLink(f"リリースノートの {version} の節から、CL の範囲を{'一つに決められない' if links else '読み取れない'}")
+            raise NoRange(f"リリースノートの {version} の節から、CL の範囲を{'一つに決められない' if links else '読み取れない'}")
     (start, _), (end, path) = *ends[old], *ends[new]
     return start, end, path
 
@@ -49,69 +44,20 @@ def in_old(message, shipped):
     return "reverted" if any(other.startswith("Revert") and subject in other.split("\n", 1)[0] for other in shipped) else "yes"
 
 
-class Support:
-    """中身を必要な分だけ取る androidx の clone。1 つずつ取ると終わらないので、まとめて取る。"""
+class Support(Clone):
+    by_depth = True
 
     def __init__(self):
-        self.temporary = tempfile.TemporaryDirectory(prefix="androidx-")
-        self.git("init", "--quiet", "--bare")
-        for key, value in {
-            "core.repositoryformatversion": "1", "extensions.partialClone": "origin", "gc.auto": "0",
-            "maintenance.auto": "false", "remote.origin.url": REPOSITORY,
-            "remote.origin.promisor": "true", "remote.origin.partialclonefilter": "blob:none",
-        }.items():
-            self.git("config", key, value)
+        super().__init__(REPOSITORY)
 
-    def git(self, *args, stdin=(), text=True):
-        environment = {**os.environ, "GIT_TERMINAL_PROMPT": "0", "GIT_NO_LAZY_FETCH": "1", "GIT_LITERAL_PATHSPECS": "1"}
-        output = subprocess.run(
-            ["git", "-C", self.temporary.name, *args], input="".join(f"{line}\n" for line in stdin).encode(),
-            check=True, capture_output=True, timeout=180, env=environment).stdout
-        return output.decode("utf-8", "replace") if text else output
-
-    def fetch(self, depth, objects):
-        if objects:
-            self.git("-c", "fetch.negotiationAlgorithm=noop", "fetch", "--quiet", "--no-tags", "--no-write-fetch-head",
-                     f"--filter={depth}", "--stdin", "origin", stdin=sorted(objects))
-
-    def trees_at(self, commits, path):
-        """commit ごとに、path の tree の ID を返す。path の tree 自体はまだ取っていないので、親の tree から読む。"""
-        parent, _, name = path.rpartition("/")
-        data = self.git("cat-file", "--batch", stdin=[f"{commit}:{parent}" for commit in commits], text=False)
-        found, position = {}, 0
-        for commit in commits:
-            end = data.index(b"\n", position)
-            header, position = data[position:end].split(b" "), end + 1
-            if header[-1] == b"missing":
-                continue
-            entries, position = data[position:position + int(header[2])], position + int(header[2]) + 1
-            while entries:
-                label, rest = entries.split(b"\0", 1)
-                if label.split(b" ", 1)[1] == name.encode():
-                    found[commit] = rest[:20].hex()
-                entries = rest[20:]
-        return found
-
-    def commits(self, start, end, path):
+    def changelists(self, start, end, path):
         """start に無く end にある CL のうち、path を変えたものを新しい順に返す。"""
-        self.git("fetch", "--quiet", "--no-tags", "--no-write-fetch-head", "--filter=tree:0", "origin", start, end)
-        parents = dict(line.split() for line in
-                       self.git("log", "--no-merges", "--min-parents=1", "--format=%H %P", f"{start}..{end}").splitlines())
-        every = sorted({*parents, *parents.values()})
-        roots = self.git("log", "--no-walk", "--stdin", "--format=%T", stdin=every).split()
-        self.fetch(f"tree:{path.count('/') + 1}", set(roots))
-        trees = self.trees_at(every, path)
-        changed = [commit for commit in parents if trees.get(commit) != trees.get(parents[commit])]
-
-        messages = {}
-        if changed:
-            for entry in self.git("log", "--no-walk", "--stdin", "-z", "--format=%H%n%B", stdin=changed).split("\0"):
-                if entry:
-                    commit, message = entry.split("\n", 1)
-                    messages[commit] = message.strip()
+        self.fetch_history(start, end)
+        commits, objects = self.commits(start, end, [path])
         shipped = [m.strip() for m in self.git("log", "--no-merges", "-z", "--format=%B", f"{end}..{start}").split("\0")]
-        return [{"sha": c, "parent": parents[c], "message": messages[c], "shipped": in_old(messages[c], shipped)}
-                for c in changed], trees
+        for commit in commits:
+            commit["shipped"] = in_old(commit["message"], shipped)
+        return commits, objects.get(path, {})
 
     def add_diffs(self, commits, path, trees):
         self.fetch("blob:none", {trees[c] for commit in commits for c in (commit["sha"], commit["parent"]) if c in trees})
@@ -125,14 +71,13 @@ class Support:
                     blobs.update(blob for blob in fields.split()[2:4] if blob.strip("0"))
         self.fetch("blob:none", blobs)
         for commit in commits:
-            commit["diff"] = commit["files"] and self.git(
-                "diff", "--no-ext-diff", "--no-textconv", "--no-renames", commit["parent"], commit["sha"], "--", *commit["files"])
+            commit["diff"] = commit["files"] and self.diff(commit["parent"], commit["sha"], commit["files"])
 
 
 def write(support, page, old, new, out, number, clean):
     """CL を out に書き、changes.json に載せる要約を返す。"""
     start, end, path = find_range(page, old, new)
-    commits, trees = support.commits(start, end, path)
+    commits, trees = support.changelists(start, end, path)
     detail = f"{path}/ を変えた CL は {len(commits)} 件"
     already = sum(commit["shipped"] == "yes" for commit in commits)
     if already:
@@ -159,5 +104,6 @@ def write(support, page, old, new, out, number, clean):
     title = f"# {path}/ の {old} から {new} までの CL（新しい順）"
     (out / file).write_text("\n\n".join([title, index, *bodies]) + "\n", encoding="utf-8")
     # レポートに載せる一覧。changes.json に入れると、件数の多い更新で大きくなりすぎる
-    (out / f"cls-{number}.json").write_text(json.dumps(listed, ensure_ascii=False), encoding="utf-8")
-    return {"status": "ok", "file": file, "list": f"cls-{number}.json", "detail": detail}
+    (out / f"cls-{number}.json").write_text(json.dumps({"commits": listed, "unseen": []}, ensure_ascii=False), encoding="utf-8")
+    return {"status": "ok", "file": file, "list": f"cls-{number}.json",
+            "link": f"{REPOSITORY}/+/", "detail": detail}

@@ -2,10 +2,10 @@
 """依存の更新で変わった版と、そのリリースノートを集める。
 
   collect.py --base origin/main --head FETCH_HEAD   更新の材料を artifacts/dependency-review/ に書く
-  collect.py --check                                 HEAD の依存がすべて登録済みで、URL が開けるか確かめる
+  collect.py --check                                 HEAD の依存がすべて登録済みで、URL と source を読めるか確かめる
 
 head の内容は git からデータとして読むだけで、作業ツリーに展開も実行もしない。
-読みに行くのは、この版の release-notes.json にある URL と、AndroidX の CL を持つ git だけ。
+読みに行くのは、この版の release-notes.json にある URL と GitHub のリポジトリ、AndroidX の CL を持つ git だけ。
 """
 import argparse
 import hashlib
@@ -23,6 +23,8 @@ import urllib.request
 
 sys.dont_write_bytecode = True
 import changelists
+import github
+from clone import NoRange
 
 SKILL = pathlib.Path(__file__).resolve().parent.parent
 OUT = "artifacts/dependency-review"
@@ -171,7 +173,7 @@ def clean(text):
 
 def registry():
     entries = json.loads((SKILL / "release-notes.json").read_text(encoding="utf-8"))["entries"]
-    return {dep: entry["urls"] for entry in entries for dep in entry["dependencies"]}
+    return {dep: entry for entry in entries for dep in entry["dependencies"]}
 
 
 class SameHosts(urllib.request.HTTPRedirectHandler):
@@ -231,6 +233,17 @@ def expand(urls, low, high):
     return result
 
 
+def read_code(work):
+    """版の間のコードを集める。決められないのか、取得に失敗したのかを分ける。"""
+    try:
+        return work()
+    except NoRange as error:
+        return {"status": "none", "file": None, "detail": str(error)}
+    except (OSError, ValueError, subprocess.SubprocessError) as error:
+        print(getattr(error, "stderr", None) or error, file=sys.stderr)
+        return {"status": "failed", "file": None, "detail": f"取得できない: {type(error).__name__}"}
+
+
 def digest(value):
     return hashlib.sha256(json.dumps(value, sort_keys=True).encode()).hexdigest()
 
@@ -240,7 +253,7 @@ def collect(base, head, out):
     head = git("rev-parse", f"{head}^{{commit}}").strip()
     before, locked_before = read_dependencies(base)
     after, locked_after = read_dependencies(head)
-    urls = registry()
+    entries = registry()
 
     # BOM のない Compose のように、同じ版で同じページを読むものは 1 つにまとめる
     groups = {}
@@ -250,13 +263,13 @@ def collect(base, head, out):
         if old["versions"] == new["versions"]:
             continue
         removed, added = old["versions"] - new["versions"], new["versions"] - old["versions"]
-        source = tuple(urls.get(name, ()))
-        key = (show(removed), show(added), source or name)
+        entry = entries.get(name, {"urls": []})
+        key = (show(removed), show(added), tuple(entry["urls"]) or name)
         group = groups.setdefault(key, {
             "id": name, "members": [], "from": show(removed), "to": show(added),
-            "registered": bool(source), "pin": check_pin(name, added), "definedIn": set(),
-            "range": (newest(removed), newest(added)), "urls": source,
-            "versions": [[v for v, _ in versions] for versions in (removed, added)],
+            "registered": bool(entry["urls"]), "pin": check_pin(name, added), "definedIn": set(),
+            "range": (newest(removed), newest(added)), "entry": entry,
+            "versions": (sorted(removed, key=str), sorted(added, key=str)),
         })
         group["members"].append(name)
         group["definedIn"] |= old["files"] | new["files"]
@@ -268,10 +281,10 @@ def collect(base, head, out):
     for group in groups.values():
         low, high = group.pop("range")
         old, new = group.pop("versions")
-        group["cls"] = None
+        entry, group["code"] = group.pop("entry"), None
         group["definedIn"] = sorted(group["definedIn"])
-        group["notes"] = []
-        for url in expand(group.pop("urls"), low, high):
+        group["notes"], androidx = [], None
+        for url in expand(entry["urls"], low, high):
             if (url, low, high) not in cache:
                 note = {"url": url, "file": None, "detail": None}
                 try:
@@ -287,18 +300,20 @@ def collect(base, head, out):
                     note["detail"] = f"取得できない: {error}"[:200]
                 cache[(url, low, high)] = note
             group["notes"].append(cache[(url, low, high)])
-            # 追加や削除だけのときは、比べる版がない
-            if url.startswith(changelists.PAGE) and pages.get(url) and old and new:
-                try:
-                    if len(old) > 1 or len(new) > 1:
-                        raise changelists.NoLink("モジュールごとに版が違うので、CL の範囲を決められない")
-                    support = support or changelists.Support()
-                    group["cls"] = changelists.write(support, pages[url], old[0], new[0], out, len(updates) + 1, clean)
-                except changelists.NoLink as error:
-                    group["cls"] = {"status": "none", "file": None, "detail": str(error)}
-                except (OSError, ValueError, subprocess.SubprocessError) as error:
-                    print(getattr(error, "stderr", None) or error, file=sys.stderr)
-                    group["cls"] = {"status": "failed", "file": None, "detail": f"取得できない: {type(error).__name__}"}
+            if url.startswith(changelists.PAGE) and pages.get(url):
+                androidx = pages[url]
+        # 追加や削除だけのときは、比べる版がない
+        if old and new and (androidx or "source" in entry):
+            def work():
+                nonlocal support
+                if len(old) > 1 or len(new) > 1:
+                    raise NoRange("場所によって版が違うので、比べる範囲を決められない")
+                number = len(updates) + 1
+                if "source" in entry:
+                    return github.write(entry["source"], old[0], new[0], out, number, clean)
+                support = support or changelists.Support()
+                return changelists.write(support, androidx, old[0][0], new[0][0], out, number, clean)
+            group["code"] = read_code(work)
         updates.append(group)
 
     transitive = [
@@ -323,9 +338,9 @@ def collect(base, head, out):
     same = [[u["id"], u["members"], u["from"], u["to"]] for u in updates] + [transitive, result["otherFiles"]]
     result["key"] = digest(same)
     # 取得できなかったもの。次に集めたときに変わっていれば、同じ更新でも調べ直す。
-    # 未登録や、もともと CL の範囲が無いものは、集め直しても変わらないので入れない
+    # 未登録や、もともと比べる版を決められないものは、集め直しても変わらないので入れない
     missing = [[u["id"], note["url"]] for u in updates for note in u["notes"] if not note["file"]]
-    missing += [[u["id"], "cls"] for u in updates if u["cls"] and u["cls"]["status"] == "failed"]
+    missing += [[u["id"], "code"] for u in updates if u["code"] and u["code"]["status"] == "failed"]
     missing += [[u["id"], "pin"] for u in updates if u["pin"] == "unchecked"]
     result["missing"] = digest(missing) if missing else None
     (out / "changes.json").write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -334,16 +349,16 @@ def collect(base, head, out):
 
 def check():
     direct, _ = read_dependencies("HEAD")
-    urls, failed = registry(), False
-    for name in sorted(direct.keys() - urls.keys()):
+    entries, failed = registry(), False
+    for name in sorted(direct.keys() - entries.keys()):
         print(f"NG 未登録: {name}")
         failed = True
-    for name in sorted(urls.keys() - direct.keys()):
+    for name in sorted(entries.keys() - direct.keys()):
         print(f"-- 使っていない登録: {name}")
     targets = {}
     for name, entry in direct.items():
         high = newest(entry["versions"])
-        for url in expand(urls.get(name, []), None, high):
+        for url in expand(entries.get(name, {"urls": []})["urls"], None, high):
             targets.setdefault(url, name)
     for url, name in sorted(targets.items()):
         try:
@@ -354,7 +369,16 @@ def check():
             ok = False
             print(f"NG {error} {url}")
         failed |= not ok
-    print(f"依存 {len(direct)} 件、URL {len(targets)} 件")
+    sources = {}
+    for name, entry in direct.items():
+        if "source" in entries.get(name, ()):
+            source = entries[name]["source"]
+            sources.setdefault(source["repository"], (source, set()))[1].update(entry["versions"])
+    for repository, (source, versions) in sorted(sources.items()):
+        ok, detail = github.check(source, versions)
+        print(f"{'OK' if ok else 'NG'} {repository} {detail}")
+        failed |= not ok
+    print(f"依存 {len(direct)} 件、URL {len(targets)} 件、source {len(sources)} 件")
     return 1 if failed else 0
 
 
@@ -365,7 +389,7 @@ def main():
     parser.add_argument("--out", type=pathlib.Path, default=pathlib.Path(OUT))
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
-    ALLOWED_HOSTS.update(urllib.parse.urlsplit(u).hostname for us in registry().values() for u in us)
+    ALLOWED_HOSTS.update(urllib.parse.urlsplit(u).hostname for entry in registry().values() for u in entry["urls"])
     if args.check:
         return check()
     if not (args.base and args.head):
@@ -377,8 +401,8 @@ def main():
             print("  未登録")
         for note in update["notes"]:
             print(f"  {note['file'] or '読めない'} {note['url']} {note['detail']}")
-        if update["cls"]:
-            print(f"  {update['cls']['file'] or '読めない'} {update['cls']['detail']}")
+        if update["code"]:
+            print(f"  {update['code']['file'] or '読めない'} {update['code']['detail']}")
     print(f"{args.out}/changes.json: 更新 {len(result['updates'])} 件、推移的な依存 {len(result['transitive'])} 件")
     return 0
 

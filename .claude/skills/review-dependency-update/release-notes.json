@@ -71,38 +71,46 @@
     },
     {
       "dependencies": ["com.google.guava:guava"],
-      "urls": ["https://github.com/google/guava/releases"]
+      "urls": ["https://github.com/google/guava/releases"],
+      "source": { "repository": "https://github.com/google/guava", "paths": ["android/guava"] }
     },
     {
       "dependencies": ["org.jetbrains.kotlinx:kotlinx-coroutines-core", "org.jetbrains.kotlinx:kotlinx-coroutines-test"],
-      "urls": ["https://github.com/Kotlin/kotlinx.coroutines/releases"]
+      "urls": ["https://github.com/Kotlin/kotlinx.coroutines/releases"],
+      "source": { "repository": "https://github.com/Kotlin/kotlinx.coroutines", "paths": ["kotlinx-coroutines-core", "kotlinx-coroutines-test"] }
     },
     {
       "dependencies": ["org.jetbrains.kotlinx:kotlinx-datetime"],
-      "urls": ["https://github.com/Kotlin/kotlinx-datetime/releases"]
+      "urls": ["https://github.com/Kotlin/kotlinx-datetime/releases"],
+      "source": { "repository": "https://github.com/Kotlin/kotlinx-datetime", "paths": ["core"] }
     },
     {
       "dependencies": ["org.jetbrains.kotlinx:kotlinx-serialization-core"],
-      "urls": ["https://github.com/Kotlin/kotlinx.serialization/releases"]
+      "urls": ["https://github.com/Kotlin/kotlinx.serialization/releases"],
+      "source": { "repository": "https://github.com/Kotlin/kotlinx.serialization", "paths": ["core"] }
     },
     {
       "dependencies": ["kotlin", "org.jetbrains.kotlin:kotlin-test", "org.jetbrains.kotlin:kotlin-test-junit"],
-      "urls": ["https://github.com/JetBrains/kotlin/releases", "https://kotlinlang.org/docs/releases.html"]
+      "urls": ["https://github.com/JetBrains/kotlin/releases", "https://kotlinlang.org/docs/releases.html"],
+      "source": { "repository": "https://github.com/JetBrains/kotlin", "paths": ["libraries/stdlib", "libraries/kotlin.test"] }
     },
     {
       "dependencies": ["io.arrow-kt:arrow-core"],
-      "urls": ["https://github.com/arrow-kt/arrow/releases"]
+      "urls": ["https://github.com/arrow-kt/arrow/releases"],
+      "source": { "repository": "https://github.com/arrow-kt/arrow", "paths": ["arrow-libs/core/arrow-core"] }
     },
     {
       "dependencies": ["app.cash.molecule:molecule-runtime"],
-      "urls": ["https://github.com/cashapp/molecule/releases"]
+      "urls": ["https://github.com/cashapp/molecule/releases"],
+      "source": { "repository": "https://github.com/cashapp/molecule", "paths": ["molecule-runtime"] }
     },
     {
       "dependencies": ["junit:junit"],
       "urls": [
         "https://github.com/junit-team/junit4/releases",
         "https://github.com/junit-team/junit4/blob/HEAD/doc/ReleaseNotes4.13.md"
-      ]
+      ],
+      "source": { "repository": "https://github.com/junit-team/junit4", "paths": ["src/main"] }
     },
     {
       "dependencies": ["lightbuild"],
@@ -114,7 +122,8 @@
     },
     {
       "dependencies": ["ghcr.io/aglose/apksim"],
-      "urls": ["https://github.com/aglose/apksim/releases"]
+      "urls": ["https://github.com/aglose/apksim/releases"],
+      "source": { "repository": "https://github.com/aglose/apksim" }
     },
     {
       "dependencies": ["java-jdk"],
@@ -122,47 +131,58 @@
     },
     {
       "dependencies": ["node"],
-      "urls": ["https://github.com/nodejs/node/blob/main/doc/changelogs/CHANGELOG_V{major}.md"]
+      "urls": ["https://github.com/nodejs/node/blob/main/doc/changelogs/CHANGELOG_V{major}.md"],
+      "source": { "repository": "https://github.com/nodejs/node" }
     },
     {
       "dependencies": ["firebase-tools"],
-      "urls": ["https://github.com/firebase/firebase-tools/releases"]
+      "urls": ["https://github.com/firebase/firebase-tools/releases"],
+      "source": { "repository": "https://github.com/firebase/firebase-tools" }
     },
     {
       "dependencies": ["actions/checkout"],
-      "urls": ["https://github.com/actions/checkout/releases"]
+      "urls": ["https://github.com/actions/checkout/releases"],
+      "source": { "repository": "https://github.com/actions/checkout" }
     },
     {
       "dependencies": ["actions/cache"],
-      "urls": ["https://github.com/actions/cache/releases"]
+      "urls": ["https://github.com/actions/cache/releases"],
+      "source": { "repository": "https://github.com/actions/cache" }
     },
     {
       "dependencies": ["actions/setup-java"],
-      "urls": ["https://github.com/actions/setup-java/releases"]
+      "urls": ["https://github.com/actions/setup-java/releases"],
+      "source": { "repository": "https://github.com/actions/setup-java" }
     },
     {
       "dependencies": ["actions/setup-node"],
-      "urls": ["https://github.com/actions/setup-node/releases"]
+      "urls": ["https://github.com/actions/setup-node/releases"],
+      "source": { "repository": "https://github.com/actions/setup-node" }
     },
     {
       "dependencies": ["actions/upload-artifact"],
-      "urls": ["https://github.com/actions/upload-artifact/releases"]
+      "urls": ["https://github.com/actions/upload-artifact/releases"],
+      "source": { "repository": "https://github.com/actions/upload-artifact" }
     },
     {
       "dependencies": ["actions/download-artifact"],
-      "urls": ["https://github.com/actions/download-artifact/releases"]
+      "urls": ["https://github.com/actions/download-artifact/releases"],
+      "source": { "repository": "https://github.com/actions/download-artifact" }
     },
     {
       "dependencies": ["actions/create-github-app-token"],
-      "urls": ["https://github.com/actions/create-github-app-token/releases"]
+      "urls": ["https://github.com/actions/create-github-app-token/releases"],
+      "source": { "repository": "https://github.com/actions/create-github-app-token" }
     },
     {
       "dependencies": ["google-github-actions/auth"],
-      "urls": ["https://github.com/google-github-actions/auth/releases"]
+      "urls": ["https://github.com/google-github-actions/auth/releases"],
+      "source": { "repository": "https://github.com/google-github-actions/auth" }
     },
     {
       "dependencies": ["anthropics/claude-code-action"],
-      "urls": ["https://github.com/anthropics/claude-code-action/releases"]
+      "urls": ["https://github.com/anthropics/claude-code-action/releases"],
+      "source": { "repository": "https://github.com/anthropics/claude-code-action" }
     }
   ]
 }
