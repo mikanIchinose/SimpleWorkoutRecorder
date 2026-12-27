@@ -2,7 +2,7 @@ platform: android
 type: application
 
 android:
-  namespace: com.github.mikan.workout.dev
+  namespace: com.github.mikan.workout.app
   compileSdk:
     version:
       release:
@@ -15,9 +15,13 @@ android:
     version:
       release:
         apiLevel: 36
-  applicationId: com.github.mikan.workout.debug
+  applicationId: com.github.mikan.workout
   dependencies:
     module:
-      - //app-core
+      - //app/core
   versionCode: 1
   versionName: "1.0"
+  packaging:
+    release:
+      optimization:
+        enable: true

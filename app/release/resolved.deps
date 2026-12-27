@@ -2,12 +2,14 @@
 # This file should be checked into version control.
 sourceSets:
   main:
-  - //app-core
+  - //app/core
   - //core/components:
       compile: 'off'
   - //core/designsystem:
       compile: 'off'
   - //core/model:
+      compile: 'off'
+  - //core/recorder:
       compile: 'off'
   - //feature/exercise:
       compile: 'off'
@@ -20,8 +22,6 @@ sourceSets:
   - //feature/today:
       compile: 'off'
   - //feature/widget:
-      compile: 'off'
-  - //recorder:
       compile: 'off'
   - androidx.activity:activity:1.13.1:
       compile: 'off'

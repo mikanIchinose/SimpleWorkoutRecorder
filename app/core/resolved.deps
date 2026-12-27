@@ -6,13 +6,13 @@ sourceSets:
       compile: 'off'
   - //core/designsystem
   - //core/model
+  - //core/recorder
   - //feature/exercise
   - //feature/home
   - //feature/record
   - //feature/settings
   - //feature/today
   - //feature/widget
-  - //recorder
   - androidx.activity:activity:1.13.1
   - androidx.activity:activity-compose:1.13.1
   - androidx.activity:activity-ktx:1.13.1
@@ -241,13 +241,13 @@ sourceSets:
       compile: 'off'
   - //core/designsystem
   - //core/model
+  - //core/recorder
   - //feature/exercise
   - //feature/home
   - //feature/record
   - //feature/settings
   - //feature/today
   - //feature/widget
-  - //recorder
   - androidx.activity:activity:1.13.1
   - androidx.activity:activity-compose:1.13.1
   - androidx.activity:activity-ktx:1.13.1

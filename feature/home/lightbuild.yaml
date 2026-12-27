@@ -13,7 +13,7 @@ android:
         apiLevel: 26
   dependencies:
     module:
-      - //recorder
+      - //core/recorder
       - //core/designsystem
       - //core/model
       - //core/components

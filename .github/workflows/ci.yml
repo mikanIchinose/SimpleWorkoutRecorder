@@ -42,7 +42,7 @@ jobs:
       - name: Check module references
         # 画面どうしや、共通のモジュールから画面への参照を防ぐ
         run: |
-          if grep -nE '//(app|feature|design)[-/]' core/*/lightbuild.yaml feature/*/lightbuild.yaml; then
+          if grep -nE '//(app|feature|design)/' core/*/lightbuild.yaml feature/*/lightbuild.yaml; then
             echo "::error::core と feature のモジュールから、app、feature、design のモジュールは参照できない"
             exit 1
           fi
@@ -50,12 +50,12 @@ jobs:
       - name: Build debug and release APKs
         # release は R8 を通すので、依存の更新で keep ルールが壊れたらここで落ちる
         run: |
-          lightbuild --plain build app-dev:app-dev-debug.apk
-          lightbuild --plain build app-release:app-release-release.apk
+          lightbuild --plain build app/dev:dev-debug.apk
+          lightbuild --plain build app/release:release-release.apk
 
       - name: Unit tests
         run: |
-          lightbuild --plain test app-core:hostTest
+          lightbuild --plain test app/core:hostTest
           lightbuild --plain test core/components:hostTest
           lightbuild --plain test core/model:hostTest
           lightbuild --plain test feature/exercise:hostTest
@@ -63,7 +63,7 @@ jobs:
           lightbuild --plain test feature/record:hostTest
           lightbuild --plain test feature/today:hostTest
           lightbuild --plain test feature/widget:hostTest
-          lightbuild --plain test recorder:hostTest
+          lightbuild --plain test core/recorder:hostTest
 
   device-test:
     name: Device test
@@ -80,7 +80,7 @@ jobs:
           lightbuild --plain build feature/record:deviceTest
           lightbuild --plain build feature/settings:deviceTest
           lightbuild --plain build feature/today:deviceTest
-          lightbuild --plain build recorder:deviceTest
+          lightbuild --plain build core/recorder:deviceTest
 
       # apksim.dev のシミュレーター。Google の android apksim ではない。
       # ライブラリの自己計測 APK は、同じファイルをアプリとテストの両方に渡す。
@@ -96,7 +96,7 @@ jobs:
           cp feature/record/build/deviceTest/record-deviceTest.apk "$work/"
           cp feature/settings/build/deviceTest/settings-deviceTest.apk "$work/"
           cp feature/today/build/deviceTest/today-deviceTest.apk "$work/"
-          cp recorder/build/deviceTest/recorder-deviceTest.apk "$work/"
+          cp core/recorder/build/deviceTest/recorder-deviceTest.apk "$work/"
           docker pull "$APKSIM_IMAGE"
           run_suite() {
             docker run --rm --init --network none -v "$work:/work" -e APKSIM_TIMINGS=off \

@@ -15,7 +15,7 @@ android:
     module:
       - //core/designsystem
       - //core/model
-      - //recorder
+      - //core/recorder
     maven:
       - androidx.compose.ui:ui:1.12.1
       - androidx.compose.material3:material3:1.4.0

@@ -46,7 +46,7 @@ import com.github.mikan.workout.theme.LightColorScheme
 import com.github.mikan.workout.theme.LightWorkoutColors
 import kotlinx.coroutines.flow.first
 
-/** MainActivity はこのモジュールを参照する側にいるので、名前で指す。app-core のテストで一致を確かめる */
+/** MainActivity はこのモジュールを参照する側にいるので、名前で指す。app/core のテストで一致を確かめる */
 const val MAIN_ACTIVITY = "com.github.mikan.workout.MainActivity"
 
 suspend fun updateWorkoutWidgets(context: Context) = WorkoutWidget().updateAll(context)
