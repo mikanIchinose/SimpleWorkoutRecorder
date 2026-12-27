@@ -13,9 +13,11 @@ flowchart LR
   VM --> F["WorkoutRecorder 公開面"]
   UI --> W["feature/widget Glance"]
   UI --> C["core/components 人体図、入力の部品"]
+  UI --> M
   C --> DS["core/designsystem 色、書体、テーマ"]
   C --> M["core/model 値の型、入力の規則"]
   W --> DS
+  W --> M
   W --> F
   F --> M
   subgraph recorder["recorder type library"]
@@ -27,7 +29,7 @@ flowchart LR
     GW --> AU["sheet GoogleAuth"]
   end
 ```
-依存は `app-release`(と `app-dev`)`→ app-core → feature/widget、core/components → core/designsystem、recorder、core/model` の一方向だけ。`app-core` は `core/designsystem` と `recorder` も直接使う。`core/components` は `recorder` を参照しない。`recorder` は `core/model` を `compile: public` で参照し、型をそのまま外に見せる。テンプレートの `app-core` は画面のモジュールとして残し、その空の `backup_rules.xml`、`data_extraction_rules.xml` は削除する。`app-release` と `app-dev` のマニフェストは `allowBackup="true"` のままで、自動バックアップの対象は既定の全部とする(NFR-10)。
+依存は `app-release`(と `app-dev`)`→ app-core → feature/widget、core/components → core/designsystem、recorder、core/model` の一方向だけ。`app-core` は `core/designsystem`、`core/model`、`recorder` も直接使う。`core/components` は `recorder` を参照しない。モジュールへの依存は `compile: public` にしない。`core/model` の型を使うモジュールは、`recorder` を通さず `core/model` に直接依存する。テンプレートの `app-core` は画面のモジュールとして残し、その空の `backup_rules.xml`、`data_extraction_rules.xml` は削除する。`app-release` と `app-dev` のマニフェストは `allowBackup="true"` のままで、自動バックアップの対象は既定の全部とする(NFR-10)。
 
 `recorder` の公開側は `WorkoutRecorder.kt`。internal 側は `WallClock.kt`、`db/WorkoutDatabase.kt`、`sheet/`(`SheetPlan.kt`, `Reconciler.kt`, `SheetGateway.kt`, `GoogleSheets.kt`, `GoogleAuth.kt`, `SyncWorker.kt`)。`app-core` は `MainActivity.kt`、`Navigation.kt`、`NavigationKeys.kt`、`ui/home`(SyncChip, 種目ボトムシート)、`ui/record`、`ui/today`、`ui/exercise`、`ui/settings`(`SettingsScreen.kt`, `Licenses.kt`)。`feature/widget` は `WorkoutWidget.kt`、`WidgetContent.kt`、`CalendarBitmap.kt` と receiver の宣言、`core/designsystem` は `theme/`(`Color.kt`, `Type.kt`, `Theme.kt`)とテーマのリソース。`core/components` は `ui/EntryControls.kt` と `ui/home/BodyMap.kt`、`core/model` は `Model.kt`、`EntryDraft.kt`、`RowEdit.kt`、`ExerciseDraft.kt`。どちらも移す前のパッケージ名のままで、`core/model` の型は `com.github.mikan.workout.recorder` にある。
 
@@ -43,7 +45,7 @@ flowchart LR
 | `core/components` | 人体の描画と当たり判定 | `BodyMap`、`EntryControls.kt` の部品と表示名 |
 | `core/designsystem` | フォントの証明書、テーマのリソース | `WorkoutTheme`、`Typography`、フォント、配色 |
 | `core/model` | 入力の検証と増減の規則 | 値の型、入力の下書き(`EntryDraft`, `RowEdit`, `ExerciseDraft`) |
-| `recorder` | スキーマ、版の管理、照合の手順、WorkManager、HTTP、認証、日付の計算、シートの列形式 | `WorkoutRecorder`。`core/model` の型もここから見える |
+| `recorder` | スキーマ、版の管理、照合の手順、WorkManager、HTTP、認証、日付の計算、シートの列形式 | `WorkoutRecorder` |
 
 `recorder/lightbuild.yaml` の依存は `androidx.room3:room3-runtime:3.0.3`、`androidx.sqlite:sqlite-framework:2.7.1`、`androidx.work:work-runtime-ktx:2.12.0`、`com.google.android.gms:play-services-auth:22.0.0` を既定の `compile: private` で持つ。`kotlinx-coroutines-core:1.11.0`、`io.arrow-kt:arrow-core:2.3.0`、`kotlinx-datetime:0.8.0` は `compile: public`(Flow、Either、LocalDate が公開面に出るため)。`kspProcessors` に `room3-compiler:3.0.3`。`app-core` の依存に `//recorder` と `molecule-runtime:2.2.0` を足す。版と理由は [tech-stack.md](tech-stack.md) にある。テストは `tests` の `test`(kotlin-test, kotlin-test-junit, junit, coroutines-test)と `androidTest`(kotlin-test, kotlin-test-junit, androidx.test)に置く。
 

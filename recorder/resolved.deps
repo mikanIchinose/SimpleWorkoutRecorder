@@ -2,8 +2,7 @@
 # This file should be checked into version control.
 sourceSets:
   main:
-  - //core/model:
-      compile: public
+  - //core/model
   - androidx.activity:activity:1.5.1
   - androidx.annotation:annotation:1.9.1
   - androidx.annotation:annotation-experimental:1.5.0
@@ -159,8 +158,7 @@ sourceSets:
   - org.xerial:sqlite-jdbc:3.50.3.0:
       runtime: 'off'
   test:
-  - //core/model:
-      compile: public
+  - //core/model
   - androidx.activity:activity:1.5.1
   - androidx.annotation:annotation:1.9.1
   - androidx.annotation:annotation-experimental:1.5.0
@@ -252,8 +250,7 @@ sourceSets:
       compile: public
   - org.jspecify:jspecify:1.0.0
   androidTest:
-  - //core/model:
-      compile: public
+  - //core/model
   - androidx.activity:activity:1.5.1
   - androidx.annotation:annotation:1.9.1
   - androidx.annotation:annotation-experimental:1.5.0

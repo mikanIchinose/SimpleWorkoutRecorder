@@ -15,6 +15,7 @@ android:
     module:
       - //recorder
       - //core/designsystem
+      - //core/model
       - //core/components
       - //feature/widget
     maven:
