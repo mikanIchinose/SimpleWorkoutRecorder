@@ -311,15 +311,15 @@ sourceSets:
       compile: 'off'
   - com.google.android.gms:play-services-tasks:18.2.0:
       compile: 'off'
-  - com.google.code.findbugs:jsr305:3.0.2:
+  - com.google.errorprone:error_prone_annotations:2.52.0:
       compile: 'off'
-  - com.google.errorprone:error_prone_annotations:2.30.0:
+  - com.google.guava:failureaccess:1.0.3:
       compile: 'off'
-  - com.google.guava:failureaccess:1.0.2:
-      compile: 'off'
-  - com.google.guava:guava:33.2.1-jre:
+  - com.google.guava:guava:33.8.0-android:
       compile: 'off'
   - com.google.guava:listenablefuture:9999.0-empty-to-avoid-conflict-with-guava:
+      compile: 'off'
+  - com.google.j2objc:j2objc-annotations:3.1:
       compile: 'off'
   - io.arrow-kt:arrow-annotations:2.4.0:
       compile: 'off'
@@ -334,8 +334,6 @@ sourceSets:
   - io.arrow-kt:arrow-exception-utils:2.4.0:
       compile: 'off'
   - io.arrow-kt:arrow-exception-utils-android:2.4.0:
-      compile: 'off'
-  - org.checkerframework:checker-qual:3.42.0:
       compile: 'off'
   - org.jetbrains:annotations:23.0.0:
       compile: 'off'
@@ -365,7 +363,7 @@ sourceSets:
       compile: 'off'
   - org.jetbrains.kotlinx:library-api-watchdog-plugin-annotations-jvm:0.3.1:
       compile: 'off'
-  - org.jspecify:jspecify:1.0.0:
+  - org.jspecify:jspecify:1.0.1:
       compile: 'off'
 dependencies:
 - id: androidx.activity:activity:1.13.1
@@ -2015,7 +2013,7 @@ dependencies:
   - androidx.annotation:annotation:1.10.0
   - androidx.annotation:annotation-experimental:1.4.1
   - androidx.collection:collection:1.5.0
-  - androidx.core:core-ktx:1.19.1
+  - androidx.core:core-ktx:1.20.0
   - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
 - id: androidx.interpolator:interpolator:1.0.0
   resolvedVersion: 1.0.0
@@ -3655,49 +3653,50 @@ dependencies:
       cachePath: com/google/devtools/ksp/symbol-processing-api/2.0.10-1.0.24/symbol-processing-api-2.0.10-1.0.24.pom
   transitiveDependencies:
   - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
-- id: com.google.errorprone:error_prone_annotations:2.30.0
-  resolvedVersion: 2.30.0
+- id: com.google.errorprone:error_prone_annotations:2.52.0
+  resolvedVersion: 2.52.0
   artifacts:
     jar:
-      url: https://repo1.maven.org/maven2/com/google/errorprone/error_prone_annotations/2.30.0/error_prone_annotations-2.30.0.jar
-      sha256: 144f3aefbd6e27daec55d3753b2c6b13c1afdaf0cf04816cdb564588ed92f1bd
-      cachePath: com/google/errorprone/error_prone_annotations/2.30.0/error_prone_annotations-2.30.0.jar
+      url: https://repo1.maven.org/maven2/com/google/errorprone/error_prone_annotations/2.52.0/error_prone_annotations-2.52.0.jar
+      sha256: 24822b246a2da324006fc5a1c940b1d2cf9cd716e530155c39fea695d5ab01c4
+      cachePath: com/google/errorprone/error_prone_annotations/2.52.0/error_prone_annotations-2.52.0.jar
     pom:
-      url: https://repo1.maven.org/maven2/com/google/errorprone/error_prone_annotations/2.30.0/error_prone_annotations-2.30.0.pom
-      sha256: f713849c23b34953e854565dce8aa795cae0c1416611b720c21461322c795f86
-      cachePath: com/google/errorprone/error_prone_annotations/2.30.0/error_prone_annotations-2.30.0.pom
-- id: com.google.guava:failureaccess:1.0.2
-  resolvedVersion: 1.0.2
+      url: https://repo1.maven.org/maven2/com/google/errorprone/error_prone_annotations/2.52.0/error_prone_annotations-2.52.0.pom
+      sha256: a3c61a2dd5bc6052342ce3a61e5a6fc54539cc15e65db3acdc9de3171dd1e580
+      cachePath: com/google/errorprone/error_prone_annotations/2.52.0/error_prone_annotations-2.52.0.pom
+- id: com.google.guava:failureaccess:1.0.3
+  resolvedVersion: 1.0.3
   artifacts:
     jar:
-      url: https://repo1.maven.org/maven2/com/google/guava/failureaccess/1.0.2/failureaccess-1.0.2.jar
-      sha256: 8a8f81cf9b359e3f6dfa691a1e776985c061ef2f223c9b2c80753e1b458e8064
-      cachePath: com/google/guava/failureaccess/1.0.2/failureaccess-1.0.2.jar
+      url: https://repo1.maven.org/maven2/com/google/guava/failureaccess/1.0.3/failureaccess-1.0.3.jar
+      sha256: cbfc3906b19b8f55dd7cfd6dfe0aa4532e834250d7f080bd8d211a3e246b59cb
+      cachePath: com/google/guava/failureaccess/1.0.3/failureaccess-1.0.3.jar
     pom:
-      url: https://repo1.maven.org/maven2/com/google/guava/failureaccess/1.0.2/failureaccess-1.0.2.pom
-      sha256: 19ebc6f4bdb4edbb3d07b6ee994f846b54ef295582a9b5634719ffa9f31d03b2
-      cachePath: com/google/guava/failureaccess/1.0.2/failureaccess-1.0.2.pom
-- id: com.google.guava:guava:33.2.1-jre
-  resolvedVersion: 33.2.1-jre
+      url: https://repo1.maven.org/maven2/com/google/guava/failureaccess/1.0.3/failureaccess-1.0.3.pom
+      sha256: c54beff37f6d42d43e14722d54a522c9ad51ef97fc5b79277e62a3ebf882f3bb
+      cachePath: com/google/guava/failureaccess/1.0.3/failureaccess-1.0.3.pom
+- id: com.google.guava:guava:33.8.0-android
+  requestedVersion: 33.8.0-android
+  resolvedVersion: 33.8.0-android
   artifacts:
     jar:
-      url: https://repo1.maven.org/maven2/com/google/guava/guava/33.2.1-jre/guava-33.2.1-jre.jar
-      sha256: 452b2d9787b7d366fa8cf5ed9a1c40404542d05effa7a598da03bbbbb76d9f31
-      cachePath: com/google/guava/guava/33.2.1-jre/guava-33.2.1-jre.jar
+      url: https://repo1.maven.org/maven2/com/google/guava/guava/33.8.0-android/guava-33.8.0-android.jar
+      sha256: c88b3bd93382316b00a387b629d2cc2620119e16c46554b07fa14e9aa07f990e
+      cachePath: com/google/guava/guava/33.8.0-android/guava-33.8.0-android.jar
     module:
-      url: https://repo1.maven.org/maven2/com/google/guava/guava/33.2.1-jre/guava-33.2.1-jre.module
-      sha256: d23eda6a1c2c0bd25f8a3346cddeec43b51f75bf819b931eaa98326ea6447422
-      cachePath: com/google/guava/guava/33.2.1-jre/guava-33.2.1-jre.module
+      url: https://repo1.maven.org/maven2/com/google/guava/guava/33.8.0-android/guava-33.8.0-android.module
+      sha256: 2a7cb1eeca07d600049158a871bb79f2f2d9ae5d748d8260cdd2d7e618190344
+      cachePath: com/google/guava/guava/33.8.0-android/guava-33.8.0-android.module
     pom:
-      url: https://repo1.maven.org/maven2/com/google/guava/guava/33.2.1-jre/guava-33.2.1-jre.pom
-      sha256: 42817bdc1c0c8c737d6b411cfaf4a84769e7d271e879b016fd0850248a06dab5
-      cachePath: com/google/guava/guava/33.2.1-jre/guava-33.2.1-jre.pom
+      url: https://repo1.maven.org/maven2/com/google/guava/guava/33.8.0-android/guava-33.8.0-android.pom
+      sha256: d5e8f5b62a62233cfd7069bb9a911837d9abca7b632d5712945909dcc01b7f99
+      cachePath: com/google/guava/guava/33.8.0-android/guava-33.8.0-android.pom
   transitiveDependencies:
-  - com.google.code.findbugs:jsr305:3.0.2
-  - com.google.errorprone:error_prone_annotations:2.26.1
-  - com.google.guava:failureaccess:1.0.2
+  - com.google.errorprone:error_prone_annotations:2.52.0
+  - com.google.guava:failureaccess:1.0.3
   - com.google.guava:listenablefuture:9999.0-empty-to-avoid-conflict-with-guava
-  - org.checkerframework:checker-qual:3.42.0
+  - com.google.j2objc:j2objc-annotations:3.1
+  - org.jspecify:jspecify:1.0.1
 - id: com.google.guava:listenablefuture:9999.0-empty-to-avoid-conflict-with-guava
   resolvedVersion: 9999.0-empty-to-avoid-conflict-with-guava
   artifacts:
@@ -3709,6 +3708,17 @@ dependencies:
       url: https://repo1.maven.org/maven2/com/google/guava/listenablefuture/9999.0-empty-to-avoid-conflict-with-guava/listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.pom
       sha256: 18d4b1db26153d4e55079ce1f76bb1fe05cdb862ef9954a88cbcc4ff38b8679b
       cachePath: com/google/guava/listenablefuture/9999.0-empty-to-avoid-conflict-with-guava/listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.pom
+- id: com.google.j2objc:j2objc-annotations:3.1
+  resolvedVersion: '3.1'
+  artifacts:
+    jar:
+      url: https://repo1.maven.org/maven2/com/google/j2objc/j2objc-annotations/3.1/j2objc-annotations-3.1.jar
+      sha256: 84d3a150518485f8140ea99b8a985656749629f6433c92b80c75b36aba3b099b
+      cachePath: com/google/j2objc/j2objc-annotations/3.1/j2objc-annotations-3.1.jar
+    pom:
+      url: https://repo1.maven.org/maven2/com/google/j2objc/j2objc-annotations/3.1/j2objc-annotations-3.1.pom
+      sha256: 14570838500034fc1b47c8205ce1c9d6b255c1ccdd2d1afdcdcbf75e89b24a33
+      cachePath: com/google/j2objc/j2objc-annotations/3.1/j2objc-annotations-3.1.pom
 - id: com.intellij:annotations:12.0
   resolvedVersion: '12.0'
   artifacts:
@@ -4333,21 +4343,21 @@ dependencies:
       cachePath: org/jetbrains/kotlinx/library-api-watchdog-plugin-annotations-jvm/0.3.1/library-api-watchdog-plugin-annotations-jvm-0.3.1.pom
   transitiveDependencies:
   - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
-- id: org.jspecify:jspecify:1.0.0
-  resolvedVersion: 1.0.0
+- id: org.jspecify:jspecify:1.0.1
+  resolvedVersion: 1.0.1
   artifacts:
     jar:
-      url: https://repo1.maven.org/maven2/org/jspecify/jspecify/1.0.0/jspecify-1.0.0.jar
-      sha256: 1fad6e6be7557781e4d33729d49ae1cdc8fdda6fe477bb0cc68ce351eafdfbab
-      cachePath: org/jspecify/jspecify/1.0.0/jspecify-1.0.0.jar
+      url: https://repo1.maven.org/maven2/org/jspecify/jspecify/1.0.1/jspecify-1.0.1.jar
+      sha256: 070d75f261fe4c5b8202508366715f7f2d4660f88c8ef7e6d3575e48c9683b66
+      cachePath: org/jspecify/jspecify/1.0.1/jspecify-1.0.1.jar
     module:
-      url: https://repo1.maven.org/maven2/org/jspecify/jspecify/1.0.0/jspecify-1.0.0.module
-      sha256: d307ca77a54e18ac1ef1aaed4e5bbe014bd2f49f29e1d2f813e47c278283195b
-      cachePath: org/jspecify/jspecify/1.0.0/jspecify-1.0.0.module
+      url: https://repo1.maven.org/maven2/org/jspecify/jspecify/1.0.1/jspecify-1.0.1.module
+      sha256: 6835d6ac762a99c85e6c3ba6c942be2c6997aaec98f07dedfe9917dae22bda96
+      cachePath: org/jspecify/jspecify/1.0.1/jspecify-1.0.1.module
     pom:
-      url: https://repo1.maven.org/maven2/org/jspecify/jspecify/1.0.0/jspecify-1.0.0.pom
-      sha256: cdab929a3b95211f43d2090c5e2d0dfe8465960e378bc32b35841dab324433a6
-      cachePath: org/jspecify/jspecify/1.0.0/jspecify-1.0.0.pom
+      url: https://repo1.maven.org/maven2/org/jspecify/jspecify/1.0.1/jspecify-1.0.1.pom
+      sha256: 55b38bf1a7b1d8ea518cf2f4f3ae9aaa236e61bbf0b6bd31ffb49753a059dd5e
+      cachePath: org/jspecify/jspecify/1.0.1/jspecify-1.0.1.pom
 - id: org.xerial:sqlite-jdbc:3.50.3.0
   resolvedVersion: 3.50.3.0
   artifacts:
