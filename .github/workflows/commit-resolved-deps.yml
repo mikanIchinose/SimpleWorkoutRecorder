@@ -90,7 +90,7 @@ jobs:
           git read-tree "$HEAD_SHA"
           while IFS= read -r -d '' path; do
             file="$ARTIFACT/$path"
-            [[ "$path" =~ ^[A-Za-z0-9_-]+/resolved\.deps$ ]] || fail "想定外のパス: $(printf %q "$path")"
+            [[ "$path" =~ ^([A-Za-z0-9_-]+/){1,2}resolved\.deps$ ]] || fail "想定外のパス: $(printf %q "$path")"
             [[ -f "$file" && ! -L "$file" ]] || fail "通常のファイルではない: $path"
             [[ "$(git ls-tree "$HEAD_SHA" -- "$path")" == "100644 blob "* ]] || fail "PR のブランチに無いファイル: $path"
             [ "$(stat -c %s "$file")" -le 2097152 ] || fail "大きすぎる: $path"

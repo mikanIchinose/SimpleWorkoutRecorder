@@ -8,7 +8,7 @@
 
 - 正本はセットの表だけ。未反映は `version != syncedVersion` から導出する。操作ログ、送信中フラグ、シートの行番号は持たない。
 - 反映処理は「未反映を取り出す → A列を読む → 純粋関数 `planWrite` で差分を出す → 原子的な `batchUpdate` を1回送る → 送った版で ack」の繰り返しだけ。どこで死んでも、最初からやり直せば収束する。
-- モジュールは `app`(ソースなしの組み立て)、`app-core`(画面)、`recorder`(それ以外すべて)の3つ。Room、WorkManager、Google の型は `compile: private` で画面からコンパイル上見えない。
+- モジュールは `app`(ソースなしの組み立て)、`app-core`(画面)、`feature/widget`(ホーム画面のウィジェット)、`core/designsystem`(色と書体)、`recorder`(それ以外すべて)。Room、WorkManager、Google の型は `compile: private` で画面からコンパイル上見えない。
 
 ## どこから読むか
 

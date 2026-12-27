@@ -1,0 +1,18 @@
+platform: android
+type: library
+
+android:
+  namespace: com.github.mikan.workout.designsystem
+  compileSdk:
+    version:
+      release:
+        apiLevel: 37
+  minSdk:
+    version:
+      release:
+        apiLevel: 26
+  dependencies:
+    maven:
+      - androidx.compose.ui:ui:1.12.1
+      - androidx.compose.ui:ui-text-google-fonts:1.12.1
+      - androidx.compose.material3:material3:1.4.0
