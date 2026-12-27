@@ -1,0 +1,59 @@
+name: Resolve deps
+
+# Renovate の PR で resolved.deps を作り直し、変わったファイルを artifact に出す。
+# PR が指定した版の Lightbuild や依存を動かすので、Secret も書き込み権限も渡さない。
+# commit と push は、main の定義で動く commit-resolved-deps.yml が行う。
+on:
+  pull_request:
+    paths:
+      - '**/lightbuild.yaml'
+      - project.lightbuild.yaml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: resolve-deps-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  resolve:
+    name: Resolve deps
+    if: >-
+      startsWith(github.head_ref, 'renovate/') &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.user.login == 'renovate[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # 結果は PR のブランチに commit するので、main とのマージ結果ではなく head で作る
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+
+      - uses: ./.github/actions/setup-lightbuild
+
+      - name: Resolve
+        id: resolve
+        env:
+          OUT: ${{ runner.temp }}/resolved-deps
+        run: |
+          lightbuild --plain resolve
+          mkdir -p "$OUT"
+          git diff --name-only -z -- '*/resolved.deps' | xargs -0 -r cp --parents -t "$OUT"
+          if git diff --quiet -- '*/resolved.deps'; then
+            echo "resolved.deps に変更はない"
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git diff --stat -- '*/resolved.deps'
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: steps.resolve.outputs.changed == 'true'
+        with:
+          name: resolved-deps
+          path: ${{ runner.temp }}/resolved-deps
+          if-no-files-found: error
+          retention-days: 1

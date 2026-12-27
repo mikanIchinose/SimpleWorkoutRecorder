@@ -8,8 +8,9 @@
   // ライブラリ更新の分類はマージゲートにしない。
   automerge: true,
   automergeType: 'pr',
-  // Renovate は resolved.deps を更新しない。lightbuild.yaml や project.lightbuild.yaml を
-  // 書き換えた PR は、resolved.deps を直すまで Check resolved.deps で止まる。
+  // Renovate は resolved.deps を更新できないので、commit-resolved-deps.yml が PR に commit を足す。
+  // その commit を無視させないと、Renovate は PR を人が変更したものとみなし、rebase をやめる。
+  gitIgnoredAuthors: ['286927679+dotfiles-token-provider[bot]@users.noreply.github.com'],
   customManagers: [
     {
       customType: 'regex',
@@ -58,6 +59,11 @@
     {
       groupName: 'androidx test',
       matchPackageNames: ['androidx.test:**', 'androidx.test.*:**'],
+    },
+    {
+      description: 'App の秘密鍵を渡す workflow なので、使う action の更新は人が確認してマージする',
+      matchFileNames: ['.github/workflows/commit-resolved-deps.yml'],
+      automerge: false,
     },
   ],
 }
