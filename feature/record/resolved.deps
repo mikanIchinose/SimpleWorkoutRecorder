@@ -5,7 +5,7 @@ sourceSets:
   - //core/components
   - //core/designsystem
   - //core/model
-  - //recorder
+  - //core/recorder
   - androidx.activity:activity:1.8.2
   - androidx.activity:activity-compose:1.8.2
   - androidx.activity:activity-ktx:1.8.2
@@ -198,8 +198,8 @@ sourceSets:
   - //core/components
   - //core/designsystem
   - //core/model
+  - //core/recorder
   - //core/testing
-  - //recorder
   - androidx.activity:activity:1.8.2
   - androidx.activity:activity-compose:1.8.2
   - androidx.activity:activity-ktx:1.8.2
@@ -397,7 +397,7 @@ sourceSets:
   - //core/components
   - //core/designsystem
   - //core/model
-  - //recorder
+  - //core/recorder
   - androidx.activity:activity:1.8.2
   - androidx.activity:activity-compose:1.8.2
   - androidx.activity:activity-ktx:1.8.2

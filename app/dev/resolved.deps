@@ -9,6 +9,8 @@ sourceSets:
       compile: 'off'
   - //core/model:
       compile: 'off'
+  - //core/recorder:
+      compile: 'off'
   - //feature/exercise:
       compile: 'off'
   - //feature/home:
@@ -20,8 +22,6 @@ sourceSets:
   - //feature/today:
       compile: 'off'
   - //feature/widget:
-      compile: 'off'
-  - //recorder:
       compile: 'off'
   - androidx.activity:activity:1.13.1:
       compile: 'off'

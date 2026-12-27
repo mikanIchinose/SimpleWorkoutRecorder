@@ -5,7 +5,7 @@ modules:
   - app/release
   - app/dev
   - app/core
-  - recorder
+  - core/recorder
   - core/designsystem
   - core/model
   - core/components

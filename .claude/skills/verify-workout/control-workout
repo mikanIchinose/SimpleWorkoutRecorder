@@ -203,7 +203,7 @@ def installed_md5():
 def newest_source():
     files = [
         p
-        for module in ("app", "recorder", "core", "feature")
+        for module in ("app", "core", "feature")
         for p in (ROOT / module).rglob("*")
         if p.is_file() and "build" not in p.relative_to(ROOT).parts
     ]

@@ -6,7 +6,7 @@ sourceSets:
   - //core/designsystem
   - //core/model:
       compile: 'off'
-  - //recorder
+  - //core/recorder
   - androidx.activity:activity:1.13.1
   - androidx.activity:activity-compose:1.13.1
   - androidx.activity:activity-ktx:1.13.1
@@ -199,7 +199,7 @@ sourceSets:
   - //core/designsystem
   - //core/model:
       compile: 'off'
-  - //recorder
+  - //core/recorder
   - androidx.activity:activity:1.13.1
   - androidx.activity:activity-compose:1.13.1
   - androidx.activity:activity-ktx:1.13.1
