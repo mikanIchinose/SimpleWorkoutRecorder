@@ -6,7 +6,7 @@ name: Commit resolved.deps
 # 書き込みトークンを扱うため、次を守る。
 # - PR のコードを実行しない。PR のファイルをディスクに展開もしない。
 # - artifact は PR のコードが作ったものなので、検証してから使う。
-# - 使う action はトークンを発行する 1 つだけにする。更新は人が確認してマージする（renovate.json5）。
+# - 使う action はトークンを発行する 1 つだけにする。更新は自動マージせず、人が確認してマージする。
 on:
   workflow_run:
     workflows: [Resolve deps]

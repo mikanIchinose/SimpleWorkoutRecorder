@@ -1,7 +1,7 @@
 name: CI
 
-# PR ごとにビルドとテストを流す。Renovate はこのワークフローを含む PR の全チェックが
-# 成功してからマージする（renovate.json5 の automerge）。
+# PR ごとにビルドとテストを流す。3 つの job は main の必須チェックで、
+# Renovate の更新 PR も、すべて成功したあとに人がマージする。
 on:
   pull_request:
   workflow_dispatch:

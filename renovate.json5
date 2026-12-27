@@ -3,11 +3,10 @@
   extends: ['config:recommended', 'helpers:pinGitHubActionDigests'],
   timezone: 'Asia/Tokyo',
   labels: ['dependencies'],
-  // GitHub の auto-merge で、ruleset の必須チェック
-  // （Check resolved.deps、Build and unit test、Device test）が通った時点でマージする。
-  // ライブラリ更新の分類はマージゲートにしない。
-  automerge: true,
-  automergeType: 'pr',
+  // 更新 PR は自動で作り、ruleset の必須チェック
+  // （Check resolved.deps、Build and unit test、Device test）が通ったあと、人がマージする。
+  // 自動マージは、更新の影響度チェックを整えてから有効にする。
+  automerge: false,
   // Renovate は resolved.deps を更新できないので、commit-resolved-deps.yml が PR に commit を足す。
   // その commit を無視させないと、Renovate は PR を人が変更したものとみなし、rebase をやめる。
   gitIgnoredAuthors: ['286927679+dotfiles-token-provider[bot]@users.noreply.github.com'],
@@ -59,11 +58,6 @@
     {
       groupName: 'androidx test',
       matchPackageNames: ['androidx.test:**', 'androidx.test.*:**'],
-    },
-    {
-      description: 'App の秘密鍵を渡す workflow なので、使う action の更新は人が確認してマージする',
-      matchFileNames: ['.github/workflows/commit-resolved-deps.yml'],
-      automerge: false,
     },
   ],
 }
