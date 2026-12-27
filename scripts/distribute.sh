@@ -16,9 +16,9 @@ cd "$(dirname "$0")/.."
 FIREBASE_APP_ID=1:988786342719:android:5c3d9a01c370096ae9b18a
 KEYSTORE=${KEYSTORE:-$HOME/.android/workout-release.jks}
 SDK=${ANDROID_HOME:-$HOME/Library/Android/sdk}
-MODULE_YAML=app-release/lightbuild.yaml
-UNSIGNED=app-release/build/app-release-release.apk
-SIGNED=app-release/build/app-release-signed.apk
+MODULE_YAML=app/release/lightbuild.yaml
+UNSIGNED=app/release/build/release-release.apk
+SIGNED=app/release/build/release-signed.apk
 
 [[ -n ${TESTER_EMAIL:-} ]] || { echo "TESTER_EMAIL に App Tester で受け取る Google アカウントを入れる" >&2; exit 1; }
 [[ -n ${JAVA_HOME:-} ]] || { echo "JAVA_HOME が未設定。lightbuild と apksigner に JDK が要る" >&2; exit 1; }
@@ -49,7 +49,7 @@ if [[ -z $LIGHTBUILD ]]; then
 fi
 APKSIGNER=$(ls -d "$SDK"/build-tools/* | sort -V | tail -1)/apksigner
 
-"$LIGHTBUILD" --plain build app-release:app-release-release.apk
+"$LIGHTBUILD" --plain build app/release:release-release.apk
 
 sign_args=(--ks "$KEYSTORE" --ks-key-alias workout)
 if [[ -n ${KEYSTORE_PASSWORD:-} ]]; then

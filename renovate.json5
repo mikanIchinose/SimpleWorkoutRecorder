@@ -1,0 +1,63 @@
+{
+  $schema: 'https://docs.renovatebot.com/renovate-schema.json',
+  extends: ['config:recommended', 'helpers:pinGitHubActionDigests'],
+  timezone: 'Asia/Tokyo',
+  labels: ['dependencies'],
+  // 更新 PR は自動で作り、ruleset の必須チェック
+  // （Check resolved.deps、Build and unit test、Device test）が通ったあと、人がマージする。
+  // 自動マージは、更新の影響度チェックを整えてから有効にする。
+  automerge: false,
+  // Renovate は resolved.deps を更新できないので、commit-resolved-deps.yml が PR に commit を足す。
+  // その commit を無視させないと、Renovate は PR を人が変更したものとみなし、rebase をやめる。
+  gitIgnoredAuthors: ['286927679+mikan-token-provider[bot]@users.noreply.github.com'],
+  customManagers: [
+    {
+      customType: 'regex',
+      description: 'lightbuild.yaml の maven 依存（group:artifact:version）',
+      managerFilePatterns: ['/(^|/)lightbuild\\.yaml$/'],
+      matchStrings: [
+        '-\\s+(?<depName>[\\w.\\-]+:[\\w.\\-]+):(?<currentValue>[^\\s:]+):?\\s*\\n',
+      ],
+      datasourceTemplate: 'maven',
+    },
+    {
+      customType: 'regex',
+      description: 'project.lightbuild.yaml の Kotlin のバージョン',
+      managerFilePatterns: ['/(^|/)project\\.lightbuild\\.yaml$/'],
+      matchStrings: ['kotlin:\\s*\\n\\s+version:\\s*"?(?<currentValue>[^\\s"]+)"?'],
+      depNameTemplate: 'org.jetbrains.kotlin:kotlin-stdlib',
+      datasourceTemplate: 'maven',
+    },
+  ],
+  packageRules: [
+    {
+      matchDatasources: ['maven'],
+      registryUrls: ['https://dl.google.com/android/maven2/', 'https://repo.maven.apache.org/maven2/'],
+    },
+    {
+      // 0.6.x の API を残した互換版で、通常の更新先ではない
+      matchPackageNames: ['org.jetbrains.kotlinx:kotlinx-datetime'],
+      allowedVersions: '!/-compat$/',
+    },
+    {
+      groupName: 'room3',
+      matchPackageNames: ['androidx.room3:**'],
+    },
+    {
+      groupName: 'compose ui',
+      matchPackageNames: ['androidx.compose.ui:**'],
+    },
+    {
+      groupName: 'lifecycle',
+      matchPackageNames: ['androidx.lifecycle:**'],
+    },
+    {
+      groupName: 'navigation3',
+      matchPackageNames: ['androidx.navigation3:**'],
+    },
+    {
+      groupName: 'androidx test',
+      matchPackageNames: ['androidx.test:**', 'androidx.test.*:**'],
+    },
+  ],
+}

@@ -1,0 +1,31 @@
+platform: android
+type: library
+
+android:
+  namespace: com.github.mikan.workout.widget
+  compileSdk:
+    version:
+      release:
+        apiLevel: 37
+  minSdk:
+    version:
+      release:
+        apiLevel: 26
+  dependencies:
+    module:
+      - //core/designsystem
+      - //core/model
+      - //core/recorder
+    maven:
+      - androidx.compose.ui:ui:1.12.1
+      - androidx.compose.material3:material3:1.4.0
+      - androidx.glance:glance-appwidget:1.2.0
+      # 直接は使わない。書かないと、本体の lifecycle-service などが glance の求める 2.9.4 に下がる
+      - androidx.lifecycle:lifecycle-runtime-ktx:2.11.0
+  tests:
+    test:
+      dependencies:
+        maven:
+          - junit:junit:4.13.2
+          - org.jetbrains.kotlin:kotlin-test:2.3.20
+          - org.jetbrains.kotlin:kotlin-test-junit:2.3.20

@@ -1,0 +1,14 @@
+# tests の test からだけ参照する。android.* の代わりのクラスなので、アプリに入れない
+platform: android
+type: library
+
+android:
+  namespace: com.github.mikan.workout.testing
+  compileSdk:
+    version:
+      release:
+        apiLevel: 37
+  minSdk:
+    version:
+      release:
+        apiLevel: 26

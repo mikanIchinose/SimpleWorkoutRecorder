@@ -2,10 +2,22 @@ project:
   name: Simple Workout Recorder
 
 modules:
-  - app-release
-  - app-dev
-  - app-core
-  - recorder
+  - app/release
+  - app/dev
+  - app/catalog
+  - app/core
+  - core/recorder
+  - core/designsystem
+  - core/model
+  - core/components
+  - core/testing
+  - feature/exercise
+  - feature/home
+  - feature/record
+  - feature/settings
+  - feature/today
+  - feature/widget
+  - design/concepts
 
 repositories:
   - google

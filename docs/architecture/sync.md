@@ -74,7 +74,7 @@ moveToSheet: findSheets() のうち今のシート以外で最も新しいもの
 
 ## Sheets と認証の境界
 
-検証境界はここ(boundary-discipline)。外から来た JSON と HTTP 状態はここで `List<String>` と `SheetFailure` に変わり、内側へ出ない。HTTP は `HttpURLConnection` と標準の `org.json`、接続15秒、読み取り180秒(諦めた書き込みが後から届く窓を減らす)。`INTERNET` 権限は `recorder` のマニフェストに置く。
+検証境界はここ(boundary-discipline)。外から来た JSON と HTTP 状態はここで `List<String>` と `SheetFailure` に変わり、内側へ出ない。HTTP は `HttpURLConnection` と標準の `org.json`、接続15秒、読み取り180秒(諦めた書き込みが後から届く窓を減らす)。`INTERNET` 権限は `core/recorder` のマニフェストに置く。
 
 | 用途 | API | 要点 |
 |---|---|---|
