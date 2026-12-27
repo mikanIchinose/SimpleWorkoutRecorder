@@ -1,0 +1,28 @@
+platform: android
+type: application
+
+android:
+  namespace: com.github.mikan.workout.catalog.app
+  compileSdk:
+    version:
+      release:
+        apiLevel: 37
+  minSdk:
+    version:
+      release:
+        apiLevel: 26
+  targetSdk:
+    version:
+      release:
+        apiLevel: 36
+  applicationId: com.github.mikan.workout.catalog
+  dependencies:
+    module:
+      - //design/concepts
+  # 番号は scripts/catalog.sh がビルドの間だけ書き換える
+  versionCode: 1
+  versionName: "dev"
+  packaging:
+    release:
+      optimization:
+        enable: true
