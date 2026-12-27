@@ -10,6 +10,7 @@ modules:
   - core/model
   - core/components
   - feature/home
+  - feature/record
   - feature/widget
 
 repositories:

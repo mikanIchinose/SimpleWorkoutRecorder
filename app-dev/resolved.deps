@@ -11,6 +11,8 @@ sourceSets:
       compile: 'off'
   - //feature/home:
       compile: 'off'
+  - //feature/record:
+      compile: 'off'
   - //feature/widget:
       compile: 'off'
   - //recorder:
