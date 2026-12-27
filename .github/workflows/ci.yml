@@ -40,10 +40,14 @@ jobs:
       - uses: ./.github/actions/setup-lightbuild
 
       - name: Check module references
-        # 画面どうしや、共通のモジュールから画面への参照を防ぐ
+        # 画面どうしや、共通のモジュールから画面への参照と、本体に試作が混ざるのを防ぐ
         run: |
           if grep -nE '//(app|feature|design)/' core/*/lightbuild.yaml feature/*/lightbuild.yaml; then
             echo "::error::core と feature のモジュールから、app、feature、design のモジュールは参照できない"
+            exit 1
+          fi
+          if grep -nE '//(design/|app/catalog)' app/{core,dev,release}/lightbuild.yaml; then
+            echo "::error::本体のモジュールから、カタログのモジュール（design、app/catalog）は参照できない"
             exit 1
           fi
 
