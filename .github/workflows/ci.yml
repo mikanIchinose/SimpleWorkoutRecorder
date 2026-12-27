@@ -50,6 +50,7 @@ jobs:
           lightbuild --plain test app-core:hostTest
           lightbuild --plain test core/components:hostTest
           lightbuild --plain test core/model:hostTest
+          lightbuild --plain test feature/exercise:hostTest
           lightbuild --plain test feature/home:hostTest
           lightbuild --plain test feature/record:hostTest
           lightbuild --plain test feature/today:hostTest
@@ -68,6 +69,7 @@ jobs:
         run: |
           lightbuild --plain build app-core:deviceTest
           lightbuild --plain build core/components:deviceTest
+          lightbuild --plain build feature/exercise:deviceTest
           lightbuild --plain build feature/record:deviceTest
           lightbuild --plain build feature/today:deviceTest
           lightbuild --plain build recorder:deviceTest
@@ -83,6 +85,7 @@ jobs:
           mkdir -p "$work/results"
           cp app-core/build/deviceTest/app-core-deviceTest.apk "$work/"
           cp core/components/build/deviceTest/components-deviceTest.apk "$work/"
+          cp feature/exercise/build/deviceTest/exercise-deviceTest.apk "$work/"
           cp feature/record/build/deviceTest/record-deviceTest.apk "$work/"
           cp feature/today/build/deviceTest/today-deviceTest.apk "$work/"
           cp recorder/build/deviceTest/recorder-deviceTest.apk "$work/"
@@ -95,6 +98,7 @@ jobs:
           }
           run_suite app-core-deviceTest.apk app-core.xml
           run_suite components-deviceTest.apk components.xml
+          run_suite exercise-deviceTest.apk exercise.xml
           run_suite record-deviceTest.apk record.xml
           run_suite today-deviceTest.apk today.xml
           run_suite recorder-deviceTest.apk recorder.xml
@@ -102,7 +106,7 @@ jobs:
           import os, sys, xml.etree.ElementTree as ET
           work = os.environ["RUNNER_TEMP"] + "/apksim/results"
           failed = False
-          for name in ("app-core.xml", "components.xml", "record.xml", "today.xml", "recorder.xml"):
+          for name in ("app-core.xml", "components.xml", "exercise.xml", "record.xml", "today.xml", "recorder.xml"):
               root = ET.parse(f"{work}/{name}").getroot()
               suites = [root] if root.tag == "testsuite" else list(root.findall("testsuite"))
               tests = sum(int(s.attrib.get("tests", 0)) for s in suites)
