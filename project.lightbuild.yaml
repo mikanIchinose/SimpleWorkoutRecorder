@@ -12,6 +12,7 @@ modules:
   - feature/exercise
   - feature/home
   - feature/record
+  - feature/settings
   - feature/today
   - feature/widget
 
