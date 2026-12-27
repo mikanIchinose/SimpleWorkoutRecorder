@@ -27,6 +27,8 @@ android:
   tests:
     test:
       dependencies:
+        module:
+          - //core/testing
         maven:
           - junit:junit:4.13.2
           - org.jetbrains.kotlin:kotlin-test:2.3.20

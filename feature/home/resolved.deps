@@ -201,6 +201,7 @@ sourceSets:
   - //core/components
   - //core/designsystem
   - //core/model
+  - //core/testing
   - //recorder
   - androidx.activity:activity:1.12.0
   - androidx.activity:activity-compose:1.12.0

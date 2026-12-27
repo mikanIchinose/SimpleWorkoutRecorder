@@ -70,7 +70,7 @@ SDK は `compileSdk 37`、`targetSdk 36`、`minSdk 26` を全モジュールで�
 
 ## テストの制約
 
-- molecule を host で動かすと Compose が `android.os.Trace` を呼び、`not mocked` で落ちる。Presenter のテストがある各モジュールの `src/test/java/android/os/Trace.java`(`android/util/Log.java` も)に空のスタブを置くと通る。`Log` のスタブがないと、合成中の例外が `Log.e` の `not mocked` に隠れる。
+- molecule を host で動かすと Compose が `android.os.Trace` を呼び、`not mocked` で落ちる。空のスタブ(`android/util/Log.java` も)を置いた `core/testing` を、Presenter のテストがあるモジュールの `tests` から参照すると通る。`platform: jvm` にすると Lightbuild 0.0.30 のビルドが失敗するので、android のライブラリにしている。`Log` のスタブがないと、合成中の例外が `Log.e` の `not mocked` に隠れる。
 - Room のテストは androidTest に置く。host で動かすための Robolectric は下の理由で使えない。
 - `kotlin-test` と `kotlin-test-junit` を両方書く。片方だけだと `kotlin.test.Test` が解決できない(Room 2.8.5 の構成では自動で入ったが、Room 3 では入らない)。JUnit4 の上で動く。
 - **power-assert は Lightbuild 0.0.30 では使えない(本人の希望だが未採用)。** コンパイラプラグインを指定する設定がない。`optionalFeatures: [power-assert]` はエラー(使えるのは ksp と protobuf だけ)、`kotlin.freeCompilerArgs` はスキーマで拒否、`kotlin-power-assert-compiler-plugin-embeddable` を依存に足してもテストの classpath に入るだけで、生成された Gradle の `plugins` にプラグイン自体が適用されない。`.lightbuild/` は生成物で git の対象外なので、手で直さない。Lightbuild が対応したら足す。

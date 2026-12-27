@@ -48,6 +48,7 @@ flowchart LR
 | `core/components` | 人体の描画と当たり判定 | `BodyMap`、`EntryControls.kt` の部品と表示名 |
 | `core/designsystem` | フォントの証明書、テーマのリソース | `WorkoutTheme`、`Typography`、フォント、配色 |
 | `core/model` | 入力の検証と増減の規則 | 値の型、入力の下書き(`EntryDraft`, `RowEdit`, `ExerciseDraft`) |
+| `core/testing` | なし | host テストで `android.jar` の代わりに使う `android.os.Trace` と `android.util.Log`。`tests` の `test` からだけ参照し、アプリには入れない |
 | `recorder` | スキーマ、版の管理、照合の手順、WorkManager、HTTP、認証、日付の計算、シートの列形式 | `WorkoutRecorder` |
 
 `recorder/lightbuild.yaml` の依存は `androidx.room3:room3-runtime:3.0.3`、`androidx.sqlite:sqlite-framework:2.7.1`、`androidx.work:work-runtime-ktx:2.12.0`、`com.google.android.gms:play-services-auth:22.0.0` を既定の `compile: private` で持つ。`kotlinx-coroutines-core:1.11.0`、`io.arrow-kt:arrow-core:2.3.0`、`kotlinx-datetime:0.8.0` は `compile: public`(Flow、Either、LocalDate が公開面に出るため)。`kspProcessors` に `room3-compiler:3.0.3`。`molecule-runtime:2.2.0` は、Presenter のある `feature/home`、`feature/record`、`feature/today`、`feature/exercise` に書く。版と理由は [tech-stack.md](tech-stack.md) にある。テストは `tests` の `test`(kotlin-test, kotlin-test-junit, junit, coroutines-test)と `androidTest`(kotlin-test, kotlin-test-junit, androidx.test)に置く。
