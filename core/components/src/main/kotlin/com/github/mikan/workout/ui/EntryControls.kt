@@ -41,27 +41,27 @@ import com.github.mikan.workout.recorder.SetLoad
 import com.github.mikan.workout.theme.NumberFont
 import com.github.mikan.workout.theme.workoutColors
 
-internal fun LoadType.label(): String = when (this) {
+fun LoadType.label(): String = when (this) {
   LoadType.Load -> "負荷"
   LoadType.Assist -> "アシスト"
   LoadType.Bodyweight -> "自重"
 }
 
-internal fun SetEntry.label(): String = when (val load = load) {
+fun SetEntry.label(): String = when (val load = load) {
   is SetLoad.Load -> "負荷 ${load.kg.text}kg × ${reps.value}回"
   is SetLoad.Assist -> "アシスト ${load.kg.text}kg × ${reps.value}回"
   SetLoad.Bodyweight -> "自重 ${reps.value}回"
 }
 
 @Composable
-internal fun CloseButton(onClick: () -> Unit) {
+fun CloseButton(onClick: () -> Unit) {
   Surface(onClick, Modifier.size(44.dp), shape = CircleShape, color = MaterialTheme.colorScheme.surfaceContainer) {
     Box(contentAlignment = Alignment.Center) { Icon(Icons.Outlined.Close, "閉じる", Modifier.size(22.dp)) }
   }
 }
 
 @Composable
-internal fun <T> SegmentedSwitch(
+fun <T> SegmentedSwitch(
   options: List<T>,
   selected: T,
   label: (T) -> String,
@@ -96,7 +96,7 @@ internal fun <T> SegmentedSwitch(
 
 /** 中央は直接入力できる。増減は下書きの規則に任せる */
 @Composable
-internal fun NumberStepper(
+fun NumberStepper(
   title: String,
   value: String,
   keyboardType: KeyboardType,
@@ -140,6 +140,6 @@ private fun StepButton(label: String, width: Dp, size: TextUnit, onClick: () -> 
 }
 
 @Composable
-internal fun PendingBadge() {
+fun PendingBadge() {
   Text("未反映", color = MaterialTheme.workoutColors.warn, style = MaterialTheme.typography.labelMedium)
 }

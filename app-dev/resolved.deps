@@ -3,7 +3,11 @@
 sourceSets:
   main:
   - //app-core
+  - //core/components:
+      compile: 'off'
   - //core/designsystem:
+      compile: 'off'
+  - //core/model:
       compile: 'off'
   - //feature/widget:
       compile: 'off'

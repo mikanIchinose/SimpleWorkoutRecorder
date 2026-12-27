@@ -14,13 +14,13 @@
 | バックグラウンド実行 | `androidx.work:work-runtime-ktx:2.12.0` | `recorder` |
 | 認可 | `com.google.android.gms:play-services-auth:22.0.0` | `recorder` |
 | 非同期 | `kotlinx-coroutines-core:1.11.0` | `recorder`(`compile: public`) |
-| UI | compose ui `1.12.1`、material3 `1.4.0`、navigation3 `1.2.0`、lifecycle `2.11.0`、activity-compose `1.13.0`、core-ktx `1.19.1` | `app-core`(ui と material3 は `core/designsystem` と `feature/widget` も) |
+| UI | compose ui `1.12.1`、material3 `1.4.0`、navigation3 `1.2.0`、lifecycle `2.11.0`、activity-compose `1.13.0`、core-ktx `1.19.1` | `app-core`(ui と material3 は `core/components`、`core/designsystem`、`feature/widget` も) |
 | 書体 | `androidx.compose.ui:ui-text-google-fonts:1.12.1` | `core/designsystem` |
 | ウィジェット | `androidx.glance:glance-appwidget:1.2.0` | `feature/widget` |
 | ナビゲーションキーの直列化 | `kotlinx-serialization-core:1.8.1` | `app-core`(直接使うので明示) |
 | HTTP | `HttpURLConnection`、`org.json`(追加なし) | `recorder` |
 | DI | 手書き(追加なし) | `recorder` |
-| 日付と時刻 | `org.jetbrains.kotlinx:kotlinx-datetime:0.8.0` | `recorder`(`compile: public`) |
+| 日付と時刻 | `org.jetbrains.kotlinx:kotlinx-datetime:0.8.0` | `core/model` と `recorder`(どちらも `compile: public`) |
 | テスト | `org.jetbrains.kotlin:kotlin-test:2.3.20` と `kotlin-test-junit:2.3.20`(Kotlin と同じ版)、junit `4.13.2`、coroutines-test `1.11.0`、androidx.test `1.7.0` | 各モジュール |
 
 SDK は `compileSdk 37`、`targetSdk 36`、`minSdk 26` を全モジュールでそろえる。

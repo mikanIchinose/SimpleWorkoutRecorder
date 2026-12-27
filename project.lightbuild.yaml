@@ -7,6 +7,8 @@ modules:
   - app-core
   - recorder
   - core/designsystem
+  - core/model
+  - core/components
   - feature/widget
 
 repositories:

@@ -12,6 +12,8 @@ android:
       release:
         apiLevel: 26
   dependencies:
+    module:
+      - //core/model
     maven:
       - androidx.room3:room3-runtime:3.0.3
       - androidx.sqlite:sqlite-framework:2.7.1
