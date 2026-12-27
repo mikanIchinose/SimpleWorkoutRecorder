@@ -3,7 +3,6 @@
 
   render.py --report report.json     手元で使う
   REPORT='{...}' render.py           CI で使う
-  render.py --failed                 レポートを作れなかったことを知らせる
 
 JSON はリリースノートや PR に仕込まれた指示に従って書かれているかもしれない。形、更新の一覧、
 読んだ URL、使用箇所のパスを手元の事実と突き合わせ、文章はリンクもメンションも効かない文字列にする。
@@ -30,6 +29,8 @@ CONCLUSION = {
     "不明": "影響を判断する材料が足りない。リリースノートを人が読んでからマージする。",
     "高": "このままマージすると壊れるか、振る舞いが変わる。この PR に修正が要る。",
 }
+COMMIT = "https://android.googlesource.com/platform/frameworks/support/+/"
+CL_LIMIT = 30
 SECRET = re.compile(r"sk-ant-|gh[pousr]_[A-Za-z0-9]{8}|github_pat_|-----BEGIN")
 TYPES = {"object": dict, "array": list, "string": str, "integer": int, "boolean": bool}
 
@@ -110,6 +111,20 @@ def usage_line(usage, tracked, sha):
     return f"- {label} {note}"
 
 
+def commit_link(sha):
+    return f"[{code(sha[:10])}]({COMMIT}{sha})"
+
+
+def change_line(change, commits):
+    label = f"{code(change['version'])} " if change.get("version") else ""
+    line = f"- {label}{'（推測）' if change['guess'] else ''}{prose(change['text'])}"
+    named = change.get("cl")
+    if named:
+        found = [c["sha"] for c in commits if len(named) >= 7 and c["sha"].startswith(named)]
+        line += f"（CL {commit_link(found[0])}）" if len(found) == 1 else f"（CL {code(named)} は一覧に無い）"
+    return line
+
+
 def merge(changes, report):
     """報告を更新の一覧に結び付ける。材料が欠けている更新は、報告が何と言っていても「不明」より下げない。"""
     reported = {}
@@ -132,6 +147,8 @@ def merge(changes, report):
             gaps.append("リリースノートを取得できなかった")
         elif not read:
             gaps.append("リリースノートを読んでいない")
+        if update["cls"] and update["cls"]["status"] == "failed":
+            gaps.append("CL を取得できなかった")
         if update["pin"] == "mismatch":
             gaps.append("固定した SHA が、コメントに書かれた版の tag と一致しない。マージの前に出どころを確かめる")
         if not item:
@@ -171,11 +188,8 @@ def render(changes, report):
                 lines.append("")
             lines.append(prose(item["reason"]))
             lines += ["", "**主な変更**", ""]
-            for change in item["changes"]:
-                label = f"{code(change['version'])} " if change.get("version") else ""
-                lines.append(f"- {label}{'（推測）' if change['guess'] else ''}{prose(change['text'])}")
-            if not item["changes"]:
-                lines.append("- 挙げられた変更はない")
+            commits = update["cls"]["commits"] if update["cls"] else []
+            lines += [change_line(change, commits) for change in item["changes"]] or ["- 挙げられた変更はない"]
             lines += ["", "**このアプリでの使用箇所**", ""]
             lines += [usage_line(usage, tracked, sha) for usage in item["usages"]] or ["- 見つからなかった"]
         if update["notes"]:
@@ -183,6 +197,16 @@ def render(changes, report):
             for note in update["notes"]:
                 state = "読んだ" if note["url"] in read else "取得したが読んでいない" if note["file"] else "読めなかった"
                 lines.append(f"- {state}: <{note['url']}>（{prose(note['detail'] or '')}）")
+
+        if update["cls"]:
+            commits = update["cls"]["commits"]
+            lines += ["", f"**CL**: {prose(update['cls']['detail'])}"]
+            if commits:
+                lines += ["", "<details><summary>CL の一覧</summary>", ""]
+                lines += [f"- {commit_link(c['sha'])} {prose(c['subject'])}" for c in commits[:CL_LIMIT]]
+                if len(commits) > CL_LIMIT:
+                    lines.append(f"- ほか {len(commits) - CL_LIMIT} 件")
+                lines += ["", "</details>"]
 
     lines += ["", "### 確認すること", ""]
     lines += [f"- [ ] {prose(check)}" for check in report["checks"]] or ["- 特にない"]
@@ -209,13 +233,6 @@ def render(changes, report):
     return "\n".join(lines) + "\n"
 
 
-def failed():
-    server, repo, run = (os.environ.get(f"GITHUB_{name}", "") for name in ("SERVER_URL", "REPOSITORY", "RUN_ID"))
-    log = f"[実行ログ]({server}/{repo}/actions/runs/{run})" if run else "実行ログ"
-    return (f"{MARKER}failed -->\n## 依存の更新の影響度: 不明\n\n"
-            f"レポートを作れなかった。原因は{log}にある。リリースノートを人が読んでからマージする。\n")
-
-
 def git(*args):
     return subprocess.run(["git", *args], check=True, capture_output=True).stdout.decode("utf-8", "replace")
 
@@ -224,11 +241,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--dir", type=pathlib.Path, default=pathlib.Path("artifacts/dependency-review"))
     parser.add_argument("--report", type=pathlib.Path)
-    parser.add_argument("--failed", action="store_true")
     args = parser.parse_args()
-    if args.failed:
-        print(failed(), end="")
-        return
     raw = args.report.read_text(encoding="utf-8") if args.report else os.environ.get("REPORT", "")
     try:
         if SECRET.search(raw):
@@ -236,6 +249,10 @@ def main():
         report = json.loads(raw)
         validate(report, json.loads((SKILL / "report.schema.json").read_text(encoding="utf-8")))
         changes = json.loads((args.dir / "changes.json").read_text(encoding="utf-8"))
+        for update in changes["updates"]:
+            if update["cls"]:
+                listed = update["cls"].get("list")
+                update["cls"]["commits"] = json.loads((args.dir / listed).read_text(encoding="utf-8")) if listed else []
         text = render(changes, report)
         if len(text) > LIMIT:
             raise Invalid(f"コメントが長すぎる: {len(text)} 文字")

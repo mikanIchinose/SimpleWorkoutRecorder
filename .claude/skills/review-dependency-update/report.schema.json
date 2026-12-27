@@ -32,6 +32,7 @@
               "properties": {
                 "version": { "type": "string", "maxLength": 40, "description": "その変更が入った版" },
                 "text": { "type": "string", "minLength": 1, "maxLength": 400 },
+                "cl": { "type": "string", "maxLength": 40, "description": "根拠にした CL。cls-N.md にある SHA" },
                 "guess": { "type": "boolean", "description": "リリースノートに書かれておらず、推測で書いたなら true" }
               }
             }

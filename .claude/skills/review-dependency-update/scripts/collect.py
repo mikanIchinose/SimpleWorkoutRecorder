@@ -5,7 +5,7 @@
   collect.py --check                                 HEAD の依存がすべて登録済みで、URL が開けるか確かめる
 
 head の内容は git からデータとして読むだけで、作業ツリーに展開も実行もしない。
-読みに行く URL は、この版の release-notes.json にあるものだけ。
+読みに行くのは、この版の release-notes.json にある URL と、AndroidX の CL を持つ git だけ。
 """
 import argparse
 import hashlib
@@ -20,6 +20,9 @@ import unicodedata
 import urllib.error
 import urllib.parse
 import urllib.request
+
+sys.dont_write_bytecode = True
+import changelists
 
 SKILL = pathlib.Path(__file__).resolve().parent.parent
 OUT = "artifacts/dependency-review"
@@ -196,7 +199,7 @@ def download(url):
 
 
 def fetch(url, low=None, high=None):
-    """URL の本文と補足を返す。GitHub の releases は API、blob は raw から読む。"""
+    """URL の本文、補足、元の HTML を返す。GitHub の releases は API、blob は raw から読む。"""
     releases = re.fullmatch(r"https://github\.com/([\w.-]+/[\w.-]+)/releases", url)
     if releases:
         body, _ = download(f"https://api.github.com/repos/{releases[1]}/releases?per_page=100")
@@ -206,14 +209,14 @@ def fetch(url, low=None, high=None):
         detail = f"新しい順に {len(found)} 件の release のうち、範囲内は {len(chosen)} 件"
         if len(found) == 100 and found[-1] in chosen:
             detail += "。これより古い release は取得していない"
-        return clean(text), detail
+        return clean(text), detail, None
     blob = re.fullmatch(r"https://github\.com/([\w.-]+/[\w.-]+)/blob/(.+)", url)
     body, kind = download(f"https://raw.githubusercontent.com/{blob[1]}/{blob[2]}" if blob else url)
-    if kind == "text/html":
-        page = PageText()
-        page.feed(body)
-        body = "".join(page.parts)
-    return clean(body), "ページ全体"
+    if kind != "text/html":
+        return clean(body), "ページ全体", None
+    page = PageText()
+    page.feed(body)
+    return clean("".join(page.parts)), "ページ全体", body
 
 
 def expand(urls, low, high):
@@ -249,6 +252,7 @@ def collect(base, head, out):
             "id": name, "members": [], "from": show(removed), "to": show(added),
             "registered": bool(source), "pin": check_pin(name, added), "definedIn": set(),
             "range": (newest(removed), newest(added)), "urls": source,
+            "versions": [[v for v, _ in versions] for versions in (removed, added)],
         })
         group["members"].append(name)
         group["definedIn"] |= old["files"] | new["files"]
@@ -256,26 +260,41 @@ def collect(base, head, out):
     out.mkdir(parents=True, exist_ok=True)
     for stale in out.glob("*"):
         stale.unlink()
-    updates, cache = [], {}
+    updates, cache, pages, support = [], {}, {}, None
     for group in groups.values():
         low, high = group.pop("range")
+        old, new = group.pop("versions")
+        group["cls"] = None
         group["definedIn"] = sorted(group["definedIn"])
         group["notes"] = []
         for url in expand(group.pop("urls"), low, high):
             if (url, low, high) not in cache:
                 note = {"url": url, "file": None, "detail": None}
                 try:
-                    text, note["detail"] = fetch(url, low, high)
+                    text, note["detail"], page = fetch(url, low, high)
                     if not text:
                         raise ValueError(f"本文が空（{note['detail']}）")
                     if len(text) > MAX_NOTE:
                         text, note["detail"] = text[:MAX_NOTE], f"{note['detail']}。長いので途中まで"
+                    pages[url] = page
                     note["file"] = f"notes-{len(cache) + 1}.md"
                     (out / note["file"]).write_text(text, encoding="utf-8")
                 except (OSError, ValueError, KeyError, TypeError) as error:
                     note["detail"] = f"取得できない: {error}"[:200]
                 cache[(url, low, high)] = note
             group["notes"].append(cache[(url, low, high)])
+            # 追加や削除だけのときは、比べる版がない
+            if url.startswith(changelists.PAGE) and pages.get(url) and old and new:
+                try:
+                    if len(old) > 1 or len(new) > 1:
+                        raise changelists.NoLink("モジュールごとに版が違うので、CL の範囲を決められない")
+                    support = support or changelists.Support()
+                    group["cls"] = changelists.write(support, pages[url], old[0], new[0], out, len(updates) + 1, clean)
+                except changelists.NoLink as error:
+                    group["cls"] = {"status": "none", "file": None, "detail": str(error)}
+                except (OSError, ValueError, subprocess.SubprocessError) as error:
+                    print(getattr(error, "stderr", None) or error, file=sys.stderr)
+                    group["cls"] = {"status": "failed", "file": None, "detail": f"取得できない: {type(error).__name__}"}
         updates.append(group)
 
     transitive = [
@@ -318,7 +337,7 @@ def check():
             targets.setdefault(url, name)
     for url, name in sorted(targets.items()):
         try:
-            text, _ = fetch(url)
+            text, _, _ = fetch(url)
             ok = len(text) > 500
             print(f"{'OK' if ok else 'NG'} {len(text):>8} 文字 {url}")
         except (OSError, ValueError, KeyError, TypeError) as error:
@@ -348,6 +367,8 @@ def main():
             print("  未登録")
         for note in update["notes"]:
             print(f"  {note['file'] or '読めない'} {note['url']} {note['detail']}")
+        if update["cls"]:
+            print(f"  {update['cls']['file'] or '読めない'} {update['cls']['detail']}")
     print(f"{args.out}/changes.json: 更新 {len(result['updates'])} 件、推移的な依存 {len(result['transitive'])} 件")
     return 0
 
