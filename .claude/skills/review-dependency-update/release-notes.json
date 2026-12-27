@@ -91,8 +91,7 @@
     },
     {
       "dependencies": ["kotlin", "org.jetbrains.kotlin:kotlin-test", "org.jetbrains.kotlin:kotlin-test-junit"],
-      "urls": ["https://github.com/JetBrains/kotlin/releases", "https://kotlinlang.org/docs/releases.html"],
-      "source": { "repository": "https://github.com/JetBrains/kotlin", "paths": ["libraries/stdlib", "libraries/kotlin.test"] }
+      "urls": ["https://github.com/JetBrains/kotlin/releases", "https://kotlinlang.org/docs/releases.html"]
     },
     {
       "dependencies": ["io.arrow-kt:arrow-core"],

@@ -26,7 +26,7 @@ python3 $S/scripts/collect.py --base origin/main --head FETCH_HEAD
 
 - `changes.json`: `updates` が調べる更新の一覧。`from` と `to` が版、`members` が一緒に上がる依存、`definedIn` が定義のあるファイル、`notes` がリリースノートの URL と本文のファイル。`file` が null の URL は取得できていない。`registered` が false の依存は URL が未登録。`pin` は GitHub Actions の SHA が書かれた版の tag と合うか。`transitive` は推移的な依存の変化。
 - `notes-N.md`: リリースノートの本文。
-- `updates` の `code`: 版の間のコード。`file` が一覧のファイル、`detail` が集めた範囲。`status` が `none` なら比べる版を決められず、`failed` なら取得に失敗している。`code` が null なら、コードの場所が未登録。テストや文書の差分は除いてある。
+- `updates` の `code`: 版の間のコード。`file` が一覧のファイル、`detail` が集めた範囲。`status` が `none` なら比べる版を決められず、`failed` なら取得に失敗している。`code` が null なら、コードは集めていないので、リリースノートだけで調べる。テストや文書の差分は除いてある。
   - `cls-N.md`: AndroidX の CL。先頭に件名の一覧、続けてメッセージがある。差分は CL ごとに `cls-N-<SHA>.diff` にある。
   - `code-N.md`: GitHub にあるもの。差分のあるファイル、差分を集めていないファイル、commit の件名とメッセージの順に並ぶ。差分は commit ごとではなく、2 つの版の間でまとめたものが、変わったファイルごとに `code-N-<番号>-<ファイル名>.diff` にある。
 - `patch.diff`: PR の差分。`resolved.deps` は除いてある。
@@ -50,7 +50,7 @@ python3 $S/scripts/collect.py --base origin/main --head FETCH_HEAD
    - 差分が少なければすべて開く。多ければ、このアプリが使うクラスや関数、設定の名前で `code-N-*.diff` を Grep して絞る。`.api` のファイルがあれば、その差分に公開 API の変化が出る。
    - 差分がなぜ入ったかは、commit の件名とメッセージから探す。旧版にも入っている変更が一覧に混ざることがあるので、本当に変わったかは差分で決める。
    - GitHub Actions は `action.yml` の入力、既定値、`runs`、必要な権限の変化と、鍵や外部への通信を扱う部分を先に見る。実際に動くのは `dist/` にまとめられたコードで、差分を集めていない。`src/` を読んでも `dist/` が同じ内容だとは言えないので、`dist/` が変わっていれば `unknowns` に書く。
-   - `detail` に「だけを見て」とあれば、そのパスの外は調べていない。Kotlin はコンパイラの変更が入っていないので、リリースノートで見る。
+   - `detail` に「だけを見て」とあれば、そのパスの外は調べていない。
 
    どちらも、メッセージだけで判断したものや、量が多くて見ていない差分があれば、`unknowns` に書く。
 4. このアプリでの使用箇所を探す。モジュールの場所は決まっていないので、`**/lightbuild.yaml` で探す。import、API の名前、設定の値で Grep し、該当する行を開いて確かめる。GitHub Actions は `.github/` で、渡している `with` とその権限を見る。
@@ -92,7 +92,7 @@ PR へのコメントは、頼まれたときだけする。
 
 依存を足したときや、レポートに「未登録」と出たときは、[release-notes.json](release-notes.json) に足す。URL は推測で書かず、開いて確かめる。`{major}` と書いた部分には、更新で通る major の番号が入る。
 
-GitHub で公開されている依存には `source` も書く。`repository` は URL、`paths` はこのアプリが使う成果物のあるディレクトリで、1 つのリポジトリに複数の成果物があるときに書く。省くとリポジトリ全体を見る。AndroidX はリリースノートから CL の場所が分かるので要らない。
+GitHub で公開されている依存には `source` も書く。`repository` は URL、`paths` はこのアプリが使う成果物のあるディレクトリで、1 つのリポジトリに複数の成果物があるときに書く。省くとリポジトリ全体を見る。AndroidX はリリースノートから CL の場所が分かるので要らない。Kotlin 本体は変更が多すぎるので、`source` を書かず、リリースノートだけを見る。
 
 ```bash
 python3 $S/scripts/collect.py --check
