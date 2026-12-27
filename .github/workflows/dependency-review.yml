@@ -111,11 +111,16 @@ jobs:
             exit 1
           fi
 
-          # rebase しただけの PR を調べ直さない。手動で起動したときは必ず調べる
+          # rebase しただけの PR を調べ直さない。手動で起動したときは必ず調べる。
+          # 前のレポートに取得できなかった材料があれば、足りないものが変わったときだけ調べ直す
           if [ "$GITHUB_EVENT_NAME" = workflow_run ]; then
             done=$(gh api --paginate "repos/$REPO/issues/$PR/comments" |
-              jq -s --arg marker "<!-- dependency-review key=$(jq -r .key "$changes") -->" '
-                [.[][] | select(.user.login == "github-actions[bot]" and (.body | startswith($marker)))] | length')
+              jq -s --slurpfile changes "$changes" '
+                $changes[0] as {$key, $missing}
+                | "<!-- dependency-review key=\($key)" as $marker
+                | [.[][] | select(.user.login == "github-actions[bot]")
+                  | select(.body | startswith("\($marker) -->") or startswith("\($marker) missing=\($missing) -->"))]
+                | length')
             if [ "$done" -gt 0 ]; then
               echo "::notice::同じ更新のレポートが #$PR にある"
               exit 0

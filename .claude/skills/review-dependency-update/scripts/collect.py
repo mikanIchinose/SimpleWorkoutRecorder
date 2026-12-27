@@ -231,6 +231,10 @@ def expand(urls, low, high):
     return result
 
 
+def digest(value):
+    return hashlib.sha256(json.dumps(value, sort_keys=True).encode()).hexdigest()
+
+
 def collect(base, head, out):
     base = git("merge-base", base, head).strip()
     head = git("rev-parse", f"{head}^{{commit}}").strip()
@@ -317,7 +321,13 @@ def collect(base, head, out):
     }
     # 同じ更新のレポートを作り直さないための鍵。rebase しただけでは変わらない
     same = [[u["id"], u["members"], u["from"], u["to"]] for u in updates] + [transitive, result["otherFiles"]]
-    result["key"] = hashlib.sha256(json.dumps(same, sort_keys=True).encode()).hexdigest()
+    result["key"] = digest(same)
+    # 取得できなかったもの。次に集めたときに変わっていれば、同じ更新でも調べ直す。
+    # 未登録や、もともと CL の範囲が無いものは、集め直しても変わらないので入れない
+    missing = [[u["id"], note["url"]] for u in updates for note in u["notes"] if not note["file"]]
+    missing += [[u["id"], "cls"] for u in updates if u["cls"] and u["cls"]["status"] == "failed"]
+    missing += [[u["id"], "pin"] for u in updates if u["pin"] == "unchecked"]
+    result["missing"] = digest(missing) if missing else None
     (out / "changes.json").write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return result
 

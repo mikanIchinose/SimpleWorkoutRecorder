@@ -167,7 +167,7 @@ def render(changes, report):
     overall = max((impact for _, _, impact, _, _ in merged), key=LEVELS.index)
 
     lines = [
-        f"{MARKER}key={changes['key']} -->",
+        f"{MARKER}key={changes['key']}{' missing=' + changes['missing'] if changes['missing'] else ''} -->",
         f"## 依存の更新の影響度: {overall}",
         "", CONCLUSION[overall],
         "", prose(report["summary"]),
