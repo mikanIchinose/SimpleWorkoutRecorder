@@ -19,7 +19,7 @@ android:
       # 書かないと 1.8.1 になり、本体に入る 1.10.0 と違う版の inline のコードが埋め込まれる
       - androidx.compose.foundation:foundation:1.10.0
       - androidx.compose.ui:ui:1.12.1
-      - androidx.compose.material3:material3:1.4.0
+      - androidx.compose.material3:material3:1.5.0
       - androidx.compose.material:material-icons-extended:1.7.8
   tests:
     test:
