@@ -22,9 +22,9 @@ defaults:
     shell: bash
 
 env:
-  # dotfiles-token-provider の bot。renovate.json5 の gitIgnoredAuthors と同じ値にする
-  BOT_NAME: dotfiles-token-provider[bot]
-  BOT_EMAIL: 286927679+dotfiles-token-provider[bot]@users.noreply.github.com
+  # mikan-token-provider の bot。renovate.json5 の gitIgnoredAuthors と同じ値にする
+  BOT_NAME: mikan-token-provider[bot]
+  BOT_EMAIL: 286927679+mikan-token-provider[bot]@users.noreply.github.com
 
 jobs:
   commit:

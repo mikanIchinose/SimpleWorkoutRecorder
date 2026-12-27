@@ -9,7 +9,7 @@
   automerge: false,
   // Renovate は resolved.deps を更新できないので、commit-resolved-deps.yml が PR に commit を足す。
   // その commit を無視させないと、Renovate は PR を人が変更したものとみなし、rebase をやめる。
-  gitIgnoredAuthors: ['286927679+dotfiles-token-provider[bot]@users.noreply.github.com'],
+  gitIgnoredAuthors: ['286927679+mikan-token-provider[bot]@users.noreply.github.com'],
   customManagers: [
     {
       customType: 'regex',
