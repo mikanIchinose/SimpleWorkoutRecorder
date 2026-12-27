@@ -13,6 +13,8 @@ sourceSets:
       compile: 'off'
   - //feature/record:
       compile: 'off'
+  - //feature/today:
+      compile: 'off'
   - //feature/widget:
       compile: 'off'
   - //recorder:

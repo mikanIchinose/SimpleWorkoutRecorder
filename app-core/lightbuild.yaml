@@ -19,6 +19,7 @@ android:
       - //core/components
       - //feature/home
       - //feature/record
+      - //feature/today
       - //feature/widget
     maven:
       - org.jetbrains.kotlinx:kotlinx-serialization-core:1.8.1
