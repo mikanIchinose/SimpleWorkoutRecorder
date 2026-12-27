@@ -11,6 +11,10 @@ flowchart LR
     UI["ui Compose"] --> VM["ViewModel + Presenter"]
   end
   VM --> F["WorkoutRecorder 公開面"]
+  UI --> W["feature/widget Glance"]
+  UI --> DS["core/designsystem 色、書体、テーマ"]
+  W --> DS
+  W --> F
   subgraph recorder["recorder type library"]
     F --> DB[("db Room")]
     F --> WM["sheet SyncWorker"]
@@ -20,9 +24,11 @@ flowchart LR
     GW --> AU["sheet GoogleAuth"]
   end
 ```
-依存は `app-release`(と `app-dev`)`→ app-core → recorder` の一方向だけ。テンプレートの `app-core` は画面のモジュールとして残し、その空の `backup_rules.xml`、`data_extraction_rules.xml` は削除する。`app-release` と `app-dev` のマニフェストは `allowBackup="true"` のままで、自動バックアップの対象は既定の全部とする(NFR-10)。
+依存は `app-release`(と `app-dev`)`→ app-core → feature/widget → core/designsystem、recorder` の一方向だけ。`app-core` は `core/designsystem` と `recorder` も直接使う。テンプレートの `app-core` は画面のモジュールとして残し、その空の `backup_rules.xml`、`data_extraction_rules.xml` は削除する。`app-release` と `app-dev` のマニフェストは `allowBackup="true"` のままで、自動バックアップの対象は既定の全部とする(NFR-10)。
 
-`recorder` の公開側は `WorkoutRecorder.kt`、`Model.kt`、`EntryDraft.kt`、`RowEdit.kt`、`ExerciseDraft.kt`。internal 側は `WallClock.kt`、`db/WorkoutDatabase.kt`、`sheet/`(`SheetPlan.kt`, `Reconciler.kt`, `SheetGateway.kt`, `GoogleSheets.kt`, `GoogleAuth.kt`, `SyncWorker.kt`)。`app-core` は `MainActivity.kt`、`Navigation.kt`、`NavigationKeys.kt`、`theme/`、`ui/home`(BodyMap, SyncChip, 種目ボトムシート)、`ui/record`、`ui/today`、`ui/exercise`、`ui/settings`(`SettingsScreen.kt`, `Licenses.kt`)。
+`recorder` の公開側は `WorkoutRecorder.kt`、`Model.kt`、`EntryDraft.kt`、`RowEdit.kt`、`ExerciseDraft.kt`。internal 側は `WallClock.kt`、`db/WorkoutDatabase.kt`、`sheet/`(`SheetPlan.kt`, `Reconciler.kt`, `SheetGateway.kt`, `GoogleSheets.kt`, `GoogleAuth.kt`, `SyncWorker.kt`)。`app-core` は `MainActivity.kt`、`Navigation.kt`、`NavigationKeys.kt`、`ui/home`(BodyMap, SyncChip, 種目ボトムシート)、`ui/record`、`ui/today`、`ui/exercise`、`ui/settings`(`SettingsScreen.kt`, `Licenses.kt`)。`feature/widget` は `WorkoutWidget.kt`、`WidgetContent.kt`、`CalendarBitmap.kt` と receiver の宣言、`core/designsystem` は `theme/`(`Color.kt`, `Type.kt`, `Theme.kt`)とテーマのリソース。
+
+ウィジェットの receiver の完全な名前 `com.github.mikan.workout.widget.WorkoutWidgetReceiver` は変えない。変えると、置いてあるウィジェットがホーム画面から消える。`feature/widget` は `MainActivity` を参照できないので名前で指し、`app-core` の `MainActivityNameTest` で一致を確かめる。
 
 `// ponytail: ライセンスは手書きの静的リストで、名前とライセンス名だけ。oss-licenses-plugin は Gradle 用で Lightbuild に使えない。公開配布するなら全文を載せる`
 
@@ -30,11 +36,13 @@ flowchart LR
 |---|---|---|
 | `app-release`、`app-dev` | マニフェストの組み立て、パッケージング。`app-dev` は debug 用で、パッケージ名が `.debug` で終わる | なし(最終成果物) |
 | `app-core` | 画面構成、人体の当たり判定、ナビゲーション | `MainActivity` |
+| `feature/widget` | Glance、カレンダーの描画、receiver の宣言 | `updateWorkoutWidgets`、`MAIN_ACTIVITY` |
+| `core/designsystem` | フォントの証明書、テーマのリソース | `WorkoutTheme`、`Typography`、フォント、配色 |
 | `recorder` | スキーマ、版の管理、照合の手順、WorkManager、HTTP、認証、日付の計算、シートの列形式 | `WorkoutRecorder`、値の型、入力の下書き(`EntryDraft`, `RowEdit`, `ExerciseDraft`) |
 
 `recorder/lightbuild.yaml` の依存は `androidx.room3:room3-runtime:3.0.3`、`androidx.sqlite:sqlite-framework:2.7.1`、`androidx.work:work-runtime-ktx:2.12.0`、`com.google.android.gms:play-services-auth:22.0.0` を既定の `compile: private` で持つ。`kotlinx-coroutines-core:1.11.0`、`io.arrow-kt:arrow-core:2.3.0`、`kotlinx-datetime:0.8.0` は `compile: public`(Flow、Either、LocalDate が公開面に出るため)。`kspProcessors` に `room3-compiler:3.0.3`。`app-core` の依存に `//recorder` と `molecule-runtime:2.2.0` を足す。版と理由は [tech-stack.md](tech-stack.md) にある。テストは `tests` の `test`(kotlin-test, kotlin-test-junit, junit, coroutines-test)と `androidTest`(kotlin-test, kotlin-test-junit, androidx.test)に置く。
 
-**なぜ3つか。** Lightbuild の `type: application` はソースを持たず `tests` も持てない(SKILL.md §3 で確認)ので、画面は library に置く。Kotlin の `internal` はモジュール単位なので、画面と同じモジュールに置くと DAO を呼べてしまう(importable internals)。この2つで3モジュールになる。
+**なぜ分けるか。** Lightbuild の `type: application` はソースを持たず `tests` も持てない(SKILL.md §3 で確認)ので、画面は library に置く。Kotlin の `internal` はモジュール単位なので、画面と同じモジュールに置くと DAO を呼べてしまう(importable internals)。この2つで、組み立て、画面、`recorder` に分かれる。`core/designsystem` は、本体、ウィジェット、これから作るデザインのカタログアプリが同じ色と書体を使うために分ける。`feature/widget` は、`app-core` に依存せずに置けるので分ける。`core/` には複数のモジュールが使うもの、`feature/` には画面やウィジェットを1つずつ置く。
 
 ## 層とデータの流れ
 
