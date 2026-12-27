@@ -287,7 +287,7 @@ sourceSets:
       compile: 'off'
   - androidx.work:work-runtime-ktx:2.12.0:
       compile: 'off'
-  - app.cash.molecule:molecule-runtime-android:2.2.0:
+  - app.cash.molecule:molecule-runtime-android:2.3.0:
       compile: 'off'
   - com.google.android.gms:play-services-auth:22.0.0:
       compile: 'off'
@@ -1203,13 +1203,13 @@ dependencies:
   - androidx.compose.ui:ui-text:1.12.1
   - androidx.compose.ui:ui-unit:1.12.1
   - androidx.compose.ui:ui-util:1.12.1
-  - androidx.core:core-ktx:1.17.0
+  - androidx.core:core-ktx:1.18.0
   - androidx.test:monitor:1.8.0
   - androidx.test.espresso:espresso-core:3.7.0
   - androidx.test.espresso:espresso-idling-resource:3.7.0
   - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
-  - org.jetbrains.kotlinx:kotlinx-coroutines-core:1.10.2
-  - org.jetbrains.kotlinx:kotlinx-coroutines-test:1.10.2
+  - org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0
+  - org.jetbrains.kotlinx:kotlinx-coroutines-test:1.11.0
 - id: androidx.compose.ui:ui-test-junit4:1.12.1
   requestedVersion: 1.12.1
   resolvedVersion: 1.12.1
@@ -1255,8 +1255,8 @@ dependencies:
   - androidx.test.ext:junit:1.3.0
   - junit:junit:4.13.2
   - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
-  - org.jetbrains.kotlinx:kotlinx-coroutines-core:1.10.2
-  - org.jetbrains.kotlinx:kotlinx-coroutines-test:1.10.2
+  - org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0
+  - org.jetbrains.kotlinx:kotlinx-coroutines-test:1.11.0
 - id: androidx.compose.ui:ui-test-manifest:1.12.1
   requestedVersion: 1.12.1
   resolvedVersion: 1.12.1
@@ -3357,42 +3357,42 @@ dependencies:
   transitiveDependencies:
   - androidx.work:work-runtime:2.12.0
   - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
-- id: app.cash.molecule:molecule-runtime:2.2.0
-  requestedVersion: 2.2.0
-  resolvedVersion: 2.2.0
+- id: app.cash.molecule:molecule-runtime:2.3.0
+  requestedVersion: 2.3.0
+  resolvedVersion: 2.3.0
   artifacts:
     module:
-      url: https://repo1.maven.org/maven2/app/cash/molecule/molecule-runtime/2.2.0/molecule-runtime-2.2.0.module
-      sha256: 2b59ad22eedf9ea82f49c3dae06448f84b1884a5b628c9ebf5422ddcf186da24
-      cachePath: app/cash/molecule/molecule-runtime/2.2.0/molecule-runtime-2.2.0.module
+      url: https://repo1.maven.org/maven2/app/cash/molecule/molecule-runtime/2.3.0/molecule-runtime-2.3.0.module
+      sha256: 4ec5f0f930dc06a015ed889491b47e462ef74815979eb193c7953c6854b07a90
+      cachePath: app/cash/molecule/molecule-runtime/2.3.0/molecule-runtime-2.3.0.module
     pom:
-      url: https://repo1.maven.org/maven2/app/cash/molecule/molecule-runtime/2.2.0/molecule-runtime-2.2.0.pom
-      sha256: 0b6f1ceac8da4c83bb6ba78b202ea1322faa500141e54b70eb30b2001e03244b
-      cachePath: app/cash/molecule/molecule-runtime/2.2.0/molecule-runtime-2.2.0.pom
+      url: https://repo1.maven.org/maven2/app/cash/molecule/molecule-runtime/2.3.0/molecule-runtime-2.3.0.pom
+      sha256: 2d223c7cd465f3385a0db0ab1ab07edd40a259da48b86098e076b876abfb3040
+      cachePath: app/cash/molecule/molecule-runtime/2.3.0/molecule-runtime-2.3.0.pom
   transitiveDependencies:
-  - app.cash.molecule:molecule-runtime-android:2.2.0
-- id: app.cash.molecule:molecule-runtime-android:2.2.0
-  requestedVersion: 2.2.0
-  resolvedVersion: 2.2.0
+  - app.cash.molecule:molecule-runtime-android:2.3.0
+- id: app.cash.molecule:molecule-runtime-android:2.3.0
+  requestedVersion: 2.3.0
+  resolvedVersion: 2.3.0
   artifacts:
     aar:
-      url: https://repo1.maven.org/maven2/app/cash/molecule/molecule-runtime-android/2.2.0/molecule-runtime-android-2.2.0.aar
-      sha256: 4feb9da44b60aecc2f1ec78204d43dbf0554a2c850b0ffad51a43d90171b77ac
-      cachePath: app/cash/molecule/molecule-runtime-android/2.2.0/molecule-runtime-android-2.2.0.aar
-      extracted: app/cash/molecule/molecule-runtime-android/2.2.0/molecule-runtime-android-2.2.0-exploded
+      url: https://repo1.maven.org/maven2/app/cash/molecule/molecule-runtime-android/2.3.0/molecule-runtime-android-2.3.0.aar
+      sha256: c088ec2a7466507a4c75633363c722fe553ec60ee41fa6e063ac7580a591ce17
+      cachePath: app/cash/molecule/molecule-runtime-android/2.3.0/molecule-runtime-android-2.3.0.aar
+      extracted: app/cash/molecule/molecule-runtime-android/2.3.0/molecule-runtime-android-2.3.0-exploded
     module:
-      url: https://repo1.maven.org/maven2/app/cash/molecule/molecule-runtime-android/2.2.0/molecule-runtime-android-2.2.0.module
-      sha256: 41e1064d2ca8a573ce2beecdfa85e3099108638838225627c0613231e9a3d189
-      cachePath: app/cash/molecule/molecule-runtime-android/2.2.0/molecule-runtime-android-2.2.0.module
+      url: https://repo1.maven.org/maven2/app/cash/molecule/molecule-runtime-android/2.3.0/molecule-runtime-android-2.3.0.module
+      sha256: 86afa34e3d804fa1f8560dc57173eea84abab13f0aa870ba83ad46642b0f34a4
+      cachePath: app/cash/molecule/molecule-runtime-android/2.3.0/molecule-runtime-android-2.3.0.module
     pom:
-      url: https://repo1.maven.org/maven2/app/cash/molecule/molecule-runtime-android/2.2.0/molecule-runtime-android-2.2.0.pom
-      sha256: 618f7b73131fe5103c0f7922fd5c30640e8476db63e3daf7d36e6f845505fc5a
-      cachePath: app/cash/molecule/molecule-runtime-android/2.2.0/molecule-runtime-android-2.2.0.pom
+      url: https://repo1.maven.org/maven2/app/cash/molecule/molecule-runtime-android/2.3.0/molecule-runtime-android-2.3.0.pom
+      sha256: 217257b946710cfbaa96d3de586ada7accfa58044101f6bcc557e3d79e0dc3b6
+      cachePath: app/cash/molecule/molecule-runtime-android/2.3.0/molecule-runtime-android-2.3.0.pom
   transitiveDependencies:
   - androidx.compose.runtime:runtime:1.12.1
-  - androidx.core:core-ktx:1.17.0
+  - androidx.core:core-ktx:1.18.0
   - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
-  - org.jetbrains.kotlinx:kotlinx-coroutines-core:1.10.2
+  - org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0
 - id: com.google.android.gms:play-services-auth:22.0.0
   requestedVersion: 22.0.0
   resolvedVersion: 22.0.0

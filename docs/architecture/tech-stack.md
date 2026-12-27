@@ -9,7 +9,7 @@
 | 用途 | 採用 | 置き場所 |
 |---|---|---|
 | 関数型の失敗表現 | `io.arrow-kt:arrow-core:2.3.0` | `core/recorder`(`compile: public`) |
-| 画面の状態の組み立て | `app.cash.molecule:molecule-runtime:2.2.0` | `feature/home`、`feature/record`、`feature/today`、`feature/exercise` |
+| 画面の状態の組み立て | `app.cash.molecule:molecule-runtime:2.3.0` | `feature/home`、`feature/record`、`feature/today`、`feature/exercise` |
 | 永続化 | `androidx.room3:room3-runtime:3.0.3`、`androidx.sqlite:sqlite-framework:2.7.1`、KSP に `room3-compiler:3.0.3` | `core/recorder` |
 | バックグラウンド実行 | `androidx.work:work-runtime-ktx:2.12.0` | `core/recorder` |
 | 認可 | `com.google.android.gms:play-services-auth:22.0.0` | `core/recorder` |
