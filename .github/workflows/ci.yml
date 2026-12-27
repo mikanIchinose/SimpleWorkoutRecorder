@@ -39,6 +39,14 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: ./.github/actions/setup-lightbuild
 
+      - name: Check module references
+        # 画面どうしや、共通のモジュールから画面への参照を防ぐ
+        run: |
+          if grep -nE '//(app|feature|design)[-/]' core/*/lightbuild.yaml feature/*/lightbuild.yaml; then
+            echo "::error::core と feature のモジュールから、app、feature、design のモジュールは参照できない"
+            exit 1
+          fi
+
       - name: Build debug and release APKs
         # release は R8 を通すので、依存の更新で keep ルールが壊れたらここで落ちる
         run: |
