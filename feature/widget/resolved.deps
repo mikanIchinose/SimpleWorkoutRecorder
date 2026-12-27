@@ -3,6 +3,7 @@
 sourceSets:
   main:
   - //core/designsystem
+  - //core/model
   - //recorder
   - androidx.activity:activity:1.8.2
   - androidx.activity:activity-compose:1.8.2
@@ -181,6 +182,7 @@ sourceSets:
   - org.jspecify:jspecify:1.0.0
   test:
   - //core/designsystem
+  - //core/model
   - //recorder
   - androidx.activity:activity:1.8.2
   - androidx.activity:activity-compose:1.8.2

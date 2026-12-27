@@ -5,6 +5,8 @@ sourceSets:
   - //app-core
   - //core/designsystem:
       compile: 'off'
+  - //core/model:
+      compile: 'off'
   - //feature/widget:
       compile: 'off'
   - //recorder:

@@ -3,6 +3,7 @@
 sourceSets:
   main:
   - //core/designsystem
+  - //core/model
   - //feature/widget
   - //recorder
   - androidx.activity:activity:1.13.1
@@ -225,6 +226,7 @@ sourceSets:
   - org.jspecify:jspecify:1.0.0
   test:
   - //core/designsystem
+  - //core/model
   - //feature/widget
   - //recorder
   - androidx.activity:activity:1.13.1
@@ -452,6 +454,7 @@ sourceSets:
   - org.jspecify:jspecify:1.0.0
   androidTest:
   - //core/designsystem
+  - //core/model
   - //feature/widget
   - //recorder
   - androidx.activity:activity:1.13.1
