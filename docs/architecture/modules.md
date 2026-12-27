@@ -22,6 +22,10 @@ flowchart LR
   W --> M
   W --> F
   F --> M
+  CAT["app/catalog type application ソースなし"] --> CON["design/concepts デザインの試作"]
+  CON --> C
+  CON --> DS
+  CON --> M
   subgraph recorder["core/recorder type library"]
     F --> DB[("db Room")]
     F --> WM["sheet SyncWorker"]
@@ -31,7 +35,7 @@ flowchart LR
     GW --> AU["sheet GoogleAuth"]
   end
 ```
-依存は `app/release`(と `app/dev`)`→ app/core → feature/* → core/components → core/designsystem、core/model` と、`feature/* → core/recorder → core/model` の一方向だけ。`app/core` は `core/designsystem`、`core/model`、`core/recorder` も直接使い、`feature/*` は `core/designsystem` と、必要なら `core/model` も直接使う。`feature/widget` は `core/components` を使わない。`feature/*` どうしは参照しない。`core/*` と `feature/*` から `app/*` や `feature/*` を参照すると、CI の `Build and unit test` が失敗する。`core/components` は `core/recorder` を参照しない。モジュールへの依存は `compile: public` にしない。`core/model` の型を使うモジュールは、`core/recorder` を通さず `core/model` に直接依存する。`app/core` は起動と画面遷移のモジュールで、テンプレートにあった空の `backup_rules.xml`、`data_extraction_rules.xml` は削除する。`app/release` と `app/dev` のマニフェストは `allowBackup="true"` のままで、自動バックアップの対象は既定の全部とする(NFR-10)。
+依存は `app/release`(と `app/dev`)`→ app/core → feature/* → core/components → core/designsystem、core/model` と、`feature/* → core/recorder → core/model` の一方向だけ。`app/core` は `core/designsystem`、`core/model`、`core/recorder` も直接使い、`feature/*` は `core/designsystem` と、必要なら `core/model` も直接使う。`feature/widget` は `core/components` を使わない。`feature/*` どうしは参照しない。`core/*` と `feature/*` から `app/*` や `feature/*` を参照すると、CI の `Build and unit test` が失敗する。`core/components` は `core/recorder` を参照しない。カタログアプリは `app/catalog → design/concepts → core/components、core/designsystem、core/model` で、`app/core`、`feature/*`、`core/recorder` を参照しない。参照すると本体の画面や `INTERNET` の権限が入り、`scripts/catalog.sh` の検査が失敗する。逆に本体の `app/*` から `design/concepts` を参照しても、CI の `Build and unit test` が失敗する。モジュールへの依存は `compile: public` にしない。`core/model` の型を使うモジュールは、`core/recorder` を通さず `core/model` に直接依存する。`app/core` は起動と画面遷移のモジュールで、テンプレートにあった空の `backup_rules.xml`、`data_extraction_rules.xml` は削除する。`app/release` と `app/dev` のマニフェストは `allowBackup="true"` のままで、自動バックアップの対象は既定の全部とする(NFR-10)。
 
 `core/recorder` の公開側は `WorkoutRecorder.kt`。internal 側は `WallClock.kt`、`db/WorkoutDatabase.kt`、`sheet/`(`SheetPlan.kt`, `Reconciler.kt`, `SheetGateway.kt`, `GoogleSheets.kt`, `GoogleAuth.kt`, `SyncWorker.kt`)。`app/core` は `MainActivity.kt`、`Navigation.kt`、`NavigationKeys.kt` と、アイコンなどのリソース。画面は `feature/home`(SyncChip, 種目ボトムシート)、`feature/record`、`feature/today`、`feature/exercise`、`feature/settings`(`SettingsScreen.kt`, `Licenses.kt`)に、ViewModel と一緒に置く。`feature/widget` は `WorkoutWidget.kt`、`WidgetContent.kt`、`CalendarBitmap.kt` と receiver の宣言、`core/designsystem` は `theme/`(`Color.kt`, `Type.kt`, `Theme.kt`)とテーマのリソース。`core/components` は `ui/EntryControls.kt` と `ui/home/BodyMap.kt`、`core/model` は `Model.kt`、`EntryDraft.kt`、`RowEdit.kt`、`ExerciseDraft.kt`。どちらも移す前のパッケージ名のままで、`core/model` の型は `com.github.mikan.workout.recorder` にある。
 
@@ -49,11 +53,13 @@ flowchart LR
 | `core/designsystem` | フォントの証明書、テーマのリソース | `WorkoutTheme`、`Typography`、フォント、配色 |
 | `core/model` | 入力の検証と増減の規則 | 値の型、入力の下書き(`EntryDraft`, `RowEdit`, `ExerciseDraft`) |
 | `core/testing` | なし | host テストで `android.jar` の代わりに使う `android.os.Trace` と `android.util.Log`。`tests` の `test` からだけ参照し、アプリには入れない |
+| `app/catalog` | カタログアプリのパッケージング。パッケージ名は `com.github.mikan.workout.catalog` で、本体と並べて入れられる | なし(最終成果物) |
+| `design/concepts` | 試作の一覧と中身、カタログ専用のアイコン | なし(起動画面 `CatalogActivity` だけ) |
 | `core/recorder` | スキーマ、版の管理、照合の手順、WorkManager、HTTP、認証、日付の計算、シートの列形式 | `WorkoutRecorder` |
 
 `core/recorder/lightbuild.yaml` の依存は `androidx.room3:room3-runtime:3.0.3`、`androidx.sqlite:sqlite-framework:2.7.1`、`androidx.work:work-runtime-ktx:2.12.0`、`com.google.android.gms:play-services-auth:22.0.0` を既定の `compile: private` で持つ。`kotlinx-coroutines-core:1.11.0`、`io.arrow-kt:arrow-core:2.3.0`、`kotlinx-datetime:0.8.0` は `compile: public`(Flow、Either、LocalDate が公開面に出るため)。`kspProcessors` に `room3-compiler:3.0.3`。`molecule-runtime:2.2.0` は、Presenter のある `feature/home`、`feature/record`、`feature/today`、`feature/exercise` に書く。版と理由は [tech-stack.md](tech-stack.md) にある。テストは `tests` の `test`(kotlin-test, kotlin-test-junit, junit, coroutines-test)と `androidTest`(kotlin-test, kotlin-test-junit, androidx.test)に置く。
 
-**なぜ分けるか。** Lightbuild の `type: application` はソースを持たず `tests` も持てない(SKILL.md §3 で確認)ので、画面は library に置く。Kotlin の `internal` はモジュール単位なので、画面と同じモジュールに置くと DAO を呼べてしまう(importable internals)。この2つで、組み立て、画面、`core/recorder` に分かれる。`core/designsystem` は、本体、ウィジェット、これから作るデザインのカタログアプリが同じ色と書体を使うために分ける。`core/components` と `core/model` は、部品を使うだけで DB や通信まで付いてくるのを防ぐために分ける。画面とウィジェットは、互いに参照できないよう1つずつ分ける。画面をまたぐ移動は `app/core` だけが知り、各画面は `onOpenRecord` のような関数を受け取る。`app/` には起動と組み立て、`core/` には複数のモジュールが使うもの、`feature/` には画面やウィジェットを1つずつ置く。APK の名前にはモジュールのパスの末尾だけが使われる(`app/release` なら `release-release.apk`)ので、末尾の名前は重ねない。
+**なぜ分けるか。** Lightbuild の `type: application` はソースを持たず `tests` も持てない(SKILL.md §3 で確認)ので、画面は library に置く。Kotlin の `internal` はモジュール単位なので、画面と同じモジュールに置くと DAO を呼べてしまう(importable internals)。この2つで、組み立て、画面、`core/recorder` に分かれる。`core/designsystem` は、本体、ウィジェット、デザインのカタログアプリが同じ色と書体を使うために分ける。`core/components` と `core/model` は、部品を使うだけで DB や通信まで付いてくるのを防ぐために分ける。画面とウィジェットは、互いに参照できないよう1つずつ分ける。画面をまたぐ移動は `app/core` だけが知り、各画面は `onOpenRecord` のような関数を受け取る。`app/` には起動と組み立て、`core/` には複数のモジュールが使うもの、`feature/` には画面やウィジェットを1つずつ、`design/` には本体に入れないデザインの試作を置く。APK の名前にはモジュールのパスの末尾だけが使われる(`app/release` なら `release-release.apk`)ので、末尾の名前は重ねない。
 
 ## 層とデータの流れ
 
