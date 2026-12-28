@@ -55,39 +55,42 @@ sourceSets:
   - com.google.android.gms:play-services-basement:18.9.0
   - com.google.android.gms:play-services-fido:20.0.1
   - com.google.android.gms:play-services-tasks:18.2.0
-  - com.google.code.findbugs:jsr305:3.0.2:
+  - com.google.errorprone:error_prone_annotations:2.52.0:
       compile: 'off'
-  - com.google.errorprone:error_prone_annotations:2.26.1:
+  - com.google.guava:failureaccess:1.0.3:
       compile: 'off'
-  - com.google.guava:failureaccess:1.0.2:
-      compile: 'off'
-  - com.google.guava:guava:33.2.1-android:
+  - com.google.guava:guava:33.8.0-android:
       compile: 'off'
   - com.google.guava:listenablefuture:1.0:
       runtime: 'off'
   - com.google.guava:listenablefuture:9999.0-empty-to-avoid-conflict-with-guava:
       compile: 'off'
-  - io.arrow-kt:arrow-annotations:2.3.0
-  - io.arrow-kt:arrow-annotations-android:2.3.0
-  - io.arrow-kt:arrow-atomic:2.3.0
-  - io.arrow-kt:arrow-atomic-android:2.3.0
-  - io.arrow-kt:arrow-core-android:2.3.0:
-      compile: public
-  - io.arrow-kt:arrow-exception-utils:2.3.0
-  - io.arrow-kt:arrow-exception-utils-android:2.3.0
-  - org.checkerframework:checker-qual:3.42.0:
+  - com.google.j2objc:j2objc-annotations:3.1:
       compile: 'off'
+  - io.arrow-kt:arrow-annotations:2.4.0
+  - io.arrow-kt:arrow-annotations-android:2.4.0
+  - io.arrow-kt:arrow-atomic:2.4.0
+  - io.arrow-kt:arrow-atomic-android:2.4.0
+  - io.arrow-kt:arrow-core-android:2.4.0:
+      compile: public
+  - io.arrow-kt:arrow-exception-utils:2.4.0
+  - io.arrow-kt:arrow-exception-utils-android:2.4.0
   - org.jetbrains:annotations:23.0.0
-  - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
+  - org.jetbrains.kotlin:kotlin-stdlib:2.4.21
   - org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0
   - org.jetbrains.kotlinx:kotlinx-coroutines-bom:1.11.0
   - org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0
   - org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.11.0:
       compile: public
   - org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.11.0
-  - org.jetbrains.kotlinx:kotlinx-datetime-jvm:0.8.0:
+  - org.jetbrains.kotlinx:kotlinx-datetime-jvm:0.9.1:
       compile: public
-  - org.jspecify:jspecify:1.0.0
+  - org.jetbrains.kotlinx:library-api-watchdog-plugin-annotations:0.3.1
+  - org.jetbrains.kotlinx:library-api-watchdog-plugin-annotations-jvm:0.3.1
+  - org.jspecify:jspecify:1.0.0:
+      runtime: 'off'
+  - org.jspecify:jspecify:1.0.1:
+      compile: 'off'
   ksp:
   - androidx.annotation:annotation:1.9.1:
       runtime: 'off'
@@ -139,9 +142,9 @@ sourceSets:
       runtime: 'off'
   - org.jetbrains.kotlin:kotlin-metadata-jvm:2.3.20:
       runtime: 'off'
-  - org.jetbrains.kotlin:kotlin-reflect:2.3.20:
+  - org.jetbrains.kotlin:kotlin-reflect:2.4.21:
       runtime: 'off'
-  - org.jetbrains.kotlin:kotlin-stdlib:2.3.20:
+  - org.jetbrains.kotlin:kotlin-stdlib:2.4.21:
       runtime: 'off'
   - org.jetbrains.kotlinx:kotlinx-serialization-bom:1.8.1:
       runtime: 'off'
@@ -211,34 +214,32 @@ sourceSets:
   - com.google.android.gms:play-services-basement:18.9.0
   - com.google.android.gms:play-services-fido:20.0.1
   - com.google.android.gms:play-services-tasks:18.2.0
-  - com.google.code.findbugs:jsr305:3.0.2:
+  - com.google.errorprone:error_prone_annotations:2.52.0:
       compile: 'off'
-  - com.google.errorprone:error_prone_annotations:2.26.1:
+  - com.google.guava:failureaccess:1.0.3:
       compile: 'off'
-  - com.google.guava:failureaccess:1.0.2:
-      compile: 'off'
-  - com.google.guava:guava:33.2.1-android:
+  - com.google.guava:guava:33.8.0-android:
       compile: 'off'
   - com.google.guava:listenablefuture:1.0:
       runtime: 'off'
   - com.google.guava:listenablefuture:9999.0-empty-to-avoid-conflict-with-guava:
       compile: 'off'
-  - io.arrow-kt:arrow-annotations:2.3.0
-  - io.arrow-kt:arrow-annotations-android:2.3.0
-  - io.arrow-kt:arrow-atomic:2.3.0
-  - io.arrow-kt:arrow-atomic-android:2.3.0
-  - io.arrow-kt:arrow-core-android:2.3.0:
-      compile: public
-  - io.arrow-kt:arrow-exception-utils:2.3.0
-  - io.arrow-kt:arrow-exception-utils-android:2.3.0
-  - junit:junit:4.13.2
-  - org.checkerframework:checker-qual:3.42.0:
+  - com.google.j2objc:j2objc-annotations:3.1:
       compile: 'off'
+  - io.arrow-kt:arrow-annotations:2.4.0
+  - io.arrow-kt:arrow-annotations-android:2.4.0
+  - io.arrow-kt:arrow-atomic:2.4.0
+  - io.arrow-kt:arrow-atomic-android:2.4.0
+  - io.arrow-kt:arrow-core-android:2.4.0:
+      compile: public
+  - io.arrow-kt:arrow-exception-utils:2.4.0
+  - io.arrow-kt:arrow-exception-utils-android:2.4.0
+  - junit:junit:4.13.2
   - org.hamcrest:hamcrest-core:1.3
   - org.jetbrains:annotations:23.0.0
-  - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
-  - org.jetbrains.kotlin:kotlin-test:2.3.20
-  - org.jetbrains.kotlin:kotlin-test-junit:2.3.20
+  - org.jetbrains.kotlin:kotlin-stdlib:2.4.21
+  - org.jetbrains.kotlin:kotlin-test:2.4.21
+  - org.jetbrains.kotlin:kotlin-test-junit:2.4.21
   - org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0
   - org.jetbrains.kotlinx:kotlinx-coroutines-bom:1.11.0
   - org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0
@@ -246,9 +247,14 @@ sourceSets:
       compile: public
   - org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.11.0
   - org.jetbrains.kotlinx:kotlinx-coroutines-test-jvm:1.11.0
-  - org.jetbrains.kotlinx:kotlinx-datetime-jvm:0.8.0:
+  - org.jetbrains.kotlinx:kotlinx-datetime-jvm:0.9.1:
       compile: public
-  - org.jspecify:jspecify:1.0.0
+  - org.jetbrains.kotlinx:library-api-watchdog-plugin-annotations:0.3.1
+  - org.jetbrains.kotlinx:library-api-watchdog-plugin-annotations-jvm:0.3.1
+  - org.jspecify:jspecify:1.0.0:
+      runtime: 'off'
+  - org.jspecify:jspecify:1.0.1:
+      compile: 'off'
   androidTest:
   - //core/model
   - androidx.activity:activity:1.5.1
@@ -308,34 +314,32 @@ sourceSets:
   - com.google.android.gms:play-services-basement:18.9.0
   - com.google.android.gms:play-services-fido:20.0.1
   - com.google.android.gms:play-services-tasks:18.2.0
-  - com.google.code.findbugs:jsr305:3.0.2:
+  - com.google.errorprone:error_prone_annotations:2.52.0:
       compile: 'off'
-  - com.google.errorprone:error_prone_annotations:2.26.1:
+  - com.google.guava:failureaccess:1.0.3:
       compile: 'off'
-  - com.google.guava:failureaccess:1.0.2:
-      compile: 'off'
-  - com.google.guava:guava:33.2.1-android:
+  - com.google.guava:guava:33.8.0-android:
       compile: 'off'
   - com.google.guava:listenablefuture:1.0:
       runtime: 'off'
   - com.google.guava:listenablefuture:9999.0-empty-to-avoid-conflict-with-guava:
       compile: 'off'
-  - io.arrow-kt:arrow-annotations:2.3.0
-  - io.arrow-kt:arrow-annotations-android:2.3.0
-  - io.arrow-kt:arrow-atomic:2.3.0
-  - io.arrow-kt:arrow-atomic-android:2.3.0
-  - io.arrow-kt:arrow-core-android:2.3.0:
-      compile: public
-  - io.arrow-kt:arrow-exception-utils:2.3.0
-  - io.arrow-kt:arrow-exception-utils-android:2.3.0
-  - junit:junit:4.13.2
-  - org.checkerframework:checker-qual:3.42.0:
+  - com.google.j2objc:j2objc-annotations:3.1:
       compile: 'off'
+  - io.arrow-kt:arrow-annotations:2.4.0
+  - io.arrow-kt:arrow-annotations-android:2.4.0
+  - io.arrow-kt:arrow-atomic:2.4.0
+  - io.arrow-kt:arrow-atomic-android:2.4.0
+  - io.arrow-kt:arrow-core-android:2.4.0:
+      compile: public
+  - io.arrow-kt:arrow-exception-utils:2.4.0
+  - io.arrow-kt:arrow-exception-utils-android:2.4.0
+  - junit:junit:4.13.2
   - org.hamcrest:hamcrest-core:1.3
   - org.jetbrains:annotations:23.0.0
-  - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
-  - org.jetbrains.kotlin:kotlin-test:2.3.20
-  - org.jetbrains.kotlin:kotlin-test-junit:2.3.20
+  - org.jetbrains.kotlin:kotlin-stdlib:2.4.21
+  - org.jetbrains.kotlin:kotlin-test:2.4.21
+  - org.jetbrains.kotlin:kotlin-test-junit:2.4.21
   - org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0
   - org.jetbrains.kotlinx:kotlinx-coroutines-bom:1.11.0
   - org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0
@@ -343,9 +347,14 @@ sourceSets:
       compile: public
   - org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.11.0
   - org.jetbrains.kotlinx:kotlinx-coroutines-test-jvm:1.11.0
-  - org.jetbrains.kotlinx:kotlinx-datetime-jvm:0.8.0:
+  - org.jetbrains.kotlinx:kotlinx-datetime-jvm:0.9.1:
       compile: public
-  - org.jspecify:jspecify:1.0.0
+  - org.jetbrains.kotlinx:library-api-watchdog-plugin-annotations:0.3.1
+  - org.jetbrains.kotlinx:library-api-watchdog-plugin-annotations-jvm:0.3.1
+  - org.jspecify:jspecify:1.0.0:
+      runtime: 'off'
+  - org.jspecify:jspecify:1.0.1:
+      compile: 'off'
 dependencies:
 - id: androidx.activity:activity:1.5.1
   resolvedVersion: 1.5.1
@@ -372,7 +381,7 @@ dependencies:
   - androidx.lifecycle:lifecycle-viewmodel-savedstate:2.6.2
   - androidx.savedstate:savedstate:1.2.1
   - androidx.tracing:tracing:1.2.0
-  - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
+  - org.jetbrains.kotlin:kotlin-stdlib:2.4.21
 - id: androidx.annotation:annotation:1.9.1
   resolvedVersion: 1.9.1
   artifacts:
@@ -403,7 +412,7 @@ dependencies:
       sha256: 7a94595399931c25a49f9af93daa4e977dc2d375458e4e74bb8d35ebcb51848d
       cachePath: androidx/annotation/annotation-experimental/1.5.0/annotation-experimental-1.5.0.pom
   transitiveDependencies:
-  - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
+  - org.jetbrains.kotlin:kotlin-stdlib:2.4.21
 - id: androidx.annotation:annotation-jvm:1.9.1
   resolvedVersion: 1.9.1
   artifacts:
@@ -420,7 +429,7 @@ dependencies:
       sha256: 89b99c218d60019316b50aab79816707bc21696c896a030e1b1ae038961bcb8e
       cachePath: androidx/annotation/annotation-jvm/1.9.1/annotation-jvm-1.9.1.pom
   transitiveDependencies:
-  - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
+  - org.jetbrains.kotlin:kotlin-stdlib:2.4.21
 - id: androidx.arch.core:core-common:2.2.0
   resolvedVersion: 2.2.0
   artifacts:
@@ -487,7 +496,7 @@ dependencies:
       cachePath: androidx/collection/collection-jvm/1.5.0/collection-jvm-1.5.0.pom
   transitiveDependencies:
   - androidx.annotation:annotation:1.9.1
-  - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
+  - org.jetbrains.kotlin:kotlin-stdlib:2.4.21
 - id: androidx.concurrent:concurrent-futures:1.1.0
   resolvedVersion: 1.1.0
   artifacts:
@@ -541,7 +550,7 @@ dependencies:
       cachePath: androidx/concurrent/concurrent-futures-ktx/1.1.0/concurrent-futures-ktx-1.1.0.pom
   transitiveDependencies:
   - androidx.concurrent:concurrent-futures:1.1.0
-  - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
+  - org.jetbrains.kotlin:kotlin-stdlib:2.4.21
   - org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0
 - id: androidx.concurrent:concurrent-futures-ktx:1.2.0
   resolvedVersion: 1.2.0
@@ -560,7 +569,7 @@ dependencies:
       cachePath: androidx/concurrent/concurrent-futures-ktx/1.2.0/concurrent-futures-ktx-1.2.0.pom
   transitiveDependencies:
   - androidx.concurrent:concurrent-futures:1.2.0
-  - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
+  - org.jetbrains.kotlin:kotlin-stdlib:2.4.21
   - org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0
 - id: androidx.core:core:1.12.0
   resolvedVersion: 1.12.0
@@ -586,7 +595,7 @@ dependencies:
   - androidx.interpolator:interpolator:1.0.0
   - androidx.lifecycle:lifecycle-runtime:2.6.2
   - androidx.versionedparcelable:versionedparcelable:1.1.1
-  - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
+  - org.jetbrains.kotlin:kotlin-stdlib:2.4.21
 - id: androidx.core:core-ktx:1.12.0
   resolvedVersion: 1.12.0
   artifacts:
@@ -606,7 +615,7 @@ dependencies:
   transitiveDependencies:
   - androidx.annotation:annotation:1.9.1
   - androidx.core:core:1.12.0
-  - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
+  - org.jetbrains.kotlin:kotlin-stdlib:2.4.21
 - id: androidx.customview:customview:1.0.0
   resolvedVersion: 1.0.0
   artifacts:
@@ -650,7 +659,7 @@ dependencies:
   - androidx.loader:loader:1.1.0
   - androidx.savedstate:savedstate:1.2.1
   - androidx.viewpager:viewpager:1.0.0
-  - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
+  - org.jetbrains.kotlin:kotlin-stdlib:2.4.21
 - id: androidx.interpolator:interpolator:1.0.0
   resolvedVersion: 1.0.0
   artifacts:
@@ -682,7 +691,7 @@ dependencies:
       cachePath: androidx/lifecycle/lifecycle-common/2.6.2/lifecycle-common-2.6.2.pom
   transitiveDependencies:
   - androidx.annotation:annotation:1.9.1
-  - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
+  - org.jetbrains.kotlin:kotlin-stdlib:2.4.21
   - org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0
 - id: androidx.lifecycle:lifecycle-livedata:2.6.2
   resolvedVersion: 2.6.2
@@ -704,7 +713,7 @@ dependencies:
   - androidx.arch.core:core-common:2.2.0
   - androidx.arch.core:core-runtime:2.2.0
   - androidx.lifecycle:lifecycle-livedata-core:2.6.2
-  - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
+  - org.jetbrains.kotlin:kotlin-stdlib:2.4.21
 - id: androidx.lifecycle:lifecycle-livedata-core:2.6.2
   resolvedVersion: 2.6.2
   artifacts:
@@ -725,7 +734,7 @@ dependencies:
   - androidx.arch.core:core-common:2.2.0
   - androidx.arch.core:core-runtime:2.2.0
   - androidx.lifecycle:lifecycle-common:2.6.2
-  - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
+  - org.jetbrains.kotlin:kotlin-stdlib:2.4.21
 - id: androidx.lifecycle:lifecycle-runtime:2.6.2
   resolvedVersion: 2.6.2
   artifacts:
@@ -748,7 +757,7 @@ dependencies:
   - androidx.arch.core:core-runtime:2.2.0
   - androidx.lifecycle:lifecycle-common:2.6.2
   - androidx.profileinstaller:profileinstaller:1.3.0
-  - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
+  - org.jetbrains.kotlin:kotlin-stdlib:2.4.21
 - id: androidx.lifecycle:lifecycle-service:2.6.2
   resolvedVersion: 2.6.2
   artifacts:
@@ -767,7 +776,7 @@ dependencies:
       cachePath: androidx/lifecycle/lifecycle-service/2.6.2/lifecycle-service-2.6.2.pom
   transitiveDependencies:
   - androidx.lifecycle:lifecycle-runtime:2.6.2
-  - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
+  - org.jetbrains.kotlin:kotlin-stdlib:2.4.21
 - id: androidx.lifecycle:lifecycle-viewmodel:2.6.2
   resolvedVersion: 2.6.2
   artifacts:
@@ -786,7 +795,7 @@ dependencies:
       cachePath: androidx/lifecycle/lifecycle-viewmodel/2.6.2/lifecycle-viewmodel-2.6.2.pom
   transitiveDependencies:
   - androidx.annotation:annotation:1.9.1
-  - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
+  - org.jetbrains.kotlin:kotlin-stdlib:2.4.21
 - id: androidx.lifecycle:lifecycle-viewmodel-savedstate:2.6.2
   resolvedVersion: 2.6.2
   artifacts:
@@ -809,7 +818,7 @@ dependencies:
   - androidx.lifecycle:lifecycle-livedata-core:2.6.2
   - androidx.lifecycle:lifecycle-viewmodel:2.6.2
   - androidx.savedstate:savedstate:1.2.1
-  - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
+  - org.jetbrains.kotlin:kotlin-stdlib:2.4.21
   - org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0
 - id: androidx.loader:loader:1.1.0
   resolvedVersion: 1.1.0
@@ -880,7 +889,7 @@ dependencies:
       cachePath: androidx/room/room-common-jvm/2.7.0/room-common-jvm-2.7.0.pom
   transitiveDependencies:
   - androidx.annotation:annotation:1.9.1
-  - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
+  - org.jetbrains.kotlin:kotlin-stdlib:2.4.21
 - id: androidx.room:room-runtime:2.7.0
   resolvedVersion: 2.7.0
   artifacts:
@@ -918,7 +927,7 @@ dependencies:
   - androidx.room:room-common:2.7.0
   - androidx.sqlite:sqlite:2.7.1
   - androidx.sqlite:sqlite-framework:2.7.1
-  - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
+  - org.jetbrains.kotlin:kotlin-stdlib:2.4.21
   - org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0
   - org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0
   - org.jspecify:jspecify:1.0.0
@@ -952,7 +961,7 @@ dependencies:
       cachePath: androidx/room3/room3-common-jvm/3.0.3/room3-common-jvm-3.0.3.pom
   transitiveDependencies:
   - androidx.annotation:annotation:1.9.1
-  - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
+  - org.jetbrains.kotlin:kotlin-stdlib:2.4.21
 - id: androidx.room3:room3-compiler:3.0.3
   requestedVersion: 3.0.3
   resolvedVersion: 3.0.3
@@ -981,7 +990,7 @@ dependencies:
   - com.squareup:javapoet:1.13.0
   - com.squareup:kotlinpoet:2.0.0
   - com.squareup:kotlinpoet-javapoet:2.0.0
-  - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
+  - org.jetbrains.kotlin:kotlin-stdlib:2.4.21
   - org.xerial:sqlite-jdbc:3.50.3.0
 - id: androidx.room3:room3-compiler-processing:3.0.3
   resolvedVersion: 3.0.3
@@ -1007,7 +1016,7 @@ dependencies:
   - com.squareup:kotlinpoet:2.0.0
   - com.squareup:kotlinpoet-javapoet:2.0.0
   - org.jetbrains.kotlin:kotlin-metadata-jvm:2.3.20
-  - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
+  - org.jetbrains.kotlin:kotlin-stdlib:2.4.21
   - org.jspecify:jspecify:1.0.0
 - id: androidx.room3:room3-external-antlr:3.0.3
   resolvedVersion: 3.0.3
@@ -1054,7 +1063,7 @@ dependencies:
       cachePath: androidx/room3/room3-migration-jvm/3.0.3/room3-migration-jvm-3.0.3.pom
   transitiveDependencies:
   - androidx.room3:room3-common:3.0.3
-  - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
+  - org.jetbrains.kotlin:kotlin-stdlib:2.4.21
   - org.jetbrains.kotlinx:kotlinx-serialization-json:1.8.1
 - id: androidx.room3:room3-runtime:3.0.3
   requestedVersion: 3.0.3
@@ -1095,7 +1104,7 @@ dependencies:
   - androidx.sqlite:sqlite:2.7.1
   - androidx.sqlite:sqlite-async:2.7.1
   - androidx.sqlite:sqlite-framework:2.7.1
-  - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
+  - org.jetbrains.kotlin:kotlin-stdlib:2.4.21
   - org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0
   - org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0
   - org.jspecify:jspecify:1.0.0
@@ -1119,7 +1128,7 @@ dependencies:
   - androidx.annotation:annotation:1.9.1
   - androidx.arch.core:core-common:2.2.0
   - androidx.lifecycle:lifecycle-common:2.6.2
-  - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
+  - org.jetbrains.kotlin:kotlin-stdlib:2.4.21
 - id: androidx.sqlite:sqlite:2.7.1
   resolvedVersion: 2.7.1
   artifacts:
@@ -1151,7 +1160,7 @@ dependencies:
       cachePath: androidx/sqlite/sqlite-android/2.7.1/sqlite-android-2.7.1.pom
   transitiveDependencies:
   - androidx.annotation:annotation:1.9.1
-  - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
+  - org.jetbrains.kotlin:kotlin-stdlib:2.4.21
 - id: androidx.sqlite:sqlite-async:2.7.1
   resolvedVersion: 2.7.1
   artifacts:
@@ -1183,7 +1192,7 @@ dependencies:
       cachePath: androidx/sqlite/sqlite-async-android/2.7.1/sqlite-async-android-2.7.1.pom
   transitiveDependencies:
   - androidx.sqlite:sqlite:2.7.1
-  - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
+  - org.jetbrains.kotlin:kotlin-stdlib:2.4.21
 - id: androidx.sqlite:sqlite-framework:2.7.1
   requestedVersion: 2.7.1
   resolvedVersion: 2.7.1
@@ -1218,7 +1227,7 @@ dependencies:
   transitiveDependencies:
   - androidx.annotation:annotation:1.9.1
   - androidx.sqlite:sqlite:2.7.1
-  - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
+  - org.jetbrains.kotlin:kotlin-stdlib:2.4.21
 - id: androidx.startup:startup-runtime:1.1.1
   resolvedVersion: 1.1.1
   artifacts:
@@ -1258,7 +1267,7 @@ dependencies:
   - androidx.test:monitor:1.8.0
   - androidx.tracing:tracing:1.2.0
   - com.google.guava:listenablefuture:1.0
-  - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
+  - org.jetbrains.kotlin:kotlin-stdlib:2.4.21
   - org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.11.0
 - id: androidx.test:monitor:1.8.0
   resolvedVersion: 1.8.0
@@ -1275,7 +1284,7 @@ dependencies:
   transitiveDependencies:
   - androidx.annotation:annotation:1.9.1
   - androidx.tracing:tracing:1.2.0
-  - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
+  - org.jetbrains.kotlin:kotlin-stdlib:2.4.21
 - id: androidx.test:runner:1.7.0
   requestedVersion: 1.7.0
   resolvedVersion: 1.7.0
@@ -1314,7 +1323,7 @@ dependencies:
   - androidx.test:monitor:1.8.0
   - androidx.test.services:storage:1.6.0
   - junit:junit:4.13.2
-  - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
+  - org.jetbrains.kotlin:kotlin-stdlib:2.4.21
 - id: androidx.test.services:storage:1.6.0
   resolvedVersion: 1.6.0
   artifacts:
@@ -1366,7 +1375,7 @@ dependencies:
       cachePath: androidx/tracing/tracing-ktx/1.2.0/tracing-ktx-1.2.0.pom
   transitiveDependencies:
   - androidx.tracing:tracing:1.2.0
-  - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
+  - org.jetbrains.kotlin:kotlin-stdlib:2.4.21
 - id: androidx.versionedparcelable:versionedparcelable:1.1.1
   resolvedVersion: 1.1.1
   artifacts:
@@ -1424,7 +1433,7 @@ dependencies:
   - androidx.startup:startup-runtime:1.1.1
   - androidx.tracing:tracing-ktx:1.2.0
   - com.google.guava:listenablefuture:1.0
-  - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
+  - org.jetbrains.kotlin:kotlin-stdlib:2.4.21
   - org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0
   - org.jspecify:jspecify:1.0.0
 - id: androidx.work:work-runtime-ktx:2.12.0
@@ -1446,7 +1455,7 @@ dependencies:
       cachePath: androidx/work/work-runtime-ktx/2.12.0/work-runtime-ktx-2.12.0.pom
   transitiveDependencies:
   - androidx.work:work-runtime:2.12.0
-  - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
+  - org.jetbrains.kotlin:kotlin-stdlib:2.4.21
 - id: com.google.android.gms:play-services-auth:22.0.0
   requestedVersion: 22.0.0
   resolvedVersion: 22.0.0
@@ -1469,7 +1478,7 @@ dependencies:
   - com.google.android.gms:play-services-basement:18.9.0
   - com.google.android.gms:play-services-fido:20.0.1
   - com.google.android.gms:play-services-tasks:18.2.0
-  - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
+  - org.jetbrains.kotlin:kotlin-stdlib:2.4.21
   - org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0
   - org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0
   - org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.11.0
@@ -1621,7 +1630,7 @@ dependencies:
       sha256: 4528fe798fefeec095a73e861c1206fa825496a0e7b652272f40ffc960814e62
       cachePath: com/google/devtools/ksp/symbol-processing-api/2.0.10-1.0.24/symbol-processing-api-2.0.10-1.0.24.pom
   transitiveDependencies:
-  - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
+  - org.jetbrains.kotlin:kotlin-stdlib:2.4.21
 - id: com.google.errorprone:error_prone_annotations:2.26.1
   resolvedVersion: 2.26.1
   artifacts:
@@ -1633,6 +1642,17 @@ dependencies:
       url: https://repo1.maven.org/maven2/com/google/errorprone/error_prone_annotations/2.26.1/error_prone_annotations-2.26.1.pom
       sha256: aea7e991e2dfdcb47f5fbd508587535f7802bcb9e2fc2d4ebb50be41b684da9f
       cachePath: com/google/errorprone/error_prone_annotations/2.26.1/error_prone_annotations-2.26.1.pom
+- id: com.google.errorprone:error_prone_annotations:2.52.0
+  resolvedVersion: 2.52.0
+  artifacts:
+    jar:
+      url: https://repo1.maven.org/maven2/com/google/errorprone/error_prone_annotations/2.52.0/error_prone_annotations-2.52.0.jar
+      sha256: 24822b246a2da324006fc5a1c940b1d2cf9cd716e530155c39fea695d5ab01c4
+      cachePath: com/google/errorprone/error_prone_annotations/2.52.0/error_prone_annotations-2.52.0.jar
+    pom:
+      url: https://repo1.maven.org/maven2/com/google/errorprone/error_prone_annotations/2.52.0/error_prone_annotations-2.52.0.pom
+      sha256: a3c61a2dd5bc6052342ce3a61e5a6fc54539cc15e65db3acdc9de3171dd1e580
+      cachePath: com/google/errorprone/error_prone_annotations/2.52.0/error_prone_annotations-2.52.0.pom
 - id: com.google.guava:failureaccess:1.0.2
   resolvedVersion: 1.0.2
   artifacts:
@@ -1644,28 +1664,17 @@ dependencies:
       url: https://repo1.maven.org/maven2/com/google/guava/failureaccess/1.0.2/failureaccess-1.0.2.pom
       sha256: 19ebc6f4bdb4edbb3d07b6ee994f846b54ef295582a9b5634719ffa9f31d03b2
       cachePath: com/google/guava/failureaccess/1.0.2/failureaccess-1.0.2.pom
-- id: com.google.guava:guava:33.2.1-android
-  requestedVersion: 33.2.1-android
-  resolvedVersion: 33.2.1-android
+- id: com.google.guava:failureaccess:1.0.3
+  resolvedVersion: 1.0.3
   artifacts:
     jar:
-      url: https://repo1.maven.org/maven2/com/google/guava/guava/33.2.1-android/guava-33.2.1-android.jar
-      sha256: 6b55fbe6ffee621454c03df7bea720d189789e136391a524e29506ff40654180
-      cachePath: com/google/guava/guava/33.2.1-android/guava-33.2.1-android.jar
-    module:
-      url: https://repo1.maven.org/maven2/com/google/guava/guava/33.2.1-android/guava-33.2.1-android.module
-      sha256: 2d6a278db032c3ea603afcf5984568d2b655660c27bced232fa4c2c69ed450bb
-      cachePath: com/google/guava/guava/33.2.1-android/guava-33.2.1-android.module
+      url: https://repo1.maven.org/maven2/com/google/guava/failureaccess/1.0.3/failureaccess-1.0.3.jar
+      sha256: cbfc3906b19b8f55dd7cfd6dfe0aa4532e834250d7f080bd8d211a3e246b59cb
+      cachePath: com/google/guava/failureaccess/1.0.3/failureaccess-1.0.3.jar
     pom:
-      url: https://repo1.maven.org/maven2/com/google/guava/guava/33.2.1-android/guava-33.2.1-android.pom
-      sha256: 032e5104682325b042f121402d8a7c11b9d3fefdf2920ac483536a8031adc36b
-      cachePath: com/google/guava/guava/33.2.1-android/guava-33.2.1-android.pom
-  transitiveDependencies:
-  - com.google.code.findbugs:jsr305:3.0.2
-  - com.google.errorprone:error_prone_annotations:2.26.1
-  - com.google.guava:failureaccess:1.0.2
-  - com.google.guava:listenablefuture:9999.0-empty-to-avoid-conflict-with-guava
-  - org.checkerframework:checker-qual:3.42.0
+      url: https://repo1.maven.org/maven2/com/google/guava/failureaccess/1.0.3/failureaccess-1.0.3.pom
+      sha256: c54beff37f6d42d43e14722d54a522c9ad51ef97fc5b79277e62a3ebf882f3bb
+      cachePath: com/google/guava/failureaccess/1.0.3/failureaccess-1.0.3.pom
 - id: com.google.guava:guava:33.2.1-jre
   resolvedVersion: 33.2.1-jre
   artifacts:
@@ -1687,6 +1696,28 @@ dependencies:
   - com.google.guava:failureaccess:1.0.2
   - com.google.guava:listenablefuture:9999.0-empty-to-avoid-conflict-with-guava
   - org.checkerframework:checker-qual:3.42.0
+- id: com.google.guava:guava:33.8.0-android
+  requestedVersion: 33.8.0-android
+  resolvedVersion: 33.8.0-android
+  artifacts:
+    jar:
+      url: https://repo1.maven.org/maven2/com/google/guava/guava/33.8.0-android/guava-33.8.0-android.jar
+      sha256: c88b3bd93382316b00a387b629d2cc2620119e16c46554b07fa14e9aa07f990e
+      cachePath: com/google/guava/guava/33.8.0-android/guava-33.8.0-android.jar
+    module:
+      url: https://repo1.maven.org/maven2/com/google/guava/guava/33.8.0-android/guava-33.8.0-android.module
+      sha256: 2a7cb1eeca07d600049158a871bb79f2f2d9ae5d748d8260cdd2d7e618190344
+      cachePath: com/google/guava/guava/33.8.0-android/guava-33.8.0-android.module
+    pom:
+      url: https://repo1.maven.org/maven2/com/google/guava/guava/33.8.0-android/guava-33.8.0-android.pom
+      sha256: d5e8f5b62a62233cfd7069bb9a911837d9abca7b632d5712945909dcc01b7f99
+      cachePath: com/google/guava/guava/33.8.0-android/guava-33.8.0-android.pom
+  transitiveDependencies:
+  - com.google.errorprone:error_prone_annotations:2.52.0
+  - com.google.guava:failureaccess:1.0.3
+  - com.google.guava:listenablefuture:9999.0-empty-to-avoid-conflict-with-guava
+  - com.google.j2objc:j2objc-annotations:3.1
+  - org.jspecify:jspecify:1.0.1
 - id: com.google.guava:listenablefuture:1.0
   resolvedVersion: '1.0'
   artifacts:
@@ -1709,6 +1740,17 @@ dependencies:
       url: https://repo1.maven.org/maven2/com/google/guava/listenablefuture/9999.0-empty-to-avoid-conflict-with-guava/listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.pom
       sha256: 18d4b1db26153d4e55079ce1f76bb1fe05cdb862ef9954a88cbcc4ff38b8679b
       cachePath: com/google/guava/listenablefuture/9999.0-empty-to-avoid-conflict-with-guava/listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.pom
+- id: com.google.j2objc:j2objc-annotations:3.1
+  resolvedVersion: '3.1'
+  artifacts:
+    jar:
+      url: https://repo1.maven.org/maven2/com/google/j2objc/j2objc-annotations/3.1/j2objc-annotations-3.1.jar
+      sha256: 84d3a150518485f8140ea99b8a985656749629f6433c92b80c75b36aba3b099b
+      cachePath: com/google/j2objc/j2objc-annotations/3.1/j2objc-annotations-3.1.jar
+    pom:
+      url: https://repo1.maven.org/maven2/com/google/j2objc/j2objc-annotations/3.1/j2objc-annotations-3.1.pom
+      sha256: 14570838500034fc1b47c8205ce1c9d6b255c1ccdd2d1afdcdcbf75e89b24a33
+      cachePath: com/google/j2objc/j2objc-annotations/3.1/j2objc-annotations-3.1.pom
 - id: com.intellij:annotations:12.0
   resolvedVersion: '12.0'
   artifacts:
@@ -1762,7 +1804,7 @@ dependencies:
   transitiveDependencies:
   - com.squareup:javapoet:1.13.0
   - com.squareup:kotlinpoet:2.0.0
-  - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
+  - org.jetbrains.kotlin:kotlin-stdlib:2.4.21
 - id: com.squareup:kotlinpoet-jvm:2.0.0
   resolvedVersion: 2.0.0
   artifacts:
@@ -1779,137 +1821,141 @@ dependencies:
       sha256: 4f743a117b2969aaa4bdff734ebd53d605976cc98e69e7f0662b45adb1fbcaed
       cachePath: com/squareup/kotlinpoet-jvm/2.0.0/kotlinpoet-jvm-2.0.0.pom
   transitiveDependencies:
-  - org.jetbrains.kotlin:kotlin-reflect:2.3.20
-  - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
-- id: io.arrow-kt:arrow-annotations:2.3.0
-  resolvedVersion: 2.3.0
+  - org.jetbrains.kotlin:kotlin-reflect:2.4.21
+  - org.jetbrains.kotlin:kotlin-stdlib:2.4.21
+- id: io.arrow-kt:arrow-annotations:2.4.0
+  resolvedVersion: 2.4.0
   artifacts:
     module:
-      url: https://repo1.maven.org/maven2/io/arrow-kt/arrow-annotations/2.3.0/arrow-annotations-2.3.0.module
-      sha256: 714c5d25e05b9c13f0cdbe5c35754d62c9259c02989830da17d02bb000e4ebda
-      cachePath: io/arrow-kt/arrow-annotations/2.3.0/arrow-annotations-2.3.0.module
+      url: https://repo1.maven.org/maven2/io/arrow-kt/arrow-annotations/2.4.0/arrow-annotations-2.4.0.module
+      sha256: 0c83599ed57e60e40c5d60ac12c070c6ddcb816411b9e48d7e3caf2d40189a63
+      cachePath: io/arrow-kt/arrow-annotations/2.4.0/arrow-annotations-2.4.0.module
     pom:
-      url: https://repo1.maven.org/maven2/io/arrow-kt/arrow-annotations/2.3.0/arrow-annotations-2.3.0.pom
-      sha256: 7d23d7ad0746691f08bce33292309769c3944946e3f6d43b5db44d4bda3531f4
-      cachePath: io/arrow-kt/arrow-annotations/2.3.0/arrow-annotations-2.3.0.pom
+      url: https://repo1.maven.org/maven2/io/arrow-kt/arrow-annotations/2.4.0/arrow-annotations-2.4.0.pom
+      sha256: 0d8ddec20a665c552b1bfaf695158facbf2888beede272e1ce01ed3fcf08bb7f
+      cachePath: io/arrow-kt/arrow-annotations/2.4.0/arrow-annotations-2.4.0.pom
   transitiveDependencies:
-  - io.arrow-kt:arrow-annotations-android:2.3.0
-- id: io.arrow-kt:arrow-annotations-android:2.3.0
-  resolvedVersion: 2.3.0
-  artifacts:
-    aar:
-      url: https://repo1.maven.org/maven2/io/arrow-kt/arrow-annotations-android/2.3.0/arrow-annotations-android-2.3.0.aar
-      sha256: 0498cc241e8ff719e9e759f037a951b94f405f408cc58d7df125c831ee0eb904
-      cachePath: io/arrow-kt/arrow-annotations-android/2.3.0/arrow-annotations-android-2.3.0.aar
-      extracted: io/arrow-kt/arrow-annotations-android/2.3.0/arrow-annotations-android-2.3.0-exploded
-    module:
-      url: https://repo1.maven.org/maven2/io/arrow-kt/arrow-annotations-android/2.3.0/arrow-annotations-android-2.3.0.module
-      sha256: 170cf2d6cbcc0f0838c767bee55e23ae2f6c77009326428c8a6d362c9d38fc19
-      cachePath: io/arrow-kt/arrow-annotations-android/2.3.0/arrow-annotations-android-2.3.0.module
-    pom:
-      url: https://repo1.maven.org/maven2/io/arrow-kt/arrow-annotations-android/2.3.0/arrow-annotations-android-2.3.0.pom
-      sha256: 92cff5c8d3fd2f2910b5aa06413fd37139eccbfc8a2d807a0c4854de23cacc52
-      cachePath: io/arrow-kt/arrow-annotations-android/2.3.0/arrow-annotations-android-2.3.0.pom
-  transitiveDependencies:
-  - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
-- id: io.arrow-kt:arrow-atomic:2.3.0
-  resolvedVersion: 2.3.0
-  artifacts:
-    module:
-      url: https://repo1.maven.org/maven2/io/arrow-kt/arrow-atomic/2.3.0/arrow-atomic-2.3.0.module
-      sha256: 109e680716681bc6d3219bc3700731ea481bdd26ea0cafc0fb6097c593f15220
-      cachePath: io/arrow-kt/arrow-atomic/2.3.0/arrow-atomic-2.3.0.module
-    pom:
-      url: https://repo1.maven.org/maven2/io/arrow-kt/arrow-atomic/2.3.0/arrow-atomic-2.3.0.pom
-      sha256: 026b0be1bd4b8c9581f78a15a32d9cb36693d9ce84d65375bba4775bdbbe9ca0
-      cachePath: io/arrow-kt/arrow-atomic/2.3.0/arrow-atomic-2.3.0.pom
-  transitiveDependencies:
-  - io.arrow-kt:arrow-atomic-android:2.3.0
-- id: io.arrow-kt:arrow-atomic-android:2.3.0
-  resolvedVersion: 2.3.0
+  - io.arrow-kt:arrow-annotations-android:2.4.0
+- id: io.arrow-kt:arrow-annotations-android:2.4.0
+  resolvedVersion: 2.4.0
   artifacts:
     aar:
-      url: https://repo1.maven.org/maven2/io/arrow-kt/arrow-atomic-android/2.3.0/arrow-atomic-android-2.3.0.aar
-      sha256: 0bc88042e0c07ca97fa4c63f4393c5ecb4bd058c1c98c763646e0605547427e7
-      cachePath: io/arrow-kt/arrow-atomic-android/2.3.0/arrow-atomic-android-2.3.0.aar
-      extracted: io/arrow-kt/arrow-atomic-android/2.3.0/arrow-atomic-android-2.3.0-exploded
+      url: https://repo1.maven.org/maven2/io/arrow-kt/arrow-annotations-android/2.4.0/arrow-annotations-android-2.4.0.aar
+      sha256: 4fd26d7dcdf8200505c1beb0d78eaeb78c130203c2ec6de873c4d653f2cd42f6
+      cachePath: io/arrow-kt/arrow-annotations-android/2.4.0/arrow-annotations-android-2.4.0.aar
+      extracted: io/arrow-kt/arrow-annotations-android/2.4.0/arrow-annotations-android-2.4.0-exploded
     module:
-      url: https://repo1.maven.org/maven2/io/arrow-kt/arrow-atomic-android/2.3.0/arrow-atomic-android-2.3.0.module
-      sha256: d97bbd26cd7ace788b5043824201718150dcc9318538ada18411b65e6794d29b
-      cachePath: io/arrow-kt/arrow-atomic-android/2.3.0/arrow-atomic-android-2.3.0.module
+      url: https://repo1.maven.org/maven2/io/arrow-kt/arrow-annotations-android/2.4.0/arrow-annotations-android-2.4.0.module
+      sha256: 9e60ea86843b18c4c7bb3633a7dee6d754a486c0ec599f3a990c6476e2695780
+      cachePath: io/arrow-kt/arrow-annotations-android/2.4.0/arrow-annotations-android-2.4.0.module
     pom:
-      url: https://repo1.maven.org/maven2/io/arrow-kt/arrow-atomic-android/2.3.0/arrow-atomic-android-2.3.0.pom
-      sha256: 8ea251a0ef5f75cf3354e27d660d6f354c0d41a200285dc77bfd71df52a5dff3
-      cachePath: io/arrow-kt/arrow-atomic-android/2.3.0/arrow-atomic-android-2.3.0.pom
+      url: https://repo1.maven.org/maven2/io/arrow-kt/arrow-annotations-android/2.4.0/arrow-annotations-android-2.4.0.pom
+      sha256: 8d5d5ab6c859d2b6a8521ac4583a146477b581095d9098f255bf4ecd85d148b1
+      cachePath: io/arrow-kt/arrow-annotations-android/2.4.0/arrow-annotations-android-2.4.0.pom
   transitiveDependencies:
-  - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
-- id: io.arrow-kt:arrow-core:2.3.0
-  requestedVersion: 2.3.0
-  resolvedVersion: 2.3.0
+  - org.jetbrains.kotlin:kotlin-stdlib:2.4.21
+  - org.jetbrains.kotlinx:library-api-watchdog-plugin-annotations:0.3.1
+- id: io.arrow-kt:arrow-atomic:2.4.0
+  resolvedVersion: 2.4.0
   artifacts:
     module:
-      url: https://repo1.maven.org/maven2/io/arrow-kt/arrow-core/2.3.0/arrow-core-2.3.0.module
-      sha256: 12486fa2fca13f4163a69247fe988f50839bfd07f4a3b4b622c5eeaf3728d3d5
-      cachePath: io/arrow-kt/arrow-core/2.3.0/arrow-core-2.3.0.module
+      url: https://repo1.maven.org/maven2/io/arrow-kt/arrow-atomic/2.4.0/arrow-atomic-2.4.0.module
+      sha256: 99ba0534cc7a276c758412e667d5cd175c81348189e1cab082f2a6b1261ecda9
+      cachePath: io/arrow-kt/arrow-atomic/2.4.0/arrow-atomic-2.4.0.module
     pom:
-      url: https://repo1.maven.org/maven2/io/arrow-kt/arrow-core/2.3.0/arrow-core-2.3.0.pom
-      sha256: 9a862baac1e5c873cb7ab9b187b25a8d8c1a28708bd100ad7221585aa9f9a794
-      cachePath: io/arrow-kt/arrow-core/2.3.0/arrow-core-2.3.0.pom
+      url: https://repo1.maven.org/maven2/io/arrow-kt/arrow-atomic/2.4.0/arrow-atomic-2.4.0.pom
+      sha256: 748a65956b461df226fd9fbd7eb7fbcf5a5315b65ba36594952eb4493d78dd11
+      cachePath: io/arrow-kt/arrow-atomic/2.4.0/arrow-atomic-2.4.0.pom
   transitiveDependencies:
-  - io.arrow-kt:arrow-core-android:2.3.0
-- id: io.arrow-kt:arrow-core-android:2.3.0
-  requestedVersion: 2.3.0
-  resolvedVersion: 2.3.0
-  artifacts:
-    aar:
-      url: https://repo1.maven.org/maven2/io/arrow-kt/arrow-core-android/2.3.0/arrow-core-android-2.3.0.aar
-      sha256: 718b9fa266c7e247b512d80bae3d548851af4d56e081953afa75696f76801491
-      cachePath: io/arrow-kt/arrow-core-android/2.3.0/arrow-core-android-2.3.0.aar
-      extracted: io/arrow-kt/arrow-core-android/2.3.0/arrow-core-android-2.3.0-exploded
-    module:
-      url: https://repo1.maven.org/maven2/io/arrow-kt/arrow-core-android/2.3.0/arrow-core-android-2.3.0.module
-      sha256: 2c2ed1a5cca7d50110d3dc23d1c4ac82749f6f6a82a10d0d3024964dc4529381
-      cachePath: io/arrow-kt/arrow-core-android/2.3.0/arrow-core-android-2.3.0.module
-    pom:
-      url: https://repo1.maven.org/maven2/io/arrow-kt/arrow-core-android/2.3.0/arrow-core-android-2.3.0.pom
-      sha256: ae387f02405374ef783fe17ba396c35967c4102792af0e3c5b07a5ef22b90be3
-      cachePath: io/arrow-kt/arrow-core-android/2.3.0/arrow-core-android-2.3.0.pom
-  transitiveDependencies:
-  - io.arrow-kt:arrow-annotations:2.3.0
-  - io.arrow-kt:arrow-atomic:2.3.0
-  - io.arrow-kt:arrow-exception-utils:2.3.0
-  - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
-- id: io.arrow-kt:arrow-exception-utils:2.3.0
-  resolvedVersion: 2.3.0
-  artifacts:
-    module:
-      url: https://repo1.maven.org/maven2/io/arrow-kt/arrow-exception-utils/2.3.0/arrow-exception-utils-2.3.0.module
-      sha256: 5748aaf574c667a80ebb07e2a8817d0a0f40d8cf3d023ac04b684c1ad1a2cd10
-      cachePath: io/arrow-kt/arrow-exception-utils/2.3.0/arrow-exception-utils-2.3.0.module
-    pom:
-      url: https://repo1.maven.org/maven2/io/arrow-kt/arrow-exception-utils/2.3.0/arrow-exception-utils-2.3.0.pom
-      sha256: ec56bdd5bd904cf71dff82e7e82f63b23f5179ba1e2d66dfe458f4889c1db531
-      cachePath: io/arrow-kt/arrow-exception-utils/2.3.0/arrow-exception-utils-2.3.0.pom
-  transitiveDependencies:
-  - io.arrow-kt:arrow-exception-utils-android:2.3.0
-- id: io.arrow-kt:arrow-exception-utils-android:2.3.0
-  resolvedVersion: 2.3.0
+  - io.arrow-kt:arrow-atomic-android:2.4.0
+- id: io.arrow-kt:arrow-atomic-android:2.4.0
+  resolvedVersion: 2.4.0
   artifacts:
     aar:
-      url: https://repo1.maven.org/maven2/io/arrow-kt/arrow-exception-utils-android/2.3.0/arrow-exception-utils-android-2.3.0.aar
-      sha256: 5f591ac8fea87473cbddfe94c6466fce67df76c0d70a6194d8943f67d5d038ac
-      cachePath: io/arrow-kt/arrow-exception-utils-android/2.3.0/arrow-exception-utils-android-2.3.0.aar
-      extracted: io/arrow-kt/arrow-exception-utils-android/2.3.0/arrow-exception-utils-android-2.3.0-exploded
+      url: https://repo1.maven.org/maven2/io/arrow-kt/arrow-atomic-android/2.4.0/arrow-atomic-android-2.4.0.aar
+      sha256: 21354919db38101e7a19176ac12e28a1f32cd829e887f7e0e69ca526bd6ef7d9
+      cachePath: io/arrow-kt/arrow-atomic-android/2.4.0/arrow-atomic-android-2.4.0.aar
+      extracted: io/arrow-kt/arrow-atomic-android/2.4.0/arrow-atomic-android-2.4.0-exploded
     module:
-      url: https://repo1.maven.org/maven2/io/arrow-kt/arrow-exception-utils-android/2.3.0/arrow-exception-utils-android-2.3.0.module
-      sha256: a7f36f01a233b6adf4a673831094bf67f611240820fbd9a158e946ee7792a2bd
-      cachePath: io/arrow-kt/arrow-exception-utils-android/2.3.0/arrow-exception-utils-android-2.3.0.module
+      url: https://repo1.maven.org/maven2/io/arrow-kt/arrow-atomic-android/2.4.0/arrow-atomic-android-2.4.0.module
+      sha256: 72d60d73146e00248317650646f045e0a3da01e0e314f07c71cae7f15400deb4
+      cachePath: io/arrow-kt/arrow-atomic-android/2.4.0/arrow-atomic-android-2.4.0.module
     pom:
-      url: https://repo1.maven.org/maven2/io/arrow-kt/arrow-exception-utils-android/2.3.0/arrow-exception-utils-android-2.3.0.pom
-      sha256: dcfed276aaca23919fd518a1308ae4352c1640d4a74ddd803b000daccf6038e9
-      cachePath: io/arrow-kt/arrow-exception-utils-android/2.3.0/arrow-exception-utils-android-2.3.0.pom
+      url: https://repo1.maven.org/maven2/io/arrow-kt/arrow-atomic-android/2.4.0/arrow-atomic-android-2.4.0.pom
+      sha256: 9f52e32a8718bbc64b07661e3306610ddb73ddc087021f4306f7dee3db2eaf15
+      cachePath: io/arrow-kt/arrow-atomic-android/2.4.0/arrow-atomic-android-2.4.0.pom
   transitiveDependencies:
-  - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
+  - org.jetbrains.kotlin:kotlin-stdlib:2.4.21
+  - org.jetbrains.kotlinx:library-api-watchdog-plugin-annotations:0.3.1
+- id: io.arrow-kt:arrow-core:2.4.0
+  requestedVersion: 2.4.0
+  resolvedVersion: 2.4.0
+  artifacts:
+    module:
+      url: https://repo1.maven.org/maven2/io/arrow-kt/arrow-core/2.4.0/arrow-core-2.4.0.module
+      sha256: 4d4506bca473624ce1022886e30f12cc9933f65706c20cfcf0c064e62ec09933
+      cachePath: io/arrow-kt/arrow-core/2.4.0/arrow-core-2.4.0.module
+    pom:
+      url: https://repo1.maven.org/maven2/io/arrow-kt/arrow-core/2.4.0/arrow-core-2.4.0.pom
+      sha256: 6b09d044ca4824f291f12ad0e1ae3d1e2423131870c73453cdf64f3daf975cf1
+      cachePath: io/arrow-kt/arrow-core/2.4.0/arrow-core-2.4.0.pom
+  transitiveDependencies:
+  - io.arrow-kt:arrow-core-android:2.4.0
+- id: io.arrow-kt:arrow-core-android:2.4.0
+  requestedVersion: 2.4.0
+  resolvedVersion: 2.4.0
+  artifacts:
+    aar:
+      url: https://repo1.maven.org/maven2/io/arrow-kt/arrow-core-android/2.4.0/arrow-core-android-2.4.0.aar
+      sha256: 163aa50af29b6f8a0a307b163726219cee9075b31d10f75ab5c692e6ba79086d
+      cachePath: io/arrow-kt/arrow-core-android/2.4.0/arrow-core-android-2.4.0.aar
+      extracted: io/arrow-kt/arrow-core-android/2.4.0/arrow-core-android-2.4.0-exploded
+    module:
+      url: https://repo1.maven.org/maven2/io/arrow-kt/arrow-core-android/2.4.0/arrow-core-android-2.4.0.module
+      sha256: 84f56df78d1f621143fdf0a493865cc40ad6b4dea3d438498d32bea689592107
+      cachePath: io/arrow-kt/arrow-core-android/2.4.0/arrow-core-android-2.4.0.module
+    pom:
+      url: https://repo1.maven.org/maven2/io/arrow-kt/arrow-core-android/2.4.0/arrow-core-android-2.4.0.pom
+      sha256: 433498bb32b337f189f2c8c8dd1002ea4ddcbc591bf07c15d92e46a400c407e2
+      cachePath: io/arrow-kt/arrow-core-android/2.4.0/arrow-core-android-2.4.0.pom
+  transitiveDependencies:
+  - io.arrow-kt:arrow-annotations:2.4.0
+  - io.arrow-kt:arrow-atomic:2.4.0
+  - io.arrow-kt:arrow-exception-utils:2.4.0
+  - org.jetbrains.kotlin:kotlin-stdlib:2.4.21
+  - org.jetbrains.kotlinx:library-api-watchdog-plugin-annotations:0.3.1
+- id: io.arrow-kt:arrow-exception-utils:2.4.0
+  resolvedVersion: 2.4.0
+  artifacts:
+    module:
+      url: https://repo1.maven.org/maven2/io/arrow-kt/arrow-exception-utils/2.4.0/arrow-exception-utils-2.4.0.module
+      sha256: 7688707c3576b1dec1025446a577ddea02189f5da5212473e18f20539a2ce0b2
+      cachePath: io/arrow-kt/arrow-exception-utils/2.4.0/arrow-exception-utils-2.4.0.module
+    pom:
+      url: https://repo1.maven.org/maven2/io/arrow-kt/arrow-exception-utils/2.4.0/arrow-exception-utils-2.4.0.pom
+      sha256: 4deb1102a2e2ffdeccfb6210509d268caa6bd5d6692fd2e148a01ed96620c16d
+      cachePath: io/arrow-kt/arrow-exception-utils/2.4.0/arrow-exception-utils-2.4.0.pom
+  transitiveDependencies:
+  - io.arrow-kt:arrow-exception-utils-android:2.4.0
+- id: io.arrow-kt:arrow-exception-utils-android:2.4.0
+  resolvedVersion: 2.4.0
+  artifacts:
+    aar:
+      url: https://repo1.maven.org/maven2/io/arrow-kt/arrow-exception-utils-android/2.4.0/arrow-exception-utils-android-2.4.0.aar
+      sha256: ba6075f189d4b99e1bba9f5493f801ba25ba9d8e98bc804aabad0d332b7a1bf1
+      cachePath: io/arrow-kt/arrow-exception-utils-android/2.4.0/arrow-exception-utils-android-2.4.0.aar
+      extracted: io/arrow-kt/arrow-exception-utils-android/2.4.0/arrow-exception-utils-android-2.4.0-exploded
+    module:
+      url: https://repo1.maven.org/maven2/io/arrow-kt/arrow-exception-utils-android/2.4.0/arrow-exception-utils-android-2.4.0.module
+      sha256: 5ee5baee65873aaaea24a3ccedb6ab32c0ddbe24bdf0a8524e64c5162fd22606
+      cachePath: io/arrow-kt/arrow-exception-utils-android/2.4.0/arrow-exception-utils-android-2.4.0.module
+    pom:
+      url: https://repo1.maven.org/maven2/io/arrow-kt/arrow-exception-utils-android/2.4.0/arrow-exception-utils-android-2.4.0.pom
+      sha256: 07c2c9cb74646bfbd720e16946ffd15b9d8fd431d28de1c006a88e05b86ad553
+      cachePath: io/arrow-kt/arrow-exception-utils-android/2.4.0/arrow-exception-utils-android-2.4.0.pom
+  transitiveDependencies:
+  - org.jetbrains.kotlin:kotlin-stdlib:2.4.21
+  - org.jetbrains.kotlinx:library-api-watchdog-plugin-annotations:0.3.1
 - id: junit:junit:4.13.2
   requestedVersion: 4.13.2
   resolvedVersion: 4.13.2
@@ -1984,74 +2030,74 @@ dependencies:
       sha256: 0c5ffbff9746d426b9e866ac056be28928b318a25cdc56839081ec449b29cd97
       cachePath: org/jetbrains/kotlin/kotlin-metadata-jvm/2.3.20/kotlin-metadata-jvm-2.3.20.pom
   transitiveDependencies:
-  - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
-- id: org.jetbrains.kotlin:kotlin-reflect:2.3.20
-  resolvedVersion: 2.3.20
+  - org.jetbrains.kotlin:kotlin-stdlib:2.4.21
+- id: org.jetbrains.kotlin:kotlin-reflect:2.4.21
+  resolvedVersion: 2.4.21
   artifacts:
     jar:
-      url: https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-reflect/2.3.20/kotlin-reflect-2.3.20.jar
-      sha256: e346fa3c3ff4451f5f707a312887fd4c8555da48cc15fa9db2ba93c33f89f813
-      cachePath: org/jetbrains/kotlin/kotlin-reflect/2.3.20/kotlin-reflect-2.3.20.jar
+      url: https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-reflect/2.4.21/kotlin-reflect-2.4.21.jar
+      sha256: 7c9e8bda3cafa85b65692065acd22578b2843292b4e4baa8361bdc9175746e88
+      cachePath: org/jetbrains/kotlin/kotlin-reflect/2.4.21/kotlin-reflect-2.4.21.jar
     pom:
-      url: https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-reflect/2.3.20/kotlin-reflect-2.3.20.pom
-      sha256: 8b00bd2feb2bb5538df396954174d9ddc0ec540d3412586303539b1e9655c333
-      cachePath: org/jetbrains/kotlin/kotlin-reflect/2.3.20/kotlin-reflect-2.3.20.pom
+      url: https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-reflect/2.4.21/kotlin-reflect-2.4.21.pom
+      sha256: ed535d321580ccad0f8454381126297130f1aa82c53322e11f49f93a18f75b64
+      cachePath: org/jetbrains/kotlin/kotlin-reflect/2.4.21/kotlin-reflect-2.4.21.pom
   transitiveDependencies:
-  - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
-- id: org.jetbrains.kotlin:kotlin-stdlib:2.3.20
-  resolvedVersion: 2.3.20
+  - org.jetbrains.kotlin:kotlin-stdlib:2.4.21
+- id: org.jetbrains.kotlin:kotlin-stdlib:2.4.21
+  resolvedVersion: 2.4.21
   artifacts:
     jar:
-      url: https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/2.3.20/kotlin-stdlib-2.3.20.jar
-      sha256: 0ae12504a5040ebaf37703908483420d1a5624dd1d93f357665f8c77c848a01e
-      cachePath: org/jetbrains/kotlin/kotlin-stdlib/2.3.20/kotlin-stdlib-2.3.20.jar
+      url: https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/2.4.21/kotlin-stdlib-2.4.21.jar
+      sha256: bd8250210584cb659847dce9cda660f8e9906e5def7fbebcea93dc6dcb6a88a3
+      cachePath: org/jetbrains/kotlin/kotlin-stdlib/2.4.21/kotlin-stdlib-2.4.21.jar
     module:
-      url: https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/2.3.20/kotlin-stdlib-2.3.20.module
-      sha256: f4eb344fc4d1e3a28ae16c086ec3e42f52373b466d4308182fb386e392c0efa3
-      cachePath: org/jetbrains/kotlin/kotlin-stdlib/2.3.20/kotlin-stdlib-2.3.20.module
+      url: https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/2.4.21/kotlin-stdlib-2.4.21.module
+      sha256: 03b0df67c0cd74a948a45c5b03c4bbcfb31ab9b9879fb380adf7c187b6594b7f
+      cachePath: org/jetbrains/kotlin/kotlin-stdlib/2.4.21/kotlin-stdlib-2.4.21.module
     pom:
-      url: https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/2.3.20/kotlin-stdlib-2.3.20.pom
-      sha256: c83c02d9a7e2e954730491c33c2f1dc03c27662e27b566ec2b44d2d018639b98
-      cachePath: org/jetbrains/kotlin/kotlin-stdlib/2.3.20/kotlin-stdlib-2.3.20.pom
+      url: https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/2.4.21/kotlin-stdlib-2.4.21.pom
+      sha256: b92b23ec9c444b2578b9852447565efc72c24b3ea77b4c3bf4e644f685eeef07
+      cachePath: org/jetbrains/kotlin/kotlin-stdlib/2.4.21/kotlin-stdlib-2.4.21.pom
   transitiveDependencies:
   - org.jetbrains:annotations:23.0.0
-- id: org.jetbrains.kotlin:kotlin-test:2.3.20
-  requestedVersion: 2.3.20
-  resolvedVersion: 2.3.20
+- id: org.jetbrains.kotlin:kotlin-test:2.4.21
+  requestedVersion: 2.4.21
+  resolvedVersion: 2.4.21
   artifacts:
     jar:
-      url: https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-test/2.3.20/kotlin-test-2.3.20.jar
-      sha256: d6c9ccf82f67e6cf7fdaf9e0cea419dac4dfa58620a1653d3dba45f544a289ac
-      cachePath: org/jetbrains/kotlin/kotlin-test/2.3.20/kotlin-test-2.3.20.jar
+      url: https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-test/2.4.21/kotlin-test-2.4.21.jar
+      sha256: 4b43f419bf41a9ede07094652db97b5034984a8cdc642f3c5b2bfd4767f6e365
+      cachePath: org/jetbrains/kotlin/kotlin-test/2.4.21/kotlin-test-2.4.21.jar
     module:
-      url: https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-test/2.3.20/kotlin-test-2.3.20.module
-      sha256: 1e456d246b073914861e163330d36f8383a164b06767966a549ecde437ee0496
-      cachePath: org/jetbrains/kotlin/kotlin-test/2.3.20/kotlin-test-2.3.20.module
+      url: https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-test/2.4.21/kotlin-test-2.4.21.module
+      sha256: 9073c451baeadb4e4ee813788a69f37f61778278d9b4583d4292eedeaf3d6ba0
+      cachePath: org/jetbrains/kotlin/kotlin-test/2.4.21/kotlin-test-2.4.21.module
     pom:
-      url: https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-test/2.3.20/kotlin-test-2.3.20.pom
-      sha256: 5d4f0b2f525902a046dfdd9b6654a4fe7b6c9ec49cb7b85ab8315c0eff5b73b1
-      cachePath: org/jetbrains/kotlin/kotlin-test/2.3.20/kotlin-test-2.3.20.pom
+      url: https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-test/2.4.21/kotlin-test-2.4.21.pom
+      sha256: 44f23b486c4a005b19cb6f7e4a7574395bbd188c16999ff152455acc00b78efe
+      cachePath: org/jetbrains/kotlin/kotlin-test/2.4.21/kotlin-test-2.4.21.pom
   transitiveDependencies:
-  - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
-- id: org.jetbrains.kotlin:kotlin-test-junit:2.3.20
-  requestedVersion: 2.3.20
-  resolvedVersion: 2.3.20
+  - org.jetbrains.kotlin:kotlin-stdlib:2.4.21
+- id: org.jetbrains.kotlin:kotlin-test-junit:2.4.21
+  requestedVersion: 2.4.21
+  resolvedVersion: 2.4.21
   artifacts:
     jar:
-      url: https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-test-junit/2.3.20/kotlin-test-junit-2.3.20.jar
-      sha256: a1c7f029c044553f1d425ec5810ca7997325e8c181fe92cce0cf0d4a2b0be727
-      cachePath: org/jetbrains/kotlin/kotlin-test-junit/2.3.20/kotlin-test-junit-2.3.20.jar
+      url: https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-test-junit/2.4.21/kotlin-test-junit-2.4.21.jar
+      sha256: ed178dcb76ea94acc8e9317178213a65092f4ecd0133ba748b23c40a11865ebd
+      cachePath: org/jetbrains/kotlin/kotlin-test-junit/2.4.21/kotlin-test-junit-2.4.21.jar
     module:
-      url: https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-test-junit/2.3.20/kotlin-test-junit-2.3.20.module
-      sha256: 3f83a74aea37fbd65d532354a838e18601a65d1815a1d60347b149ff96e9983a
-      cachePath: org/jetbrains/kotlin/kotlin-test-junit/2.3.20/kotlin-test-junit-2.3.20.module
+      url: https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-test-junit/2.4.21/kotlin-test-junit-2.4.21.module
+      sha256: b4ad48b5ab0e8f34371fcb3b28f0898213ead94fc42554d29b8ceb3b668f1569
+      cachePath: org/jetbrains/kotlin/kotlin-test-junit/2.4.21/kotlin-test-junit-2.4.21.module
     pom:
-      url: https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-test-junit/2.3.20/kotlin-test-junit-2.3.20.pom
-      sha256: faef93830e3ed9ed5bd7f12e9aab428ee1e96281bac47f4f2245e62ab8d175ec
-      cachePath: org/jetbrains/kotlin/kotlin-test-junit/2.3.20/kotlin-test-junit-2.3.20.pom
+      url: https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-test-junit/2.4.21/kotlin-test-junit-2.4.21.pom
+      sha256: 78efaa3352a96aa68fcc265e87154a6a0b2ef6ffd9da228b9315e04447ee97fd
+      cachePath: org/jetbrains/kotlin/kotlin-test-junit/2.4.21/kotlin-test-junit-2.4.21.pom
   transitiveDependencies:
   - junit:junit:4.13.2
-  - org.jetbrains.kotlin:kotlin-test:2.3.20
+  - org.jetbrains.kotlin:kotlin-test:2.4.21
 - id: org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0
   resolvedVersion: 1.11.0
   artifacts:
@@ -2068,7 +2114,7 @@ dependencies:
       sha256: 224567420d3e0ed5fef40f789fded45dfd51b162319e28d77d3c9a8dec4821b8
       cachePath: org/jetbrains/kotlinx/kotlinx-coroutines-android/1.11.0/kotlinx-coroutines-android-1.11.0.pom
   transitiveDependencies:
-  - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
+  - org.jetbrains.kotlin:kotlin-stdlib:2.4.21
   - org.jetbrains.kotlinx:kotlinx-coroutines-bom:1.11.0
   - org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0
 - id: org.jetbrains.kotlinx:kotlinx-coroutines-bom:1.11.0
@@ -2111,7 +2157,7 @@ dependencies:
       cachePath: org/jetbrains/kotlinx/kotlinx-coroutines-core-jvm/1.11.0/kotlinx-coroutines-core-jvm-1.11.0.pom
   transitiveDependencies:
   - org.jetbrains:annotations:23.0.0
-  - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
+  - org.jetbrains.kotlin:kotlin-stdlib:2.4.21
   - org.jetbrains.kotlinx:kotlinx-coroutines-bom:1.11.0
 - id: org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.11.0
   resolvedVersion: 1.11.0
@@ -2130,7 +2176,7 @@ dependencies:
       cachePath: org/jetbrains/kotlinx/kotlinx-coroutines-play-services/1.11.0/kotlinx-coroutines-play-services-1.11.0.pom
   transitiveDependencies:
   - com.google.android.gms:play-services-tasks:18.2.0
-  - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
+  - org.jetbrains.kotlin:kotlin-stdlib:2.4.21
   - org.jetbrains.kotlinx:kotlinx-coroutines-bom:1.11.0
   - org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0
 - id: org.jetbrains.kotlinx:kotlinx-coroutines-test:1.11.0
@@ -2165,41 +2211,41 @@ dependencies:
       cachePath: org/jetbrains/kotlinx/kotlinx-coroutines-test-jvm/1.11.0/kotlinx-coroutines-test-jvm-1.11.0.pom
   transitiveDependencies:
   - org.jetbrains:annotations:23.0.0
-  - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
+  - org.jetbrains.kotlin:kotlin-stdlib:2.4.21
   - org.jetbrains.kotlinx:kotlinx-coroutines-bom:1.11.0
   - org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0
-- id: org.jetbrains.kotlinx:kotlinx-datetime:0.8.0
-  requestedVersion: 0.8.0
-  resolvedVersion: 0.8.0
+- id: org.jetbrains.kotlinx:kotlinx-datetime:0.9.1
+  requestedVersion: 0.9.1
+  resolvedVersion: 0.9.1
   artifacts:
     module:
-      url: https://repo1.maven.org/maven2/org/jetbrains/kotlinx/kotlinx-datetime/0.8.0/kotlinx-datetime-0.8.0.module
-      sha256: 34793c0991afd4d6cd0df8737d5c380fb84da097147c70ecec1a1d68b06ccc63
-      cachePath: org/jetbrains/kotlinx/kotlinx-datetime/0.8.0/kotlinx-datetime-0.8.0.module
+      url: https://repo1.maven.org/maven2/org/jetbrains/kotlinx/kotlinx-datetime/0.9.1/kotlinx-datetime-0.9.1.module
+      sha256: 014577f34bfc9abd66311cb8af46f2d839677ef02a6162e9f935d78e225603ad
+      cachePath: org/jetbrains/kotlinx/kotlinx-datetime/0.9.1/kotlinx-datetime-0.9.1.module
     pom:
-      url: https://repo1.maven.org/maven2/org/jetbrains/kotlinx/kotlinx-datetime/0.8.0/kotlinx-datetime-0.8.0.pom
-      sha256: f34c1faf46e5406e72e63cb38ea3e43ee8dfed31c2bf41660c12f25b4678b5a9
-      cachePath: org/jetbrains/kotlinx/kotlinx-datetime/0.8.0/kotlinx-datetime-0.8.0.pom
+      url: https://repo1.maven.org/maven2/org/jetbrains/kotlinx/kotlinx-datetime/0.9.1/kotlinx-datetime-0.9.1.pom
+      sha256: aba2b153508633dee21a08add0fd5fdcc38fa882898c0f5302633d721f942426
+      cachePath: org/jetbrains/kotlinx/kotlinx-datetime/0.9.1/kotlinx-datetime-0.9.1.pom
   transitiveDependencies:
-  - org.jetbrains.kotlinx:kotlinx-datetime-jvm:0.8.0
-- id: org.jetbrains.kotlinx:kotlinx-datetime-jvm:0.8.0
-  requestedVersion: 0.8.0
-  resolvedVersion: 0.8.0
+  - org.jetbrains.kotlinx:kotlinx-datetime-jvm:0.9.1
+- id: org.jetbrains.kotlinx:kotlinx-datetime-jvm:0.9.1
+  requestedVersion: 0.9.1
+  resolvedVersion: 0.9.1
   artifacts:
     jar:
-      url: https://repo1.maven.org/maven2/org/jetbrains/kotlinx/kotlinx-datetime-jvm/0.8.0/kotlinx-datetime-jvm-0.8.0.jar
-      sha256: ee44b51f8977c2f51d575299a4fc6782ab3700eba4cfc7fad548cced1543936a
-      cachePath: org/jetbrains/kotlinx/kotlinx-datetime-jvm/0.8.0/kotlinx-datetime-jvm-0.8.0.jar
+      url: https://repo1.maven.org/maven2/org/jetbrains/kotlinx/kotlinx-datetime-jvm/0.9.1/kotlinx-datetime-jvm-0.9.1.jar
+      sha256: d059881ebfbd404eaaab6ade0f8a1a5f866a28ced27abb46ded187e397bc37c3
+      cachePath: org/jetbrains/kotlinx/kotlinx-datetime-jvm/0.9.1/kotlinx-datetime-jvm-0.9.1.jar
     module:
-      url: https://repo1.maven.org/maven2/org/jetbrains/kotlinx/kotlinx-datetime-jvm/0.8.0/kotlinx-datetime-jvm-0.8.0.module
-      sha256: 5fe52da3877cebe3eae765f9dea8758009a894d2441cdd6e8ac6fba538f171e7
-      cachePath: org/jetbrains/kotlinx/kotlinx-datetime-jvm/0.8.0/kotlinx-datetime-jvm-0.8.0.module
+      url: https://repo1.maven.org/maven2/org/jetbrains/kotlinx/kotlinx-datetime-jvm/0.9.1/kotlinx-datetime-jvm-0.9.1.module
+      sha256: e8c0052cf527753d11657e3ade4128ca875db8ba4a7c86798141ce6a969af971
+      cachePath: org/jetbrains/kotlinx/kotlinx-datetime-jvm/0.9.1/kotlinx-datetime-jvm-0.9.1.module
     pom:
-      url: https://repo1.maven.org/maven2/org/jetbrains/kotlinx/kotlinx-datetime-jvm/0.8.0/kotlinx-datetime-jvm-0.8.0.pom
-      sha256: 66a49c6f5379910651a2732ab73858f888a686a569c9b1cbf2f600a034582827
-      cachePath: org/jetbrains/kotlinx/kotlinx-datetime-jvm/0.8.0/kotlinx-datetime-jvm-0.8.0.pom
+      url: https://repo1.maven.org/maven2/org/jetbrains/kotlinx/kotlinx-datetime-jvm/0.9.1/kotlinx-datetime-jvm-0.9.1.pom
+      sha256: 1a416ead082e2561b30b1875380af2ab8534d93b04f8706dbfc87a9a05ec7598
+      cachePath: org/jetbrains/kotlinx/kotlinx-datetime-jvm/0.9.1/kotlinx-datetime-jvm-0.9.1.pom
   transitiveDependencies:
-  - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
+  - org.jetbrains.kotlin:kotlin-stdlib:2.4.21
 - id: org.jetbrains.kotlinx:kotlinx-serialization-bom:1.8.1
   resolvedVersion: 1.8.1
   artifacts:
@@ -2237,7 +2283,7 @@ dependencies:
       sha256: 446655e8d43828bfbb387ce9d151a9371a3092b48b909e80606b53fc58979e28
       cachePath: org/jetbrains/kotlinx/kotlinx-serialization-core-jvm/1.8.1/kotlinx-serialization-core-jvm-1.8.1.pom
   transitiveDependencies:
-  - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
+  - org.jetbrains.kotlin:kotlin-stdlib:2.4.21
   - org.jetbrains.kotlinx:kotlinx-serialization-bom:1.8.1
 - id: org.jetbrains.kotlinx:kotlinx-serialization-json:1.8.1
   resolvedVersion: 1.8.1
@@ -2268,9 +2314,39 @@ dependencies:
       sha256: d665d6b41fe058f666a6f386ad2e49cc101ef8fd2eefefefcbc111e91ee82436
       cachePath: org/jetbrains/kotlinx/kotlinx-serialization-json-jvm/1.8.1/kotlinx-serialization-json-jvm-1.8.1.pom
   transitiveDependencies:
-  - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
+  - org.jetbrains.kotlin:kotlin-stdlib:2.4.21
   - org.jetbrains.kotlinx:kotlinx-serialization-bom:1.8.1
   - org.jetbrains.kotlinx:kotlinx-serialization-core:1.8.1
+- id: org.jetbrains.kotlinx:library-api-watchdog-plugin-annotations:0.3.1
+  resolvedVersion: 0.3.1
+  artifacts:
+    module:
+      url: https://repo1.maven.org/maven2/org/jetbrains/kotlinx/library-api-watchdog-plugin-annotations/0.3.1/library-api-watchdog-plugin-annotations-0.3.1.module
+      sha256: b863d0fe24bce3346c60cc8515a89abe2763add047e6d94c31ac260b9c00096c
+      cachePath: org/jetbrains/kotlinx/library-api-watchdog-plugin-annotations/0.3.1/library-api-watchdog-plugin-annotations-0.3.1.module
+    pom:
+      url: https://repo1.maven.org/maven2/org/jetbrains/kotlinx/library-api-watchdog-plugin-annotations/0.3.1/library-api-watchdog-plugin-annotations-0.3.1.pom
+      sha256: 3812642ab3e28f50a3ad3d0b308f0850626144a190427e94845488d435fc0abe
+      cachePath: org/jetbrains/kotlinx/library-api-watchdog-plugin-annotations/0.3.1/library-api-watchdog-plugin-annotations-0.3.1.pom
+  transitiveDependencies:
+  - org.jetbrains.kotlinx:library-api-watchdog-plugin-annotations-jvm:0.3.1
+- id: org.jetbrains.kotlinx:library-api-watchdog-plugin-annotations-jvm:0.3.1
+  resolvedVersion: 0.3.1
+  artifacts:
+    jar:
+      url: https://repo1.maven.org/maven2/org/jetbrains/kotlinx/library-api-watchdog-plugin-annotations-jvm/0.3.1/library-api-watchdog-plugin-annotations-jvm-0.3.1.jar
+      sha256: 341f513db3378ff8acda50864d3e3590316cd6c8168e49331cc93ee9422684df
+      cachePath: org/jetbrains/kotlinx/library-api-watchdog-plugin-annotations-jvm/0.3.1/library-api-watchdog-plugin-annotations-jvm-0.3.1.jar
+    module:
+      url: https://repo1.maven.org/maven2/org/jetbrains/kotlinx/library-api-watchdog-plugin-annotations-jvm/0.3.1/library-api-watchdog-plugin-annotations-jvm-0.3.1.module
+      sha256: d0d726aac93e941a03e36055f9060af9f1b3f0ee0bca58fe35e4f61b9a6b151a
+      cachePath: org/jetbrains/kotlinx/library-api-watchdog-plugin-annotations-jvm/0.3.1/library-api-watchdog-plugin-annotations-jvm-0.3.1.module
+    pom:
+      url: https://repo1.maven.org/maven2/org/jetbrains/kotlinx/library-api-watchdog-plugin-annotations-jvm/0.3.1/library-api-watchdog-plugin-annotations-jvm-0.3.1.pom
+      sha256: 3176502262834efad3355bb9134e96af425f5d9dc9d3d7d0d02ac66575064230
+      cachePath: org/jetbrains/kotlinx/library-api-watchdog-plugin-annotations-jvm/0.3.1/library-api-watchdog-plugin-annotations-jvm-0.3.1.pom
+  transitiveDependencies:
+  - org.jetbrains.kotlin:kotlin-stdlib:2.4.21
 - id: org.jspecify:jspecify:1.0.0
   resolvedVersion: 1.0.0
   artifacts:
@@ -2286,6 +2362,21 @@ dependencies:
       url: https://repo1.maven.org/maven2/org/jspecify/jspecify/1.0.0/jspecify-1.0.0.pom
       sha256: cdab929a3b95211f43d2090c5e2d0dfe8465960e378bc32b35841dab324433a6
       cachePath: org/jspecify/jspecify/1.0.0/jspecify-1.0.0.pom
+- id: org.jspecify:jspecify:1.0.1
+  resolvedVersion: 1.0.1
+  artifacts:
+    jar:
+      url: https://repo1.maven.org/maven2/org/jspecify/jspecify/1.0.1/jspecify-1.0.1.jar
+      sha256: 070d75f261fe4c5b8202508366715f7f2d4660f88c8ef7e6d3575e48c9683b66
+      cachePath: org/jspecify/jspecify/1.0.1/jspecify-1.0.1.jar
+    module:
+      url: https://repo1.maven.org/maven2/org/jspecify/jspecify/1.0.1/jspecify-1.0.1.module
+      sha256: 6835d6ac762a99c85e6c3ba6c942be2c6997aaec98f07dedfe9917dae22bda96
+      cachePath: org/jspecify/jspecify/1.0.1/jspecify-1.0.1.module
+    pom:
+      url: https://repo1.maven.org/maven2/org/jspecify/jspecify/1.0.1/jspecify-1.0.1.pom
+      sha256: 55b38bf1a7b1d8ea518cf2f4f3ae9aaa236e61bbf0b6bd31ffb49753a059dd5e
+      cachePath: org/jspecify/jspecify/1.0.1/jspecify-1.0.1.pom
 - id: org.xerial:sqlite-jdbc:3.50.3.0
   resolvedVersion: 3.50.3.0
   artifacts:

@@ -7,6 +7,7 @@ android:
     version:
       release:
         apiLevel: 37
+        minorApiLevel: 1
   minSdk:
     version:
       release:
@@ -23,24 +24,24 @@ android:
       - //feature/today
       - //feature/widget
     maven:
-      - org.jetbrains.kotlinx:kotlinx-serialization-core:1.8.1
-      - androidx.core:core-ktx:1.19.1
-      - androidx.lifecycle:lifecycle-runtime-ktx:2.11.0
+      - org.jetbrains.kotlinx:kotlinx-serialization-core:1.13.0
+      - androidx.core:core-ktx:1.20.0
+      - androidx.lifecycle:lifecycle-runtime-ktx:2.11.1
       - androidx.activity:activity-compose:1.13.1
-      - androidx.lifecycle:lifecycle-runtime-compose:2.11.0
-      - androidx.lifecycle:lifecycle-viewmodel-compose:2.11.0
-      - androidx.compose.ui:ui:1.12.1
-      - androidx.compose.ui:ui-tooling-preview:1.12.1
-      - androidx.compose.material3:material3:1.4.0
-      - androidx.navigation3:navigation3-ui:1.2.0
-      - androidx.navigation3:navigation3-runtime:1.2.0
-      - androidx.lifecycle:lifecycle-viewmodel-navigation3:2.11.0
-      - androidx.compose.ui:ui-tooling:1.12.1
-      - androidx.compose.ui:ui-test-manifest:1.12.1
+      - androidx.lifecycle:lifecycle-runtime-compose:2.11.1
+      - androidx.lifecycle:lifecycle-viewmodel-compose:2.11.1
+      - androidx.compose.ui:ui:1.13.1
+      - androidx.compose.ui:ui-tooling-preview:1.13.1
+      - androidx.compose.material3:material3:1.5.0
+      - androidx.navigation3:navigation3-ui:1.2.2
+      - androidx.navigation3:navigation3-runtime:1.2.2
+      - androidx.lifecycle:lifecycle-viewmodel-navigation3:2.11.1
+      - androidx.compose.ui:ui-tooling:1.13.1
+      - androidx.compose.ui:ui-test-manifest:1.13.1
   tests:
     test:
       dependencies:
         maven:
           - junit:junit:4.13.2
-          - org.jetbrains.kotlin:kotlin-test:2.3.20
-          - org.jetbrains.kotlin:kotlin-test-junit:2.3.20
+          - org.jetbrains.kotlin:kotlin-test:2.4.21
+          - org.jetbrains.kotlin:kotlin-test-junit:2.4.21

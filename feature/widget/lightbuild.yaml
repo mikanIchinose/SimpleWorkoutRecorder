@@ -7,6 +7,7 @@ android:
     version:
       release:
         apiLevel: 37
+        minorApiLevel: 1
   minSdk:
     version:
       release:
@@ -17,15 +18,15 @@ android:
       - //core/model
       - //core/recorder
     maven:
-      - androidx.compose.ui:ui:1.12.1
-      - androidx.compose.material3:material3:1.4.0
+      - androidx.compose.ui:ui:1.13.1
+      - androidx.compose.material3:material3:1.5.0
       - androidx.glance:glance-appwidget:1.2.0
       # 直接は使わない。書かないと、本体の lifecycle-service などが glance の求める 2.9.4 に下がる
-      - androidx.lifecycle:lifecycle-runtime-ktx:2.11.0
+      - androidx.lifecycle:lifecycle-runtime-ktx:2.11.1
   tests:
     test:
       dependencies:
         maven:
           - junit:junit:4.13.2
-          - org.jetbrains.kotlin:kotlin-test:2.3.20
-          - org.jetbrains.kotlin:kotlin-test-junit:2.3.20
+          - org.jetbrains.kotlin:kotlin-test:2.4.21
+          - org.jetbrains.kotlin:kotlin-test-junit:2.4.21

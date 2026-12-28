@@ -42,7 +42,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
 import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.LocalDate
-import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
 import kotlinx.datetime.minus
 import kotlinx.datetime.plus
 
@@ -210,7 +210,7 @@ class WorkoutRecorder internal constructor(
         @Synchronized
         fun get(context: Context): WorkoutRecorder = instance ?: WorkoutRecorder(
             db = Room.databaseBuilder<WorkoutDatabase>(context.applicationContext, "workout.db").configured().build(),
-            clock = WallClock(Clock.System) { TimeZone.currentSystemDefault() },
+            clock = WallClock(Clock.System) { TimeZoneContext.System.currentTimeZone() },
             enqueueSync = { enqueueSyncWork(context.applicationContext) },
             auth = GoogleAuth(context.applicationContext),
         ).also { instance = it }
