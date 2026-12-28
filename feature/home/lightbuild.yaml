@@ -19,7 +19,7 @@ android:
       - //core/model
       - //core/components
     maven:
-      - app.cash.molecule:molecule-runtime:2.2.0
+      - app.cash.molecule:molecule-runtime:2.3.0
       - androidx.lifecycle:lifecycle-runtime-compose:2.11.0
       - androidx.lifecycle:lifecycle-viewmodel-compose:2.11.0
       - androidx.compose.ui:ui:1.12.1
