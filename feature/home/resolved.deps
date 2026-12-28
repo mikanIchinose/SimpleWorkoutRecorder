@@ -95,9 +95,9 @@ sourceSets:
   - androidx.lifecycle:lifecycle-viewmodel-savedstate-android:2.11.1
   - androidx.loader:loader:1.1.0:
       compile: 'off'
-  - androidx.navigation3:navigation3-runtime:1.2.0
-  - androidx.navigation3:navigation3-runtime-android:1.2.0
-  - androidx.navigation3:navigation3-ui-android:1.2.0
+  - androidx.navigation3:navigation3-runtime:1.2.2
+  - androidx.navigation3:navigation3-runtime-android:1.2.2
+  - androidx.navigation3:navigation3-ui-android:1.2.2
   - androidx.navigationevent:navigationevent:1.1.1
   - androidx.navigationevent:navigationevent-android:1.1.1
   - androidx.navigationevent:navigationevent-compose:1.1.1
@@ -298,9 +298,9 @@ sourceSets:
   - androidx.lifecycle:lifecycle-viewmodel-savedstate-android:2.11.1
   - androidx.loader:loader:1.1.0:
       compile: 'off'
-  - androidx.navigation3:navigation3-runtime:1.2.0
-  - androidx.navigation3:navigation3-runtime-android:1.2.0
-  - androidx.navigation3:navigation3-ui-android:1.2.0
+  - androidx.navigation3:navigation3-runtime:1.2.2
+  - androidx.navigation3:navigation3-runtime-android:1.2.2
+  - androidx.navigation3:navigation3-ui-android:1.2.2
   - androidx.navigationevent:navigationevent:1.1.1
   - androidx.navigationevent:navigationevent-android:1.1.1
   - androidx.navigationevent:navigationevent-compose:1.1.1
@@ -2178,35 +2178,35 @@ dependencies:
   - androidx.core:core:1.12.0
   - androidx.lifecycle:lifecycle-livedata-core:2.6.2
   - androidx.lifecycle:lifecycle-viewmodel:2.6.2
-- id: androidx.navigation3:navigation3-runtime:1.2.0
-  resolvedVersion: 1.2.0
+- id: androidx.navigation3:navigation3-runtime:1.2.2
+  resolvedVersion: 1.2.2
   artifacts:
     module:
-      url: https://dl.google.com/dl/android/maven2/androidx/navigation3/navigation3-runtime/1.2.0/navigation3-runtime-1.2.0.module
-      sha256: ff14442bf489768bbd2126536921a4d007bdf2d117b2c0451be67cd58eb66a21
-      cachePath: androidx/navigation3/navigation3-runtime/1.2.0/navigation3-runtime-1.2.0.module
+      url: https://dl.google.com/dl/android/maven2/androidx/navigation3/navigation3-runtime/1.2.2/navigation3-runtime-1.2.2.module
+      sha256: f9b970efe707087633c2760eadc3392731648e97aaf509b85802ffb9f31f848a
+      cachePath: androidx/navigation3/navigation3-runtime/1.2.2/navigation3-runtime-1.2.2.module
     pom:
-      url: https://dl.google.com/dl/android/maven2/androidx/navigation3/navigation3-runtime/1.2.0/navigation3-runtime-1.2.0.pom
-      sha256: f1af9d890239760a061a862e4760a89ba02e2f6543cbadf2af7d785a73637087
-      cachePath: androidx/navigation3/navigation3-runtime/1.2.0/navigation3-runtime-1.2.0.pom
+      url: https://dl.google.com/dl/android/maven2/androidx/navigation3/navigation3-runtime/1.2.2/navigation3-runtime-1.2.2.pom
+      sha256: a5c2f44e0e5cb04230fc1c4c93d4a260f96bab42a1a1033efa7a4ef1dc151c89
+      cachePath: androidx/navigation3/navigation3-runtime/1.2.2/navigation3-runtime-1.2.2.pom
   transitiveDependencies:
-  - androidx.navigation3:navigation3-runtime-android:1.2.0
-- id: androidx.navigation3:navigation3-runtime-android:1.2.0
-  resolvedVersion: 1.2.0
+  - androidx.navigation3:navigation3-runtime-android:1.2.2
+- id: androidx.navigation3:navigation3-runtime-android:1.2.2
+  resolvedVersion: 1.2.2
   artifacts:
     aar:
-      url: https://dl.google.com/dl/android/maven2/androidx/navigation3/navigation3-runtime-android/1.2.0/navigation3-runtime-android-1.2.0.aar
-      sha256: f48515e309202935758c709ae9bfbb09c26922d70cea77123683497ed6a833b9
-      cachePath: androidx/navigation3/navigation3-runtime-android/1.2.0/navigation3-runtime-android-1.2.0.aar
-      extracted: androidx/navigation3/navigation3-runtime-android/1.2.0/navigation3-runtime-android-1.2.0-exploded
+      url: https://dl.google.com/dl/android/maven2/androidx/navigation3/navigation3-runtime-android/1.2.2/navigation3-runtime-android-1.2.2.aar
+      sha256: 4efd6b6f1d8a924f6276607b25b0d3291988c2c7347aa6a2335c2bc2c28a0443
+      cachePath: androidx/navigation3/navigation3-runtime-android/1.2.2/navigation3-runtime-android-1.2.2.aar
+      extracted: androidx/navigation3/navigation3-runtime-android/1.2.2/navigation3-runtime-android-1.2.2-exploded
     module:
-      url: https://dl.google.com/dl/android/maven2/androidx/navigation3/navigation3-runtime-android/1.2.0/navigation3-runtime-android-1.2.0.module
-      sha256: eac45398c72fce7ef78aa3ca0f9ade6d434a7bae2e663b7d563d00c0f86f6fcf
-      cachePath: androidx/navigation3/navigation3-runtime-android/1.2.0/navigation3-runtime-android-1.2.0.module
+      url: https://dl.google.com/dl/android/maven2/androidx/navigation3/navigation3-runtime-android/1.2.2/navigation3-runtime-android-1.2.2.module
+      sha256: 5bb48eb8943a743a10d4b8d23d06aa668a413ee0d4a80638eea25f976b3e59d8
+      cachePath: androidx/navigation3/navigation3-runtime-android/1.2.2/navigation3-runtime-android-1.2.2.module
     pom:
-      url: https://dl.google.com/dl/android/maven2/androidx/navigation3/navigation3-runtime-android/1.2.0/navigation3-runtime-android-1.2.0.pom
-      sha256: fe00415e68a243caf20c4fe39747de2ab421025a85f6d80d99755bb4fcfb74b2
-      cachePath: androidx/navigation3/navigation3-runtime-android/1.2.0/navigation3-runtime-android-1.2.0.pom
+      url: https://dl.google.com/dl/android/maven2/androidx/navigation3/navigation3-runtime-android/1.2.2/navigation3-runtime-android-1.2.2.pom
+      sha256: 99d99881b130f8fe337119ab674176c8ce04ff815f282cb7c0d021f3e422e1f3
+      cachePath: androidx/navigation3/navigation3-runtime-android/1.2.2/navigation3-runtime-android-1.2.2.pom
   transitiveDependencies:
   - androidx.collection:collection:1.6.0
   - androidx.compose.runtime:runtime:1.13.1
@@ -2218,37 +2218,37 @@ dependencies:
   - androidx.savedstate:savedstate-compose:1.5.0
   - org.jetbrains.kotlin:kotlin-stdlib:2.4.21
   - org.jetbrains.kotlinx:kotlinx-serialization-core:1.7.3
-- id: androidx.navigation3:navigation3-ui:1.2.0
-  requestedVersion: 1.2.0
-  resolvedVersion: 1.2.0
+- id: androidx.navigation3:navigation3-ui:1.2.2
+  requestedVersion: 1.2.2
+  resolvedVersion: 1.2.2
   artifacts:
     module:
-      url: https://dl.google.com/dl/android/maven2/androidx/navigation3/navigation3-ui/1.2.0/navigation3-ui-1.2.0.module
-      sha256: 122c7fabde2f429e918dc78bbbf96aae6e20efdcabe1fff661bfeeb9cd9d8f28
-      cachePath: androidx/navigation3/navigation3-ui/1.2.0/navigation3-ui-1.2.0.module
+      url: https://dl.google.com/dl/android/maven2/androidx/navigation3/navigation3-ui/1.2.2/navigation3-ui-1.2.2.module
+      sha256: 84d2934797315e9d724eb5a66af7a30ca890ffa01eda3d81161a55a8c494f761
+      cachePath: androidx/navigation3/navigation3-ui/1.2.2/navigation3-ui-1.2.2.module
     pom:
-      url: https://dl.google.com/dl/android/maven2/androidx/navigation3/navigation3-ui/1.2.0/navigation3-ui-1.2.0.pom
-      sha256: f149e38bc5729b08530ed0dca268cb7a0234bcec1a3077fca0b9efc2e42aebdf
-      cachePath: androidx/navigation3/navigation3-ui/1.2.0/navigation3-ui-1.2.0.pom
+      url: https://dl.google.com/dl/android/maven2/androidx/navigation3/navigation3-ui/1.2.2/navigation3-ui-1.2.2.pom
+      sha256: 0cab8275309f579ac2d65a28474ab91b06fdec05f9a30fa076673d767d78ab88
+      cachePath: androidx/navigation3/navigation3-ui/1.2.2/navigation3-ui-1.2.2.pom
   transitiveDependencies:
-  - androidx.navigation3:navigation3-ui-android:1.2.0
-- id: androidx.navigation3:navigation3-ui-android:1.2.0
-  requestedVersion: 1.2.0
-  resolvedVersion: 1.2.0
+  - androidx.navigation3:navigation3-ui-android:1.2.2
+- id: androidx.navigation3:navigation3-ui-android:1.2.2
+  requestedVersion: 1.2.2
+  resolvedVersion: 1.2.2
   artifacts:
     aar:
-      url: https://dl.google.com/dl/android/maven2/androidx/navigation3/navigation3-ui-android/1.2.0/navigation3-ui-android-1.2.0.aar
-      sha256: ce00086ea93af85e1adc332afae5b260707b8c6c75faa05f0fdc22995bad3173
-      cachePath: androidx/navigation3/navigation3-ui-android/1.2.0/navigation3-ui-android-1.2.0.aar
-      extracted: androidx/navigation3/navigation3-ui-android/1.2.0/navigation3-ui-android-1.2.0-exploded
+      url: https://dl.google.com/dl/android/maven2/androidx/navigation3/navigation3-ui-android/1.2.2/navigation3-ui-android-1.2.2.aar
+      sha256: 2da1cfacc2370c400cf969bc61986fe72ca9ac1185bb5b1f6fd2c127c2685991
+      cachePath: androidx/navigation3/navigation3-ui-android/1.2.2/navigation3-ui-android-1.2.2.aar
+      extracted: androidx/navigation3/navigation3-ui-android/1.2.2/navigation3-ui-android-1.2.2-exploded
     module:
-      url: https://dl.google.com/dl/android/maven2/androidx/navigation3/navigation3-ui-android/1.2.0/navigation3-ui-android-1.2.0.module
-      sha256: 6df7c967a6481cd109fcab88111aa833def6f92cb4df02c9c337867b190af184
-      cachePath: androidx/navigation3/navigation3-ui-android/1.2.0/navigation3-ui-android-1.2.0.module
+      url: https://dl.google.com/dl/android/maven2/androidx/navigation3/navigation3-ui-android/1.2.2/navigation3-ui-android-1.2.2.module
+      sha256: c61746c405adff6b8e72f68aea059d1df4ee2b56e547f52a5f86e472ea4b90dc
+      cachePath: androidx/navigation3/navigation3-ui-android/1.2.2/navigation3-ui-android-1.2.2.module
     pom:
-      url: https://dl.google.com/dl/android/maven2/androidx/navigation3/navigation3-ui-android/1.2.0/navigation3-ui-android-1.2.0.pom
-      sha256: 81f66d56b43d9cfc396fa00e5cbabd7ad155ec6f6c96e2db762af2de86035d9d
-      cachePath: androidx/navigation3/navigation3-ui-android/1.2.0/navigation3-ui-android-1.2.0.pom
+      url: https://dl.google.com/dl/android/maven2/androidx/navigation3/navigation3-ui-android/1.2.2/navigation3-ui-android-1.2.2.pom
+      sha256: bfea9566e45b05139e783810ea83a3976007a009f91cdbc13687a72ee3f8c9c8
+      cachePath: androidx/navigation3/navigation3-ui-android/1.2.2/navigation3-ui-android-1.2.2.pom
   transitiveDependencies:
   - androidx.activity:activity-compose:1.12.0
   - androidx.annotation:annotation:1.9.1
@@ -2259,7 +2259,7 @@ dependencies:
   - androidx.compose.ui:ui:1.13.1
   - androidx.lifecycle:lifecycle-runtime:2.11.1
   - androidx.lifecycle:lifecycle-runtime-compose:2.11.1
-  - androidx.navigation3:navigation3-runtime:1.2.0
+  - androidx.navigation3:navigation3-runtime:1.2.2
   - androidx.navigationevent:navigationevent-compose:1.1.1
   - androidx.savedstate:savedstate:1.5.0
   - androidx.savedstate:savedstate-compose:1.5.0
