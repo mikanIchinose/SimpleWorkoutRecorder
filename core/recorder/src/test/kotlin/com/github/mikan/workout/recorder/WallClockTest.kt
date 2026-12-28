@@ -7,10 +7,11 @@ import kotlin.time.Duration.Companion.hours
 import kotlin.time.Instant
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
 
 class WallClockTest {
-    private val tokyo = TimeZone.of("Asia/Tokyo")
-    private val newYork = TimeZone.of("America/New_York")
+    private val tokyo = TimeZoneContext.System.get("Asia/Tokyo")
+    private val newYork = TimeZoneContext.System.get("America/New_York")
 
     private fun clockAt(instant: String, zone: () -> TimeZone) =
         WallClock(object : Clock { override fun now() = Instant.parse(instant) }, zone)

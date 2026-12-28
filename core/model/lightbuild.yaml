@@ -14,7 +14,7 @@ android:
         apiLevel: 26
   dependencies:
     maven:
-      - org.jetbrains.kotlinx:kotlinx-datetime:0.8.0:
+      - org.jetbrains.kotlinx:kotlinx-datetime:0.9.1:
           compile: public
   tests:
     test:
