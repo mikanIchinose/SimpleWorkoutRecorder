@@ -76,8 +76,8 @@ sourceSets:
   - androidx.concurrent:concurrent-futures:1.1.0
   - androidx.concurrent:concurrent-futures-ktx:1.1.0:
       compile: 'off'
-  - androidx.core:core:1.19.1
-  - androidx.core:core-ktx:1.19.1
+  - androidx.core:core:1.20.0
+  - androidx.core:core-ktx:1.20.0
   - androidx.core:core-remoteviews:1.1.0:
       compile: 'off'
   - androidx.core:core-viewtree:1.0.0
@@ -315,8 +315,8 @@ sourceSets:
   - androidx.concurrent:concurrent-futures:1.1.0
   - androidx.concurrent:concurrent-futures-ktx:1.1.0:
       compile: 'off'
-  - androidx.core:core:1.19.1
-  - androidx.core:core-ktx:1.19.1
+  - androidx.core:core:1.20.0
+  - androidx.core:core-ktx:1.20.0
   - androidx.core:core-remoteviews:1.1.0:
       compile: 'off'
   - androidx.core:core-viewtree:1.0.0
@@ -502,7 +502,7 @@ dependencies:
       cachePath: androidx/activity/activity/1.13.1/activity-1.13.1.pom
   transitiveDependencies:
   - androidx.annotation:annotation:1.10.0
-  - androidx.core:core-ktx:1.19.1
+  - androidx.core:core-ktx:1.20.0
   - androidx.core:core-viewtree:1.0.0
   - androidx.lifecycle:lifecycle-common:2.11.0
   - androidx.lifecycle:lifecycle-runtime:2.11.0
@@ -536,7 +536,7 @@ dependencies:
   - androidx.compose.runtime:runtime:1.12.1
   - androidx.compose.runtime:runtime-saveable:1.12.1
   - androidx.compose.ui:ui:1.12.1
-  - androidx.core:core-ktx:1.19.1
+  - androidx.core:core-ktx:1.20.0
   - androidx.lifecycle:lifecycle-common:2.11.0
   - androidx.lifecycle:lifecycle-runtime:2.11.0
   - androidx.lifecycle:lifecycle-runtime-compose:2.11.0
@@ -664,7 +664,7 @@ dependencies:
       sha256: 3677abead5d4e06cf76cbacb954151e051779c2274494451fb424e375aa9e450
       cachePath: androidx/autofill/autofill/1.0.0/autofill-1.0.0.pom
   transitiveDependencies:
-  - androidx.core:core:1.19.1
+  - androidx.core:core:1.20.0
 - id: androidx.collection:collection:1.5.0
   resolvedVersion: 1.5.0
   artifacts:
@@ -832,7 +832,7 @@ dependencies:
   - androidx.compose.ui:ui:1.12.1
   - androidx.compose.ui:ui-text:1.12.1
   - androidx.compose.ui:ui-util:1.12.1
-  - androidx.core:core:1.19.1
+  - androidx.core:core:1.20.0
   - androidx.emoji2:emoji2:1.4.0
   - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
 - id: androidx.compose.foundation:foundation-layout:1.12.0
@@ -873,7 +873,7 @@ dependencies:
   - androidx.compose.ui:ui:1.12.1
   - androidx.compose.ui:ui-unit:1.12.1
   - androidx.compose.ui:ui-util:1.12.1
-  - androidx.core:core:1.19.1
+  - androidx.core:core:1.20.0
   - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
 - id: androidx.compose.material:material-icons-core:1.7.8
   resolvedVersion: 1.7.8
@@ -1245,7 +1245,7 @@ dependencies:
   - androidx.compose.ui:ui-text:1.12.1
   - androidx.compose.ui:ui-unit:1.12.1
   - androidx.compose.ui:ui-util:1.12.1
-  - androidx.core:core:1.19.1
+  - androidx.core:core:1.20.0
   - androidx.customview:customview-poolingcontainer:1.0.0
   - androidx.emoji2:emoji2:1.4.0
   - androidx.lifecycle:lifecycle-runtime-compose:2.11.0
@@ -1329,7 +1329,7 @@ dependencies:
   - androidx.compose.runtime:runtime:1.12.1
   - androidx.compose.ui:ui-unit:1.12.1
   - androidx.compose.ui:ui-util:1.12.1
-  - androidx.core:core:1.19.1
+  - androidx.core:core:1.20.0
   - androidx.graphics:graphics-path:1.0.1
   - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
 - id: androidx.compose.ui:ui-test:1.12.1
@@ -1483,7 +1483,7 @@ dependencies:
   - androidx.compose.ui:ui-graphics:1.12.1
   - androidx.compose.ui:ui-unit:1.12.1
   - androidx.compose.ui:ui-util:1.12.1
-  - androidx.core:core:1.19.1
+  - androidx.core:core:1.20.0
   - androidx.emoji2:emoji2:1.4.0
   - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
   - org.jetbrains.kotlinx:kotlinx-coroutines-core:1.9.0
@@ -1730,22 +1730,22 @@ dependencies:
   - androidx.concurrent:concurrent-futures:1.2.0
   - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
   - org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0
-- id: androidx.core:core:1.19.1
-  resolvedVersion: 1.19.1
+- id: androidx.core:core:1.20.0
+  resolvedVersion: 1.20.0
   artifacts:
     aar:
-      url: https://dl.google.com/dl/android/maven2/androidx/core/core/1.19.1/core-1.19.1.aar
-      sha256: 08108ea780205bd54603088a62a6dd5378f63bd25542674be24cd4cdb8191a09
-      cachePath: androidx/core/core/1.19.1/core-1.19.1.aar
-      extracted: androidx/core/core/1.19.1/core-1.19.1-exploded
+      url: https://dl.google.com/dl/android/maven2/androidx/core/core/1.20.0/core-1.20.0.aar
+      sha256: b1444c654bc768db71461ec5a9e7665911cf17e3c6818ca4a225057a497f27a7
+      cachePath: androidx/core/core/1.20.0/core-1.20.0.aar
+      extracted: androidx/core/core/1.20.0/core-1.20.0-exploded
     module:
-      url: https://dl.google.com/dl/android/maven2/androidx/core/core/1.19.1/core-1.19.1.module
-      sha256: 0d8ca728e53e1b694b9a14f0b68824085919500bc123684746f1f43e9f7ea8cd
-      cachePath: androidx/core/core/1.19.1/core-1.19.1.module
+      url: https://dl.google.com/dl/android/maven2/androidx/core/core/1.20.0/core-1.20.0.module
+      sha256: 12249dfbc6c866469b554e62ea446b089cec678f8a7f7bd1e202891cf2e6c8af
+      cachePath: androidx/core/core/1.20.0/core-1.20.0.module
     pom:
-      url: https://dl.google.com/dl/android/maven2/androidx/core/core/1.19.1/core-1.19.1.pom
-      sha256: 71341cd4c4d8d3b50c890852bacd373d9ce319b5f9c05aa2bd7a5b5610f33d6b
-      cachePath: androidx/core/core/1.19.1/core-1.19.1.pom
+      url: https://dl.google.com/dl/android/maven2/androidx/core/core/1.20.0/core-1.20.0.pom
+      sha256: 40ea41d18447f53584d9cef62b7ad1e7331563e4703cf61009a104277e270b34
+      cachePath: androidx/core/core/1.20.0/core-1.20.0.pom
   transitiveDependencies:
   - androidx.annotation:annotation:1.10.0
   - androidx.annotation:annotation-experimental:1.4.1
@@ -1761,25 +1761,25 @@ dependencies:
   - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
   - org.jetbrains.kotlinx:kotlinx-coroutines-core:1.9.0
   - org.jspecify:jspecify:1.0.0
-- id: androidx.core:core-ktx:1.19.1
-  requestedVersion: 1.19.1
-  resolvedVersion: 1.19.1
+- id: androidx.core:core-ktx:1.20.0
+  requestedVersion: 1.20.0
+  resolvedVersion: 1.20.0
   artifacts:
     aar:
-      url: https://dl.google.com/dl/android/maven2/androidx/core/core-ktx/1.19.1/core-ktx-1.19.1.aar
-      sha256: 9a3e2919e64026ad18b42bf9931e8fea90a6a70e95e13a26519841e926fe5913
-      cachePath: androidx/core/core-ktx/1.19.1/core-ktx-1.19.1.aar
-      extracted: androidx/core/core-ktx/1.19.1/core-ktx-1.19.1-exploded
+      url: https://dl.google.com/dl/android/maven2/androidx/core/core-ktx/1.20.0/core-ktx-1.20.0.aar
+      sha256: 9b37dab1d25a6bf1e300740bde8772ecfda2d45fdfbc72382b1e0317b4b57b8d
+      cachePath: androidx/core/core-ktx/1.20.0/core-ktx-1.20.0.aar
+      extracted: androidx/core/core-ktx/1.20.0/core-ktx-1.20.0-exploded
     module:
-      url: https://dl.google.com/dl/android/maven2/androidx/core/core-ktx/1.19.1/core-ktx-1.19.1.module
-      sha256: 580b6ea6aced160520499602dc42634277a0b2dbc1ccab18105408dea2a4b202
-      cachePath: androidx/core/core-ktx/1.19.1/core-ktx-1.19.1.module
+      url: https://dl.google.com/dl/android/maven2/androidx/core/core-ktx/1.20.0/core-ktx-1.20.0.module
+      sha256: 0b58009ad88f74b662a3e0dc970f0816c194e36075b202271ca0aa1c523e3308
+      cachePath: androidx/core/core-ktx/1.20.0/core-ktx-1.20.0.module
     pom:
-      url: https://dl.google.com/dl/android/maven2/androidx/core/core-ktx/1.19.1/core-ktx-1.19.1.pom
-      sha256: df7efd0c621fa87d23e02b4354fc40e82935ae3b746b5aa246cc74a84472a3ba
-      cachePath: androidx/core/core-ktx/1.19.1/core-ktx-1.19.1.pom
+      url: https://dl.google.com/dl/android/maven2/androidx/core/core-ktx/1.20.0/core-ktx-1.20.0.pom
+      sha256: 0c4681a78031650c0f6efbd6a9cee01902c537e3a98f41c606a9f250bc600992
+      cachePath: androidx/core/core-ktx/1.20.0/core-ktx-1.20.0.pom
   transitiveDependencies:
-  - androidx.core:core:1.19.1
+  - androidx.core:core:1.20.0
   - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
 - id: androidx.core:core-remoteviews:1.1.0
   resolvedVersion: 1.1.0
@@ -1851,7 +1851,7 @@ dependencies:
       sha256: 9fa62196c4c4e79b6a58dbb38a8c022bef8db21989d7dae2da0f6f5b66289a9c
       cachePath: androidx/customview/customview-poolingcontainer/1.0.0/customview-poolingcontainer-1.0.0.pom
   transitiveDependencies:
-  - androidx.core:core-ktx:1.19.1
+  - androidx.core:core-ktx:1.20.0
   - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
 - id: androidx.datastore:datastore:1.0.0
   resolvedVersion: 1.0.0
@@ -1950,7 +1950,7 @@ dependencies:
   transitiveDependencies:
   - androidx.annotation:annotation:1.10.0
   - androidx.collection:collection:1.5.0
-  - androidx.core:core:1.19.1
+  - androidx.core:core:1.20.0
   - androidx.lifecycle:lifecycle-process:2.11.0
   - androidx.startup:startup-runtime:1.1.1
 - id: androidx.fragment:fragment:1.5.7
@@ -2096,7 +2096,7 @@ dependencies:
       sha256: 866fb357c7146f5f7678ad44e4bc6c2823d568defce1ed2805bb6c899606b228
       cachePath: androidx/graphics/graphics-path/1.0.1/graphics-path-1.0.1.pom
   transitiveDependencies:
-  - androidx.core:core:1.19.1
+  - androidx.core:core:1.20.0
   - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
 - id: androidx.graphics:graphics-shapes:1.0.1
   resolvedVersion: 1.0.1
@@ -2589,7 +2589,7 @@ dependencies:
   transitiveDependencies:
   - androidx.annotation:annotation:1.10.0
   - androidx.collection:collection:1.5.0
-  - androidx.core:core-ktx:1.19.1
+  - androidx.core:core-ktx:1.20.0
   - androidx.lifecycle:lifecycle-common:2.11.0
   - androidx.lifecycle:lifecycle-livedata-core:2.11.0
   - androidx.lifecycle:lifecycle-viewmodel:2.11.0
@@ -2651,7 +2651,7 @@ dependencies:
   - androidx.collection:collection:1.5.0
   - androidx.compose.runtime:runtime:1.12.1
   - androidx.compose.runtime:runtime-saveable:1.12.1
-  - androidx.core:core-ktx:1.19.1
+  - androidx.core:core-ktx:1.20.0
   - androidx.lifecycle:lifecycle-runtime:2.11.0
   - androidx.navigationevent:navigationevent:1.1.1
   - androidx.savedstate:savedstate:1.4.0
@@ -3077,7 +3077,7 @@ dependencies:
       cachePath: androidx/savedstate/savedstate-android/1.4.0/savedstate-android-1.4.0.pom
   transitiveDependencies:
   - androidx.annotation:annotation:1.10.0
-  - androidx.core:core-ktx:1.19.1
+  - androidx.core:core-ktx:1.20.0
   - androidx.core:core-viewtree:1.0.0
   - androidx.lifecycle:lifecycle-common:2.11.0
   - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
@@ -3115,7 +3115,7 @@ dependencies:
   transitiveDependencies:
   - androidx.annotation:annotation:1.10.0
   - androidx.compose.runtime:runtime:1.12.1
-  - androidx.core:core-ktx:1.19.1
+  - androidx.core:core-ktx:1.20.0
   - androidx.savedstate:savedstate:1.4.0
 - id: androidx.savedstate:savedstate-ktx:1.4.0
   resolvedVersion: 1.4.0
@@ -3474,7 +3474,7 @@ dependencies:
   transitiveDependencies:
   - androidx.annotation:annotation:1.10.0
   - androidx.collection:collection:1.5.0
-  - androidx.core:core:1.19.1
+  - androidx.core:core:1.20.0
   - androidx.window:window-core:1.5.0
   - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
   - org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0
