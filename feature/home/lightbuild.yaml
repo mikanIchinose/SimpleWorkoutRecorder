@@ -19,13 +19,13 @@ android:
       - //core/model
       - //core/components
     maven:
-      - app.cash.molecule:molecule-runtime:2.2.0
-      - androidx.lifecycle:lifecycle-runtime-compose:2.11.0
-      - androidx.lifecycle:lifecycle-viewmodel-compose:2.11.0
-      - androidx.compose.ui:ui:1.12.1
+      - app.cash.molecule:molecule-runtime:2.3.0
+      - androidx.lifecycle:lifecycle-runtime-compose:2.11.1
+      - androidx.lifecycle:lifecycle-viewmodel-compose:2.11.1
+      - androidx.compose.ui:ui:1.13.1
       - androidx.compose.material3:material3:1.5.0
       - androidx.compose.material:material-icons-extended:1.7.8
-      - androidx.navigation3:navigation3-ui:1.2.0
+      - androidx.navigation3:navigation3-ui:1.2.2
   tests:
     test:
       dependencies:
@@ -33,6 +33,6 @@ android:
           - //core/testing
         maven:
           - junit:junit:4.13.2
-          - org.jetbrains.kotlin:kotlin-test:2.3.20
-          - org.jetbrains.kotlin:kotlin-test-junit:2.3.20
+          - org.jetbrains.kotlin:kotlin-test:2.4.21
+          - org.jetbrains.kotlin:kotlin-test-junit:2.4.21
           - org.jetbrains.kotlinx:kotlinx-coroutines-test:1.11.0
