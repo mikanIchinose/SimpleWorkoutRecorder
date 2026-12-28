@@ -21,7 +21,7 @@ android:
       - androidx.lifecycle:lifecycle-runtime-compose:2.11.0
       - androidx.lifecycle:lifecycle-viewmodel-compose:2.11.0
       - androidx.compose.ui:ui:1.12.1
-      - androidx.compose.material3:material3:1.4.0
+      - androidx.compose.material3:material3:1.5.0
       - androidx.compose.material:material-icons-extended:1.7.8
   tests:
     androidTest:

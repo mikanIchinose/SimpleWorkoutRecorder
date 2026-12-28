@@ -47,21 +47,21 @@ sourceSets:
       compile: 'off'
   - androidx.collection:collection-ktx:1.5.0:
       compile: 'off'
-  - androidx.compose.animation:animation:1.10.0:
+  - androidx.compose.animation:animation:1.12.0:
       compile: 'off'
-  - androidx.compose.animation:animation-android:1.10.0:
+  - androidx.compose.animation:animation-android:1.12.0:
       compile: 'off'
-  - androidx.compose.animation:animation-core:1.10.0:
+  - androidx.compose.animation:animation-core:1.12.0:
       compile: 'off'
-  - androidx.compose.animation:animation-core-android:1.10.0:
+  - androidx.compose.animation:animation-core-android:1.12.0:
       compile: 'off'
-  - androidx.compose.foundation:foundation:1.10.0:
+  - androidx.compose.foundation:foundation:1.12.0:
       compile: 'off'
-  - androidx.compose.foundation:foundation-android:1.10.0:
+  - androidx.compose.foundation:foundation-android:1.12.0:
       compile: 'off'
-  - androidx.compose.foundation:foundation-layout:1.10.0:
+  - androidx.compose.foundation:foundation-layout:1.12.0:
       compile: 'off'
-  - androidx.compose.foundation:foundation-layout-android:1.10.0:
+  - androidx.compose.foundation:foundation-layout-android:1.12.0:
       compile: 'off'
   - androidx.compose.material:material-icons-core:1.7.8:
       compile: 'off'
@@ -69,13 +69,17 @@ sourceSets:
       compile: 'off'
   - androidx.compose.material:material-icons-extended-android:1.7.8:
       compile: 'off'
-  - androidx.compose.material:material-ripple:1.8.1:
+  - androidx.compose.material:material-ripple:1.12.0:
       compile: 'off'
-  - androidx.compose.material:material-ripple-android:1.8.1:
+  - androidx.compose.material:material-ripple-android:1.12.0:
       compile: 'off'
-  - androidx.compose.material3:material3:1.4.0:
+  - androidx.compose.material3:material3:1.5.0:
       compile: 'off'
-  - androidx.compose.material3:material3-android:1.4.0:
+  - androidx.compose.material3:material3-android:1.5.0:
+      compile: 'off'
+  - androidx.compose.material3:material3-ripple:1.5.0:
+      compile: 'off'
+  - androidx.compose.material3:material3-ripple-android:1.5.0:
       compile: 'off'
   - androidx.compose.runtime:runtime:1.12.1:
       compile: 'off'
@@ -168,6 +172,10 @@ sourceSets:
   - androidx.glance:glance-appwidget-proto:1.2.0:
       compile: 'off'
   - androidx.graphics:graphics-path:1.0.1:
+      compile: 'off'
+  - androidx.graphics:graphics-shapes:1.0.1:
+      compile: 'off'
+  - androidx.graphics:graphics-shapes-android:1.0.1:
       compile: 'off'
   - androidx.interpolator:interpolator:1.0.0:
       compile: 'off'
@@ -585,76 +593,76 @@ dependencies:
       cachePath: androidx/collection/collection-ktx/1.5.0/collection-ktx-1.5.0.pom
   transitiveDependencies:
   - androidx.collection:collection:1.5.0
-- id: androidx.compose.animation:animation:1.10.0
-  resolvedVersion: 1.10.0
+- id: androidx.compose.animation:animation:1.12.0
+  resolvedVersion: 1.12.0
   artifacts:
     module:
-      url: https://dl.google.com/dl/android/maven2/androidx/compose/animation/animation/1.10.0/animation-1.10.0.module
-      sha256: 2158c1b57ce292ac2fd0d1541ece2cd08bbfbbd80aa6417a0668076693855458
-      cachePath: androidx/compose/animation/animation/1.10.0/animation-1.10.0.module
+      url: https://dl.google.com/dl/android/maven2/androidx/compose/animation/animation/1.12.0/animation-1.12.0.module
+      sha256: 870848f64e039a3a15bc9c9fee2e4ae340a59696ce8036a7437cb101b4f5bf6e
+      cachePath: androidx/compose/animation/animation/1.12.0/animation-1.12.0.module
     pom:
-      url: https://dl.google.com/dl/android/maven2/androidx/compose/animation/animation/1.10.0/animation-1.10.0.pom
-      sha256: ac1c3ef4e26c377b0947e5a054a075ec0614b87823629b6bce0ca50b08ee56e4
-      cachePath: androidx/compose/animation/animation/1.10.0/animation-1.10.0.pom
+      url: https://dl.google.com/dl/android/maven2/androidx/compose/animation/animation/1.12.0/animation-1.12.0.pom
+      sha256: bf27764ee0af08f71f643a81a190207db34c1a02bd97bb6923e531d3ae35800c
+      cachePath: androidx/compose/animation/animation/1.12.0/animation-1.12.0.pom
   transitiveDependencies:
-  - androidx.compose.animation:animation-android:1.10.0
-- id: androidx.compose.animation:animation-android:1.10.0
-  resolvedVersion: 1.10.0
+  - androidx.compose.animation:animation-android:1.12.0
+- id: androidx.compose.animation:animation-android:1.12.0
+  resolvedVersion: 1.12.0
   artifacts:
     aar:
-      url: https://dl.google.com/dl/android/maven2/androidx/compose/animation/animation-android/1.10.0/animation-android-1.10.0.aar
-      sha256: 8a559dabdae5a4dcd45b9eba7fbc90df093135e43c7e29de2769911eec76eef9
-      cachePath: androidx/compose/animation/animation-android/1.10.0/animation-android-1.10.0.aar
-      extracted: androidx/compose/animation/animation-android/1.10.0/animation-android-1.10.0-exploded
+      url: https://dl.google.com/dl/android/maven2/androidx/compose/animation/animation-android/1.12.0/animation-android-1.12.0.aar
+      sha256: 5be24f9d42832a41e4e5b65f477a2cbb264f65c68533c1afb333a942cb8ff132
+      cachePath: androidx/compose/animation/animation-android/1.12.0/animation-android-1.12.0.aar
+      extracted: androidx/compose/animation/animation-android/1.12.0/animation-android-1.12.0-exploded
     module:
-      url: https://dl.google.com/dl/android/maven2/androidx/compose/animation/animation-android/1.10.0/animation-android-1.10.0.module
-      sha256: 048631961b8d45793f92705d8775d19e02824b120d1547b92852889678f5834b
-      cachePath: androidx/compose/animation/animation-android/1.10.0/animation-android-1.10.0.module
+      url: https://dl.google.com/dl/android/maven2/androidx/compose/animation/animation-android/1.12.0/animation-android-1.12.0.module
+      sha256: 163e88a2f9076094ead56379b7160b90cfd95fd7aee2f01a334cb74aee3c6b7e
+      cachePath: androidx/compose/animation/animation-android/1.12.0/animation-android-1.12.0.module
     pom:
-      url: https://dl.google.com/dl/android/maven2/androidx/compose/animation/animation-android/1.10.0/animation-android-1.10.0.pom
-      sha256: 0df8729ef973d6efbd3bb70a59475619e5ac534166ee749d9bbafbc637be8ac6
-      cachePath: androidx/compose/animation/animation-android/1.10.0/animation-android-1.10.0.pom
+      url: https://dl.google.com/dl/android/maven2/androidx/compose/animation/animation-android/1.12.0/animation-android-1.12.0.pom
+      sha256: bdf8bfac92c241adf995f48e77b3fbd0e7181e79dad38eaff145039785e1702e
+      cachePath: androidx/compose/animation/animation-android/1.12.0/animation-android-1.12.0.pom
   transitiveDependencies:
   - androidx.annotation:annotation:1.10.0
   - androidx.annotation:annotation-experimental:1.4.1
   - androidx.collection:collection:1.5.0
-  - androidx.compose.animation:animation-core:1.10.0
-  - androidx.compose.foundation:foundation-layout:1.10.0
+  - androidx.compose.animation:animation-core:1.12.0
+  - androidx.compose.foundation:foundation-layout:1.12.0
   - androidx.compose.runtime:runtime:1.12.1
   - androidx.compose.ui:ui:1.12.1
   - androidx.compose.ui:ui-geometry:1.12.1
   - androidx.compose.ui:ui-graphics:1.12.1
   - androidx.compose.ui:ui-util:1.12.1
   - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
-- id: androidx.compose.animation:animation-core:1.10.0
-  resolvedVersion: 1.10.0
+- id: androidx.compose.animation:animation-core:1.12.0
+  resolvedVersion: 1.12.0
   artifacts:
     module:
-      url: https://dl.google.com/dl/android/maven2/androidx/compose/animation/animation-core/1.10.0/animation-core-1.10.0.module
-      sha256: 2560e6513e16978300d7f1cb2593e9cdc0f57dbb37b788efd2ee6769c12d7921
-      cachePath: androidx/compose/animation/animation-core/1.10.0/animation-core-1.10.0.module
+      url: https://dl.google.com/dl/android/maven2/androidx/compose/animation/animation-core/1.12.0/animation-core-1.12.0.module
+      sha256: 1a079248bd11310d157c96ee313e7a6f520c90ba0fe0625b45c0594c004eeff8
+      cachePath: androidx/compose/animation/animation-core/1.12.0/animation-core-1.12.0.module
     pom:
-      url: https://dl.google.com/dl/android/maven2/androidx/compose/animation/animation-core/1.10.0/animation-core-1.10.0.pom
-      sha256: cb5efb3eafb71a7cb0d0150bab4ea377d6788ac397d30a9cb94c3d77c130788f
-      cachePath: androidx/compose/animation/animation-core/1.10.0/animation-core-1.10.0.pom
+      url: https://dl.google.com/dl/android/maven2/androidx/compose/animation/animation-core/1.12.0/animation-core-1.12.0.pom
+      sha256: 66d56c27f36811c9c6e4a4d099e6815204ab78789379714121d405dead7d398d
+      cachePath: androidx/compose/animation/animation-core/1.12.0/animation-core-1.12.0.pom
   transitiveDependencies:
-  - androidx.compose.animation:animation-core-android:1.10.0
-- id: androidx.compose.animation:animation-core-android:1.10.0
-  resolvedVersion: 1.10.0
+  - androidx.compose.animation:animation-core-android:1.12.0
+- id: androidx.compose.animation:animation-core-android:1.12.0
+  resolvedVersion: 1.12.0
   artifacts:
     aar:
-      url: https://dl.google.com/dl/android/maven2/androidx/compose/animation/animation-core-android/1.10.0/animation-core-android-1.10.0.aar
-      sha256: 55d7bd5ba5796bc07d0552256734789a5be039555cd93991d0d26ce1a7671fef
-      cachePath: androidx/compose/animation/animation-core-android/1.10.0/animation-core-android-1.10.0.aar
-      extracted: androidx/compose/animation/animation-core-android/1.10.0/animation-core-android-1.10.0-exploded
+      url: https://dl.google.com/dl/android/maven2/androidx/compose/animation/animation-core-android/1.12.0/animation-core-android-1.12.0.aar
+      sha256: 03f26c90e65edd74a6cd38361ee312533d490ca4991a5c838745abda84798f75
+      cachePath: androidx/compose/animation/animation-core-android/1.12.0/animation-core-android-1.12.0.aar
+      extracted: androidx/compose/animation/animation-core-android/1.12.0/animation-core-android-1.12.0-exploded
     module:
-      url: https://dl.google.com/dl/android/maven2/androidx/compose/animation/animation-core-android/1.10.0/animation-core-android-1.10.0.module
-      sha256: c756a26751aa2dd8950ee29fea39ca81e419e4cd7d07a23b04c7158da9db33a2
-      cachePath: androidx/compose/animation/animation-core-android/1.10.0/animation-core-android-1.10.0.module
+      url: https://dl.google.com/dl/android/maven2/androidx/compose/animation/animation-core-android/1.12.0/animation-core-android-1.12.0.module
+      sha256: cc9e17e3f703a914393171c430c0622d01b23a25acf300c4a86d7682b7dc1bee
+      cachePath: androidx/compose/animation/animation-core-android/1.12.0/animation-core-android-1.12.0.module
     pom:
-      url: https://dl.google.com/dl/android/maven2/androidx/compose/animation/animation-core-android/1.10.0/animation-core-android-1.10.0.pom
-      sha256: f51a15d1041900dac6b83fb64b8b291d4743d38511c6b7b07321542fafb91108
-      cachePath: androidx/compose/animation/animation-core-android/1.10.0/animation-core-android-1.10.0.pom
+      url: https://dl.google.com/dl/android/maven2/androidx/compose/animation/animation-core-android/1.12.0/animation-core-android-1.12.0.pom
+      sha256: 2634199f93f47d3a273d68e90a339a9e8864046b976cb1f88524d8e6776f809e
+      cachePath: androidx/compose/animation/animation-core-android/1.12.0/animation-core-android-1.12.0.pom
   transitiveDependencies:
   - androidx.annotation:annotation:1.10.0
   - androidx.collection:collection:1.5.0
@@ -665,41 +673,41 @@ dependencies:
   - androidx.compose.ui:ui-util:1.12.1
   - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
   - org.jetbrains.kotlinx:kotlinx-coroutines-core:1.9.0
-- id: androidx.compose.foundation:foundation:1.10.0
-  resolvedVersion: 1.10.0
+- id: androidx.compose.foundation:foundation:1.12.0
+  resolvedVersion: 1.12.0
   artifacts:
     module:
-      url: https://dl.google.com/dl/android/maven2/androidx/compose/foundation/foundation/1.10.0/foundation-1.10.0.module
-      sha256: b9f547775ab6920e06afeb371322840ab72d738b5a694a6f733ad7049675c452
-      cachePath: androidx/compose/foundation/foundation/1.10.0/foundation-1.10.0.module
+      url: https://dl.google.com/dl/android/maven2/androidx/compose/foundation/foundation/1.12.0/foundation-1.12.0.module
+      sha256: 63f156471b1f93e817437965064ad8814c5afe0ae72849bd8439f0e87c285c9d
+      cachePath: androidx/compose/foundation/foundation/1.12.0/foundation-1.12.0.module
     pom:
-      url: https://dl.google.com/dl/android/maven2/androidx/compose/foundation/foundation/1.10.0/foundation-1.10.0.pom
-      sha256: ce51c3ad01ae0b99a1b6c224c37ec2ff844a7f11a29f898c1a055b84b34d6601
-      cachePath: androidx/compose/foundation/foundation/1.10.0/foundation-1.10.0.pom
+      url: https://dl.google.com/dl/android/maven2/androidx/compose/foundation/foundation/1.12.0/foundation-1.12.0.pom
+      sha256: 113b660bc2f2bdac98e0e84b700381d10713439b0e670923d5af6309e48f1f29
+      cachePath: androidx/compose/foundation/foundation/1.12.0/foundation-1.12.0.pom
   transitiveDependencies:
-  - androidx.compose.foundation:foundation-android:1.10.0
-- id: androidx.compose.foundation:foundation-android:1.10.0
-  resolvedVersion: 1.10.0
+  - androidx.compose.foundation:foundation-android:1.12.0
+- id: androidx.compose.foundation:foundation-android:1.12.0
+  resolvedVersion: 1.12.0
   artifacts:
     aar:
-      url: https://dl.google.com/dl/android/maven2/androidx/compose/foundation/foundation-android/1.10.0/foundation-android-1.10.0.aar
-      sha256: c7366032bb88f90f307ab50f58e3c87ad93e278f50cfdbd9bedb6f10bc6217a3
-      cachePath: androidx/compose/foundation/foundation-android/1.10.0/foundation-android-1.10.0.aar
-      extracted: androidx/compose/foundation/foundation-android/1.10.0/foundation-android-1.10.0-exploded
+      url: https://dl.google.com/dl/android/maven2/androidx/compose/foundation/foundation-android/1.12.0/foundation-android-1.12.0.aar
+      sha256: 657c05465eddae8ff7a1e55a4a615bc26da9012834a44e1e4282deeb54ae8ea7
+      cachePath: androidx/compose/foundation/foundation-android/1.12.0/foundation-android-1.12.0.aar
+      extracted: androidx/compose/foundation/foundation-android/1.12.0/foundation-android-1.12.0-exploded
     module:
-      url: https://dl.google.com/dl/android/maven2/androidx/compose/foundation/foundation-android/1.10.0/foundation-android-1.10.0.module
-      sha256: d4d4ad1b52952463b0b1a5099f6591a8da70105249643ffe3b1fe59e311c3766
-      cachePath: androidx/compose/foundation/foundation-android/1.10.0/foundation-android-1.10.0.module
+      url: https://dl.google.com/dl/android/maven2/androidx/compose/foundation/foundation-android/1.12.0/foundation-android-1.12.0.module
+      sha256: 0ad286ab51599e038e3ba8b8feb5467f9296d79032b9b2fffd2a95c6cba1beca
+      cachePath: androidx/compose/foundation/foundation-android/1.12.0/foundation-android-1.12.0.module
     pom:
-      url: https://dl.google.com/dl/android/maven2/androidx/compose/foundation/foundation-android/1.10.0/foundation-android-1.10.0.pom
-      sha256: e1abf54347a061e9dc57216c0dae704f421b912e895f0126ec7f1d4993a06b60
-      cachePath: androidx/compose/foundation/foundation-android/1.10.0/foundation-android-1.10.0.pom
+      url: https://dl.google.com/dl/android/maven2/androidx/compose/foundation/foundation-android/1.12.0/foundation-android-1.12.0.pom
+      sha256: bf8f258f0657eea224a663dc463f43ca6f7c61897342fb07066a98c121e141da
+      cachePath: androidx/compose/foundation/foundation-android/1.12.0/foundation-android-1.12.0.pom
   transitiveDependencies:
   - androidx.annotation:annotation:1.10.0
   - androidx.annotation:annotation-experimental:1.4.1
   - androidx.collection:collection:1.5.0
-  - androidx.compose.animation:animation:1.10.0
-  - androidx.compose.foundation:foundation-layout:1.10.0
+  - androidx.compose.animation:animation:1.12.0
+  - androidx.compose.foundation:foundation-layout:1.12.0
   - androidx.compose.runtime:runtime:1.12.1
   - androidx.compose.ui:ui:1.12.1
   - androidx.compose.ui:ui-text:1.12.1
@@ -707,40 +715,40 @@ dependencies:
   - androidx.core:core:1.19.1
   - androidx.emoji2:emoji2:1.4.0
   - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
-- id: androidx.compose.foundation:foundation-layout:1.10.0
-  resolvedVersion: 1.10.0
+- id: androidx.compose.foundation:foundation-layout:1.12.0
+  resolvedVersion: 1.12.0
   artifacts:
     module:
-      url: https://dl.google.com/dl/android/maven2/androidx/compose/foundation/foundation-layout/1.10.0/foundation-layout-1.10.0.module
-      sha256: 421dccb4cf516955c206ca1cad456983934a9909b44b0e9a14f735a779a563d1
-      cachePath: androidx/compose/foundation/foundation-layout/1.10.0/foundation-layout-1.10.0.module
+      url: https://dl.google.com/dl/android/maven2/androidx/compose/foundation/foundation-layout/1.12.0/foundation-layout-1.12.0.module
+      sha256: acc0c5111a1f0cfbaa7e1e785ed71cd2e4076e304db28b2e4c85900a4be123a4
+      cachePath: androidx/compose/foundation/foundation-layout/1.12.0/foundation-layout-1.12.0.module
     pom:
-      url: https://dl.google.com/dl/android/maven2/androidx/compose/foundation/foundation-layout/1.10.0/foundation-layout-1.10.0.pom
-      sha256: 1c5d36f0b8b1fb516b5835b240e04bf3b2b72a2d7468fbaebbf1e9c534e01265
-      cachePath: androidx/compose/foundation/foundation-layout/1.10.0/foundation-layout-1.10.0.pom
+      url: https://dl.google.com/dl/android/maven2/androidx/compose/foundation/foundation-layout/1.12.0/foundation-layout-1.12.0.pom
+      sha256: 289409b029f1ca4196a76a7a9cdaa03c35a26f5cb32a5f00ddb047e8fef8d33c
+      cachePath: androidx/compose/foundation/foundation-layout/1.12.0/foundation-layout-1.12.0.pom
   transitiveDependencies:
-  - androidx.compose.foundation:foundation-layout-android:1.10.0
-- id: androidx.compose.foundation:foundation-layout-android:1.10.0
-  resolvedVersion: 1.10.0
+  - androidx.compose.foundation:foundation-layout-android:1.12.0
+- id: androidx.compose.foundation:foundation-layout-android:1.12.0
+  resolvedVersion: 1.12.0
   artifacts:
     aar:
-      url: https://dl.google.com/dl/android/maven2/androidx/compose/foundation/foundation-layout-android/1.10.0/foundation-layout-android-1.10.0.aar
-      sha256: 85513652dc9e458be47683dc0e61473e0bbbe24417d18c4eaf15b0c25a60318c
-      cachePath: androidx/compose/foundation/foundation-layout-android/1.10.0/foundation-layout-android-1.10.0.aar
-      extracted: androidx/compose/foundation/foundation-layout-android/1.10.0/foundation-layout-android-1.10.0-exploded
+      url: https://dl.google.com/dl/android/maven2/androidx/compose/foundation/foundation-layout-android/1.12.0/foundation-layout-android-1.12.0.aar
+      sha256: cc326eaae95efe35d6e720ae01f6e9a6a456489c7e5868b4b09719fb63791864
+      cachePath: androidx/compose/foundation/foundation-layout-android/1.12.0/foundation-layout-android-1.12.0.aar
+      extracted: androidx/compose/foundation/foundation-layout-android/1.12.0/foundation-layout-android-1.12.0-exploded
     module:
-      url: https://dl.google.com/dl/android/maven2/androidx/compose/foundation/foundation-layout-android/1.10.0/foundation-layout-android-1.10.0.module
-      sha256: a6979914bfa087650ece415d36b0b0d74669f86c3f453a2f9c05fcf47aeef61a
-      cachePath: androidx/compose/foundation/foundation-layout-android/1.10.0/foundation-layout-android-1.10.0.module
+      url: https://dl.google.com/dl/android/maven2/androidx/compose/foundation/foundation-layout-android/1.12.0/foundation-layout-android-1.12.0.module
+      sha256: a17c530860d0790a815ebddee5c50bd934d1dcf2611049c079c4d4aaf76b6243
+      cachePath: androidx/compose/foundation/foundation-layout-android/1.12.0/foundation-layout-android-1.12.0.module
     pom:
-      url: https://dl.google.com/dl/android/maven2/androidx/compose/foundation/foundation-layout-android/1.10.0/foundation-layout-android-1.10.0.pom
-      sha256: c98f8a732ce325841e522123fa9fff2ef34c4aaaefad6982b51e2c9d10a4010a
-      cachePath: androidx/compose/foundation/foundation-layout-android/1.10.0/foundation-layout-android-1.10.0.pom
+      url: https://dl.google.com/dl/android/maven2/androidx/compose/foundation/foundation-layout-android/1.12.0/foundation-layout-android-1.12.0.pom
+      sha256: 30831b553b57d550dbb48aed7ca1ad811a81d7794d7c5ae8fddec647c2103a5c
+      cachePath: androidx/compose/foundation/foundation-layout-android/1.12.0/foundation-layout-android-1.12.0.pom
   transitiveDependencies:
   - androidx.annotation:annotation:1.10.0
   - androidx.annotation:annotation-experimental:1.4.1
   - androidx.collection:collection:1.5.0
-  - androidx.compose.animation:animation-core:1.10.0
+  - androidx.compose.animation:animation-core:1.12.0
   - androidx.compose.runtime:runtime:1.12.1
   - androidx.compose.ui:ui:1.12.1
   - androidx.compose.ui:ui-unit:1.12.1
@@ -813,87 +821,127 @@ dependencies:
   transitiveDependencies:
   - androidx.compose.material:material-icons-core:1.7.8
   - org.jetbrains.kotlin:kotlin-stdlib-common:2.3.20
-- id: androidx.compose.material:material-ripple:1.8.1
-  resolvedVersion: 1.8.1
+- id: androidx.compose.material:material-ripple:1.12.0
+  resolvedVersion: 1.12.0
   artifacts:
     module:
-      url: https://dl.google.com/dl/android/maven2/androidx/compose/material/material-ripple/1.8.1/material-ripple-1.8.1.module
-      sha256: 468be652f6a39a6cc5f0652d5727dc143b219393ee38d66c8ee836859e747117
-      cachePath: androidx/compose/material/material-ripple/1.8.1/material-ripple-1.8.1.module
+      url: https://dl.google.com/dl/android/maven2/androidx/compose/material/material-ripple/1.12.0/material-ripple-1.12.0.module
+      sha256: ddba5ee66ef1e992ea4c7c9092d06a7fe6fce2a065029ddcea9af09718d8c000
+      cachePath: androidx/compose/material/material-ripple/1.12.0/material-ripple-1.12.0.module
     pom:
-      url: https://dl.google.com/dl/android/maven2/androidx/compose/material/material-ripple/1.8.1/material-ripple-1.8.1.pom
-      sha256: 9605a36926119fa06b56a03852d57bc7fb52027237cbf0928e8500abfb78e8f0
-      cachePath: androidx/compose/material/material-ripple/1.8.1/material-ripple-1.8.1.pom
+      url: https://dl.google.com/dl/android/maven2/androidx/compose/material/material-ripple/1.12.0/material-ripple-1.12.0.pom
+      sha256: 9d075833b4a0dbd5850110437fbd22b2ee8fd87833fc54f5d9c655845a98310b
+      cachePath: androidx/compose/material/material-ripple/1.12.0/material-ripple-1.12.0.pom
   transitiveDependencies:
-  - androidx.compose.material:material-ripple-android:1.8.1
-- id: androidx.compose.material:material-ripple-android:1.8.1
-  resolvedVersion: 1.8.1
+  - androidx.compose.material:material-ripple-android:1.12.0
+- id: androidx.compose.material:material-ripple-android:1.12.0
+  resolvedVersion: 1.12.0
   artifacts:
     aar:
-      url: https://dl.google.com/dl/android/maven2/androidx/compose/material/material-ripple-android/1.8.1/material-ripple-android-1.8.1.aar
-      sha256: a6bc5eb03cd1d714e06339b8e48944462d9994a9e88eb7519af4cf3ec20e3afa
-      cachePath: androidx/compose/material/material-ripple-android/1.8.1/material-ripple-android-1.8.1.aar
-      extracted: androidx/compose/material/material-ripple-android/1.8.1/material-ripple-android-1.8.1-exploded
+      url: https://dl.google.com/dl/android/maven2/androidx/compose/material/material-ripple-android/1.12.0/material-ripple-android-1.12.0.aar
+      sha256: 14c87d654caf31eec9bdb62d6bea945b3caf219a60b7d4955e61f51526e04a0a
+      cachePath: androidx/compose/material/material-ripple-android/1.12.0/material-ripple-android-1.12.0.aar
+      extracted: androidx/compose/material/material-ripple-android/1.12.0/material-ripple-android-1.12.0-exploded
     module:
-      url: https://dl.google.com/dl/android/maven2/androidx/compose/material/material-ripple-android/1.8.1/material-ripple-android-1.8.1.module
-      sha256: 7295c78e59a1489f20bf0fe3fc685c4a1f9ac201c97b48159fee133bf9f4fda5
-      cachePath: androidx/compose/material/material-ripple-android/1.8.1/material-ripple-android-1.8.1.module
+      url: https://dl.google.com/dl/android/maven2/androidx/compose/material/material-ripple-android/1.12.0/material-ripple-android-1.12.0.module
+      sha256: 6e50e7fce800800c494c74749ec4167360c90fbcc62a65daa8a5b616b6b0533c
+      cachePath: androidx/compose/material/material-ripple-android/1.12.0/material-ripple-android-1.12.0.module
     pom:
-      url: https://dl.google.com/dl/android/maven2/androidx/compose/material/material-ripple-android/1.8.1/material-ripple-android-1.8.1.pom
-      sha256: 805c83532c3be97867cca618b21b9d069f133ebff68161e01d8c006455e5d523
-      cachePath: androidx/compose/material/material-ripple-android/1.8.1/material-ripple-android-1.8.1.pom
+      url: https://dl.google.com/dl/android/maven2/androidx/compose/material/material-ripple-android/1.12.0/material-ripple-android-1.12.0.pom
+      sha256: e74d03149d0b9a5ba0fec9edbb23e3686d8a522d8b3e769de9e3dd0aed42fc68
+      cachePath: androidx/compose/material/material-ripple-android/1.12.0/material-ripple-android-1.12.0.pom
   transitiveDependencies:
   - androidx.collection:collection:1.5.0
-  - androidx.compose.animation:animation:1.10.0
-  - androidx.compose.foundation:foundation:1.10.0
+  - androidx.compose.animation:animation:1.12.0
+  - androidx.compose.foundation:foundation:1.12.0
   - androidx.compose.runtime:runtime:1.12.1
   - androidx.compose.ui:ui-util:1.12.1
   - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
-- id: androidx.compose.material3:material3:1.4.0
-  requestedVersion: 1.4.0
-  resolvedVersion: 1.4.0
+- id: androidx.compose.material3:material3:1.5.0
+  requestedVersion: 1.5.0
+  resolvedVersion: 1.5.0
   artifacts:
     module:
-      url: https://dl.google.com/dl/android/maven2/androidx/compose/material3/material3/1.4.0/material3-1.4.0.module
-      sha256: 757081d128daf8801c1dd9acc431fa5269e656b28a0a490ae98ccee68e9c3452
-      cachePath: androidx/compose/material3/material3/1.4.0/material3-1.4.0.module
+      url: https://dl.google.com/dl/android/maven2/androidx/compose/material3/material3/1.5.0/material3-1.5.0.module
+      sha256: 89eba76de64d194ea3c03c9b9d65dc83cd69cd0693d0004beab69e30c8c64c64
+      cachePath: androidx/compose/material3/material3/1.5.0/material3-1.5.0.module
     pom:
-      url: https://dl.google.com/dl/android/maven2/androidx/compose/material3/material3/1.4.0/material3-1.4.0.pom
-      sha256: 672b431f59c8e0a8522690b2f46f1b7966710638893c60c31c5f19f8472d62cc
-      cachePath: androidx/compose/material3/material3/1.4.0/material3-1.4.0.pom
+      url: https://dl.google.com/dl/android/maven2/androidx/compose/material3/material3/1.5.0/material3-1.5.0.pom
+      sha256: 8076af16e8271f89303d84da1ddd207e6b42f59bdc27b8eff8daaf6f0883cfa1
+      cachePath: androidx/compose/material3/material3/1.5.0/material3-1.5.0.pom
   transitiveDependencies:
-  - androidx.compose.material3:material3-android:1.4.0
-- id: androidx.compose.material3:material3-android:1.4.0
-  requestedVersion: 1.4.0
-  resolvedVersion: 1.4.0
+  - androidx.compose.material3:material3-android:1.5.0
+- id: androidx.compose.material3:material3-android:1.5.0
+  requestedVersion: 1.5.0
+  resolvedVersion: 1.5.0
   artifacts:
     aar:
-      url: https://dl.google.com/dl/android/maven2/androidx/compose/material3/material3-android/1.4.0/material3-android-1.4.0.aar
-      sha256: 3a37e8b36df3822fe1e6059f0f9fafda8800388860477624ac1b9422c418a36e
-      cachePath: androidx/compose/material3/material3-android/1.4.0/material3-android-1.4.0.aar
-      extracted: androidx/compose/material3/material3-android/1.4.0/material3-android-1.4.0-exploded
+      url: https://dl.google.com/dl/android/maven2/androidx/compose/material3/material3-android/1.5.0/material3-android-1.5.0.aar
+      sha256: dd17540643810cd13007f64c85091fd98c6f7e7619437d2fd18e0c2e41155ee1
+      cachePath: androidx/compose/material3/material3-android/1.5.0/material3-android-1.5.0.aar
+      extracted: androidx/compose/material3/material3-android/1.5.0/material3-android-1.5.0-exploded
     module:
-      url: https://dl.google.com/dl/android/maven2/androidx/compose/material3/material3-android/1.4.0/material3-android-1.4.0.module
-      sha256: fccd6a8d0d33fcf7c3277bc43eb452c73803ec620597c81dbc4a79e290a71a97
-      cachePath: androidx/compose/material3/material3-android/1.4.0/material3-android-1.4.0.module
+      url: https://dl.google.com/dl/android/maven2/androidx/compose/material3/material3-android/1.5.0/material3-android-1.5.0.module
+      sha256: f40944c94b1ab0d8858e4c685ea16285c733cccffa5d0347b36b02179fd89588
+      cachePath: androidx/compose/material3/material3-android/1.5.0/material3-android-1.5.0.module
     pom:
-      url: https://dl.google.com/dl/android/maven2/androidx/compose/material3/material3-android/1.4.0/material3-android-1.4.0.pom
-      sha256: cc0362653240708a010de50fee8caf884a610fbb10b6013e86694d77c43febc7
-      cachePath: androidx/compose/material3/material3-android/1.4.0/material3-android-1.4.0.pom
+      url: https://dl.google.com/dl/android/maven2/androidx/compose/material3/material3-android/1.5.0/material3-android-1.5.0.pom
+      sha256: 7657336a442c4965a3ce575c484544d2a91b3380afea2bb1213d122275ef6070
+      cachePath: androidx/compose/material3/material3-android/1.5.0/material3-android-1.5.0.pom
   transitiveDependencies:
   - androidx.activity:activity-compose:1.13.1
   - androidx.annotation:annotation:1.10.0
   - androidx.annotation:annotation-experimental:1.4.1
   - androidx.collection:collection:1.5.0
-  - androidx.compose.animation:animation-core:1.10.0
-  - androidx.compose.foundation:foundation:1.10.0
-  - androidx.compose.foundation:foundation-layout:1.10.0
-  - androidx.compose.material:material-ripple:1.8.1
+  - androidx.compose.animation:animation-core:1.12.0
+  - androidx.compose.foundation:foundation:1.12.0
+  - androidx.compose.foundation:foundation-layout:1.12.0
+  - androidx.compose.material:material-ripple:1.12.0
+  - androidx.compose.material3:material3-ripple:1.5.0
   - androidx.compose.runtime:runtime:1.12.1
   - androidx.compose.ui:ui:1.12.1
   - androidx.compose.ui:ui-text:1.12.1
   - androidx.compose.ui:ui-util:1.12.1
+  - androidx.graphics:graphics-shapes:1.0.1
   - androidx.lifecycle:lifecycle-common-java8:2.11.0
+  - androidx.lifecycle:lifecycle-runtime:2.11.0
+  - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
+- id: androidx.compose.material3:material3-ripple:1.5.0
+  resolvedVersion: 1.5.0
+  artifacts:
+    module:
+      url: https://dl.google.com/dl/android/maven2/androidx/compose/material3/material3-ripple/1.5.0/material3-ripple-1.5.0.module
+      sha256: 1e84abcfe7bb1c0734b74679e8b960bdb78bb889586df1eed1cdd944f165dee8
+      cachePath: androidx/compose/material3/material3-ripple/1.5.0/material3-ripple-1.5.0.module
+    pom:
+      url: https://dl.google.com/dl/android/maven2/androidx/compose/material3/material3-ripple/1.5.0/material3-ripple-1.5.0.pom
+      sha256: e3c02e559c00ef9963aa292affbd33403e8e3d1e994b7205447e0c2573ccc3b2
+      cachePath: androidx/compose/material3/material3-ripple/1.5.0/material3-ripple-1.5.0.pom
+  transitiveDependencies:
+  - androidx.compose.material3:material3-ripple-android:1.5.0
+- id: androidx.compose.material3:material3-ripple-android:1.5.0
+  resolvedVersion: 1.5.0
+  artifacts:
+    aar:
+      url: https://dl.google.com/dl/android/maven2/androidx/compose/material3/material3-ripple-android/1.5.0/material3-ripple-android-1.5.0.aar
+      sha256: 8d947b02b21f6af335dbb92332a09d3029955cc5f62d8e3116b4474b04f30848
+      cachePath: androidx/compose/material3/material3-ripple-android/1.5.0/material3-ripple-android-1.5.0.aar
+      extracted: androidx/compose/material3/material3-ripple-android/1.5.0/material3-ripple-android-1.5.0-exploded
+    module:
+      url: https://dl.google.com/dl/android/maven2/androidx/compose/material3/material3-ripple-android/1.5.0/material3-ripple-android-1.5.0.module
+      sha256: ead31ba1d892ecacd5f3cf7a2d5f409317125da1b75cc1746137c8c9fc2b1f88
+      cachePath: androidx/compose/material3/material3-ripple-android/1.5.0/material3-ripple-android-1.5.0.module
+    pom:
+      url: https://dl.google.com/dl/android/maven2/androidx/compose/material3/material3-ripple-android/1.5.0/material3-ripple-android-1.5.0.pom
+      sha256: 5743fbae96014746c439ed73ccf1106e8f4c6c7fb30d24eda7585407ae15d87d
+      cachePath: androidx/compose/material3/material3-ripple-android/1.5.0/material3-ripple-android-1.5.0.pom
+  transitiveDependencies:
+  - androidx.collection:collection:1.5.0
+  - androidx.compose.animation:animation:1.12.0
+  - androidx.compose.foundation:foundation:1.12.0
+  - androidx.compose.runtime:runtime:1.12.1
+  - androidx.compose.ui:ui-util:1.12.1
+  - androidx.lifecycle:lifecycle-runtime:2.11.0
   - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
 - id: androidx.compose.runtime:runtime:1.12.1
   resolvedVersion: 1.12.1
@@ -1376,8 +1424,8 @@ dependencies:
   transitiveDependencies:
   - androidx.activity:activity-compose:1.13.1
   - androidx.annotation:annotation:1.10.0
-  - androidx.compose.animation:animation:1.10.0
-  - androidx.compose.material3:material3:1.4.0
+  - androidx.compose.animation:animation:1.12.0
+  - androidx.compose.material3:material3:1.5.0
   - androidx.compose.runtime:runtime:1.12.1
   - androidx.compose.ui:ui:1.12.1
   - androidx.compose.ui:ui-tooling-data:1.12.1
@@ -1929,6 +1977,41 @@ dependencies:
       cachePath: androidx/graphics/graphics-path/1.0.1/graphics-path-1.0.1.pom
   transitiveDependencies:
   - androidx.core:core:1.19.1
+  - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
+- id: androidx.graphics:graphics-shapes:1.0.1
+  resolvedVersion: 1.0.1
+  artifacts:
+    module:
+      url: https://dl.google.com/dl/android/maven2/androidx/graphics/graphics-shapes/1.0.1/graphics-shapes-1.0.1.module
+      sha256: 2d7f6d55042299f9c4f8478aa094bc4099a346902779ff3091fed1dfc2b62f53
+      cachePath: androidx/graphics/graphics-shapes/1.0.1/graphics-shapes-1.0.1.module
+    pom:
+      url: https://dl.google.com/dl/android/maven2/androidx/graphics/graphics-shapes/1.0.1/graphics-shapes-1.0.1.pom
+      sha256: 76b50ce664fa44a4b16542081e088991cf316ae6e723aa4cd01a62719f1a8a27
+      cachePath: androidx/graphics/graphics-shapes/1.0.1/graphics-shapes-1.0.1.pom
+  transitiveDependencies:
+  - androidx.graphics:graphics-shapes-android:1.0.1
+- id: androidx.graphics:graphics-shapes-android:1.0.1
+  resolvedVersion: 1.0.1
+  artifacts:
+    aar:
+      url: https://dl.google.com/dl/android/maven2/androidx/graphics/graphics-shapes-android/1.0.1/graphics-shapes-android-1.0.1.aar
+      sha256: 7171269a4122feabb071768df46d10b362e47ac75fd0aa8dbcafa1f44f61b40c
+      cachePath: androidx/graphics/graphics-shapes-android/1.0.1/graphics-shapes-android-1.0.1.aar
+      extracted: androidx/graphics/graphics-shapes-android/1.0.1/graphics-shapes-android-1.0.1-exploded
+    module:
+      url: https://dl.google.com/dl/android/maven2/androidx/graphics/graphics-shapes-android/1.0.1/graphics-shapes-android-1.0.1.module
+      sha256: 9a5508caf02d78fcf2729394e97e7b27a43786273e17ccb65bf8e1b00a598324
+      cachePath: androidx/graphics/graphics-shapes-android/1.0.1/graphics-shapes-android-1.0.1.module
+    pom:
+      url: https://dl.google.com/dl/android/maven2/androidx/graphics/graphics-shapes-android/1.0.1/graphics-shapes-android-1.0.1.pom
+      sha256: 81de7bcc8549084d104d5af33b120f93e10d45424a15a454cfa1f24304aa4d11
+      cachePath: androidx/graphics/graphics-shapes-android/1.0.1/graphics-shapes-android-1.0.1.pom
+  transitiveDependencies:
+  - androidx.annotation:annotation:1.10.0
+  - androidx.annotation:annotation-experimental:1.4.1
+  - androidx.collection:collection:1.5.0
+  - androidx.core:core-ktx:1.19.1
   - org.jetbrains.kotlin:kotlin-stdlib:2.3.20
 - id: androidx.interpolator:interpolator:1.0.0
   resolvedVersion: 1.0.0
@@ -2490,7 +2573,7 @@ dependencies:
   - androidx.activity:activity-compose:1.13.1
   - androidx.annotation:annotation:1.10.0
   - androidx.collection:collection:1.5.0
-  - androidx.compose.animation:animation:1.10.0
+  - androidx.compose.animation:animation:1.12.0
   - androidx.compose.runtime:runtime:1.12.1
   - androidx.compose.runtime:runtime-saveable:1.12.1
   - androidx.compose.ui:ui:1.12.1
