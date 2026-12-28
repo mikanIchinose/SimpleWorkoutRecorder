@@ -21,7 +21,7 @@
 | HTTP | `HttpURLConnection`、`org.json`(追加なし) | `core/recorder` |
 | DI | 手書き(追加なし) | `core/recorder` |
 | 日付と時刻 | `org.jetbrains.kotlinx:kotlinx-datetime:0.9.1` | `core/model` と `core/recorder`(どちらも `compile: public`) |
-| テスト | `org.jetbrains.kotlin:kotlin-test:2.3.20` と `kotlin-test-junit:2.3.20`(Kotlin と同じ版)、junit `4.13.2`、coroutines-test `1.11.0`、androidx.test `1.7.0` | 各モジュール |
+| テスト | `org.jetbrains.kotlin:kotlin-test:2.4.21` と `kotlin-test-junit:2.4.21`(Kotlin と同じ版)、junit `4.13.2`、coroutines-test `1.11.0`、androidx.test `1.7.0` | 各モジュール |
 
 SDK は `compileSdk 37.1`、`targetSdk 36`、`minSdk 26` を全モジュールでそろえる。
 

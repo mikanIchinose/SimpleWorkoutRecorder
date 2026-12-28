@@ -28,5 +28,5 @@ android:
       dependencies:
         maven:
           - junit:junit:4.13.2
-          - org.jetbrains.kotlin:kotlin-test:2.3.20
-          - org.jetbrains.kotlin:kotlin-test-junit:2.3.20
+          - org.jetbrains.kotlin:kotlin-test:2.4.21
+          - org.jetbrains.kotlin:kotlin-test-junit:2.4.21
