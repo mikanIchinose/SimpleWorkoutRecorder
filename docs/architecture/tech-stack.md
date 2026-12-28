@@ -23,14 +23,14 @@
 | 日付と時刻 | `org.jetbrains.kotlinx:kotlinx-datetime:0.8.0` | `core/model` と `core/recorder`(どちらも `compile: public`) |
 | テスト | `org.jetbrains.kotlin:kotlin-test:2.3.20` と `kotlin-test-junit:2.3.20`(Kotlin と同じ版)、junit `4.13.2`、coroutines-test `1.11.0`、androidx.test `1.7.0` | 各モジュール |
 
-SDK は `compileSdk 37`、`targetSdk 36`、`minSdk 26` を全モジュールでそろえる。
+SDK は `compileSdk 37.1`、`targetSdk 36`、`minSdk 26` を全モジュールでそろえる。
 
 ## 構成の変更点
 
 | 変更 | 理由 |
 |---|---|
 | `minSdk` を 24 から 26 へ | kotlinx-datetime が Android で使う `java.time` が、desugaring なしで動く |
-| `compileSdk` を 36 から 37 へ | compose ui `1.12.1`、navigation3 `1.2.0`、core `1.19.1` などが要求する。`targetSdk` は実行時の挙動を変えるので 36 のまま |
+| `compileSdk` を 36 から 37.1 へ | compose ui `1.12.1`、navigation3 `1.2.0`、core `1.19.1` などが 37 を、compose ui と foundation の `1.13.1` が 37.1 を要求する。`targetSdk` は実行時の挙動を変えるので 36 のまま |
 | `kotlinx-serialization-core:1.8.1` を明示 | `NavigationKeys.kt` が直接使う。Room 3 では明示を外してもビルドは通るが、推移の依存に頼らない |
 
 ## Arrow と molecule の使い方
