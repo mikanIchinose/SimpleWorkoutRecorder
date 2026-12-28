@@ -22,7 +22,7 @@ android:
       - androidx.compose.material3:material3:1.5.0
       - androidx.glance:glance-appwidget:1.2.0
       # 直接は使わない。書かないと、本体の lifecycle-service などが glance の求める 2.9.4 に下がる
-      - androidx.lifecycle:lifecycle-runtime-ktx:2.11.0
+      - androidx.lifecycle:lifecycle-runtime-ktx:2.11.1
   tests:
     test:
       dependencies:
