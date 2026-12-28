@@ -18,7 +18,7 @@ android:
     maven:
       - androidx.room3:room3-runtime:3.0.3
       - androidx.sqlite:sqlite-framework:2.7.1
-      - io.arrow-kt:arrow-core:2.3.0:
+      - io.arrow-kt:arrow-core:2.4.0:
           compile: public
       - androidx.work:work-runtime-ktx:2.12.0
       - com.google.android.gms:play-services-auth:22.0.0
