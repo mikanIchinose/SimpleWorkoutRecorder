@@ -73,8 +73,6 @@ sourceSets:
       compile: 'off'
   - androidx.compose.material:material-ripple-android:1.12.0:
       compile: 'off'
-  - androidx.compose.material3:material3:1.5.0:
-      compile: 'off'
   - androidx.compose.material3:material3-android:1.5.0:
       compile: 'off'
   - androidx.compose.material3:material3-ripple:1.5.0:
@@ -109,21 +107,11 @@ sourceSets:
       compile: 'off'
   - androidx.compose.ui:ui-graphics-android:1.13.1:
       compile: 'off'
-  - androidx.compose.ui:ui-test-manifest:1.13.1:
-      compile: 'off'
   - androidx.compose.ui:ui-text:1.13.1:
       compile: 'off'
   - androidx.compose.ui:ui-text-android:1.13.1:
       compile: 'off'
   - androidx.compose.ui:ui-text-google-fonts:1.13.1:
-      compile: 'off'
-  - androidx.compose.ui:ui-tooling-android:1.13.1:
-      compile: 'off'
-  - androidx.compose.ui:ui-tooling-data:1.13.1:
-      compile: 'off'
-  - androidx.compose.ui:ui-tooling-data-android:1.13.1:
-      compile: 'off'
-  - androidx.compose.ui:ui-tooling-preview:1.13.1:
       compile: 'off'
   - androidx.compose.ui:ui-tooling-preview-android:1.13.1:
       compile: 'off'
@@ -1331,7 +1319,7 @@ dependencies:
       sha256: aff1ea8a0310b19e1bb50f202b516838084a99ac9c8e2a4043e7ba919ed5e2b3
       cachePath: androidx/compose/ui/ui-test-manifest/1.13.1/ui-test-manifest-1.13.1.pom
   transitiveDependencies:
-  - androidx.activity:activity:1.13.1
+  - androidx.activity:activity:1.8.2
   - org.jetbrains.kotlin:kotlin-stdlib:2.4.21
 - id: androidx.compose.ui:ui-text:1.13.1
   resolvedVersion: 1.13.1
@@ -1397,85 +1385,6 @@ dependencies:
   - androidx.compose.ui:ui-text:1.13.1
   - androidx.compose.ui:ui-util:1.13.1
   - androidx.core:core:1.19.0
-  - org.jetbrains.kotlin:kotlin-stdlib:2.4.21
-- id: androidx.compose.ui:ui-tooling:1.13.1
-  requestedVersion: 1.13.1
-  resolvedVersion: 1.13.1
-  artifacts:
-    module:
-      url: https://dl.google.com/dl/android/maven2/androidx/compose/ui/ui-tooling/1.13.1/ui-tooling-1.13.1.module
-      sha256: 34aafde7e7de64906e5a32dce205b81c616afa0c650929faf49736b242c33665
-      cachePath: androidx/compose/ui/ui-tooling/1.13.1/ui-tooling-1.13.1.module
-    pom:
-      url: https://dl.google.com/dl/android/maven2/androidx/compose/ui/ui-tooling/1.13.1/ui-tooling-1.13.1.pom
-      sha256: 3e1685b1f7b2cadaa858cab5bac9485f5655064c852e86ae088a726a3c77f929
-      cachePath: androidx/compose/ui/ui-tooling/1.13.1/ui-tooling-1.13.1.pom
-  transitiveDependencies:
-  - androidx.compose.ui:ui-tooling-android:1.13.1
-- id: androidx.compose.ui:ui-tooling-android:1.13.1
-  requestedVersion: 1.13.1
-  resolvedVersion: 1.13.1
-  artifacts:
-    aar:
-      url: https://dl.google.com/dl/android/maven2/androidx/compose/ui/ui-tooling-android/1.13.1/ui-tooling-android-1.13.1.aar
-      sha256: 1a558208eaa653ddd7cdd17995c2be38752ec5a6e0606b33b72cbce7659780df
-      cachePath: androidx/compose/ui/ui-tooling-android/1.13.1/ui-tooling-android-1.13.1.aar
-      extracted: androidx/compose/ui/ui-tooling-android/1.13.1/ui-tooling-android-1.13.1-exploded
-    module:
-      url: https://dl.google.com/dl/android/maven2/androidx/compose/ui/ui-tooling-android/1.13.1/ui-tooling-android-1.13.1.module
-      sha256: 0f591abda4e95402ffed66df1d8310b20275709f7fa84f5b6f81ec3f1fbd4702
-      cachePath: androidx/compose/ui/ui-tooling-android/1.13.1/ui-tooling-android-1.13.1.module
-    pom:
-      url: https://dl.google.com/dl/android/maven2/androidx/compose/ui/ui-tooling-android/1.13.1/ui-tooling-android-1.13.1.pom
-      sha256: 6a39c6678f9199ea3971268bae5e2d6f437da01d1238ba781605182bb7ba9500
-      cachePath: androidx/compose/ui/ui-tooling-android/1.13.1/ui-tooling-android-1.13.1.pom
-  transitiveDependencies:
-  - androidx.activity:activity-compose:1.13.1
-  - androidx.annotation:annotation:1.10.0
-  - androidx.compose.animation:animation:1.12.0
-  - androidx.compose.material3:material3:1.5.0
-  - androidx.compose.runtime:runtime:1.13.1
-  - androidx.compose.ui:ui:1.13.1
-  - androidx.compose.ui:ui-tooling-data:1.13.1
-  - androidx.compose.ui:ui-tooling-preview:1.13.1
-  - androidx.lifecycle:lifecycle-common:2.11.1
-  - androidx.navigationevent:navigationevent:1.1.1
-  - androidx.navigationevent:navigationevent-compose:1.1.1
-  - androidx.savedstate:savedstate-ktx:1.5.0
-  - org.jetbrains.kotlin:kotlin-stdlib:2.4.21
-- id: androidx.compose.ui:ui-tooling-data:1.13.1
-  resolvedVersion: 1.13.1
-  artifacts:
-    module:
-      url: https://dl.google.com/dl/android/maven2/androidx/compose/ui/ui-tooling-data/1.13.1/ui-tooling-data-1.13.1.module
-      sha256: 62cdbddc56974753c0b43447dce690adde3c873f9d53092c5609a00134aab08d
-      cachePath: androidx/compose/ui/ui-tooling-data/1.13.1/ui-tooling-data-1.13.1.module
-    pom:
-      url: https://dl.google.com/dl/android/maven2/androidx/compose/ui/ui-tooling-data/1.13.1/ui-tooling-data-1.13.1.pom
-      sha256: 7651d79ad81910f71d4cf3803e9f3005978dd16fcf60c2a27611040d2b05ef6d
-      cachePath: androidx/compose/ui/ui-tooling-data/1.13.1/ui-tooling-data-1.13.1.pom
-  transitiveDependencies:
-  - androidx.compose.ui:ui-tooling-data-android:1.13.1
-- id: androidx.compose.ui:ui-tooling-data-android:1.13.1
-  resolvedVersion: 1.13.1
-  artifacts:
-    aar:
-      url: https://dl.google.com/dl/android/maven2/androidx/compose/ui/ui-tooling-data-android/1.13.1/ui-tooling-data-android-1.13.1.aar
-      sha256: bf9d270c9723c1488266d8e7f9c4b60c6e9065e0bf2cd3bdda4a997028f10b1a
-      cachePath: androidx/compose/ui/ui-tooling-data-android/1.13.1/ui-tooling-data-android-1.13.1.aar
-      extracted: androidx/compose/ui/ui-tooling-data-android/1.13.1/ui-tooling-data-android-1.13.1-exploded
-    module:
-      url: https://dl.google.com/dl/android/maven2/androidx/compose/ui/ui-tooling-data-android/1.13.1/ui-tooling-data-android-1.13.1.module
-      sha256: d96c50dc69e8f97bc36f70795053ec224b01cd1f66b22d75d46bee68fc57a1ac
-      cachePath: androidx/compose/ui/ui-tooling-data-android/1.13.1/ui-tooling-data-android-1.13.1.module
-    pom:
-      url: https://dl.google.com/dl/android/maven2/androidx/compose/ui/ui-tooling-data-android/1.13.1/ui-tooling-data-android-1.13.1.pom
-      sha256: 36bbcb20d1d07ecbb4b4663878dfbb05f003838429c755e33e8ece382145cc84
-      cachePath: androidx/compose/ui/ui-tooling-data-android/1.13.1/ui-tooling-data-android-1.13.1.pom
-  transitiveDependencies:
-  - androidx.collection:collection:1.6.0
-  - androidx.compose.runtime:runtime:1.13.1
-  - androidx.compose.ui:ui:1.13.1
   - org.jetbrains.kotlin:kotlin-stdlib:2.4.21
 - id: androidx.compose.ui:ui-tooling-preview:1.13.1
   requestedVersion: 1.13.1

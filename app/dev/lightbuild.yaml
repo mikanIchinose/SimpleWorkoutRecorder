@@ -20,5 +20,8 @@ android:
   dependencies:
     module:
       - //app/core
+    maven:
+      # Android Studio が Preview を端末で開くときに使う。release に入れないよう、ここに書く
+      - androidx.compose.ui:ui-tooling:1.13.1
   versionCode: 1
   versionName: "1.0"
