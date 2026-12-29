@@ -36,8 +36,6 @@ android:
       - androidx.navigation3:navigation3-ui:1.2.2
       - androidx.navigation3:navigation3-runtime:1.2.2
       - androidx.lifecycle:lifecycle-viewmodel-navigation3:2.11.1
-      - androidx.compose.ui:ui-tooling:1.13.1
-      - androidx.compose.ui:ui-test-manifest:1.13.1
   tests:
     test:
       dependencies:
