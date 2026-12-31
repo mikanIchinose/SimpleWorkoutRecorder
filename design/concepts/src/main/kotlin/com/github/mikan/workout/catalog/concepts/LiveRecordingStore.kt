@@ -6,7 +6,6 @@ import com.github.mikan.workout.recorder.EntryDraft
 import com.github.mikan.workout.recorder.LoadType
 import com.github.mikan.workout.recorder.SetEntry
 import com.github.mikan.workout.recorder.SetLoad
-import com.github.mikan.workout.ui.label
 
 internal data class SavedSet(val loadType: LoadType, val kgText: String?, val reps: Int) {
   fun label(): String = when (loadType) {
@@ -96,11 +95,6 @@ internal object LiveRecordingStore {
   }
 
   fun nextSetNumber(context: Context) = sets(context).size + 1
-
-  fun nextLabel(context: Context): String {
-    val entry = draft(context).toEntry() ?: return "入力が不正"
-    return entry.label()
-  }
 
   fun saveFromDraft(context: Context, source: String): SavedSet? {
     val entry = draft(context).toEntry() ?: return null

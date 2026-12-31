@@ -16,10 +16,13 @@ internal object LiveRecordingNotifier {
   const val ACTION_SAVE_SAME = "com.github.mikan.workout.catalog.SAVE_SAME"
   const val EXTRA_SAVE_TOKEN = "save_token"
 
+  /** 開いた通知に出すセットの数。Live Updates は4行までで下が切れるので、新しい方を残す */
+  private const val MAX_SET_LINES = 4
+
   fun ensureChannel(context: Context) {
     val manager = context.getSystemService(NotificationManager::class.java)
     val channel = NotificationChannel(CHANNEL_ID, "記録中", NotificationManager.IMPORTANCE_DEFAULT).apply {
-      description = "入力画面を開いているあいだ、次のセットを表示する"
+      description = "入力画面を開いているあいだ、記録したセットを表示する"
       setShowBadge(false)
       lockscreenVisibility = Notification.VISIBILITY_PUBLIC
     }
@@ -41,9 +44,10 @@ internal object LiveRecordingNotifier {
   }
 
   private fun build(context: Context): Notification {
-    val next = LiveRecordingStore.nextLabel(context)
+    val lines = LiveRecordingStore.sets(context)
+      .mapIndexed { index, set -> "${index + 1}セット: ${set.label()}" }
+      .ifEmpty { listOf("まだ記録がありません") }
     val title = LiveRecordingStore.EXERCISE
-    val text = "次は $next"
     val open = PendingIntent.getActivity(
       context,
       0,
@@ -63,8 +67,9 @@ internal object LiveRecordingNotifier {
     val builder = Notification.Builder(context, CHANNEL_ID)
       .setSmallIcon(R.drawable.ic_stat_recording)
       .setContentTitle(title)
-      .setContentText(text)
-      .setStyle(Notification.BigTextStyle().bigText(text))
+      // 閉じた通知は1行しか出ないので、最後に記録したセットを出す
+      .setContentText(lines.last())
+      .setStyle(Notification.BigTextStyle().bigText(lines.takeLast(MAX_SET_LINES).joinToString("\n")))
       .setOngoing(true)
       .setOnlyAlertOnce(true)
       .setVisibility(Notification.VISIBILITY_PUBLIC)
