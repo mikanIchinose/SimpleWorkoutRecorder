@@ -1,5 +1,6 @@
 package com.github.mikan.workout.catalog
 
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
@@ -25,7 +26,9 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -35,21 +38,51 @@ import androidx.compose.ui.unit.dp
 import com.github.mikan.workout.theme.WorkoutTheme
 
 class CatalogActivity : ComponentActivity() {
+  private var openLiveRecordingTick by mutableIntStateOf(0)
+
   override fun onCreate(savedInstanceState: Bundle?) {
     super.onCreate(savedInstanceState)
     val build = packageManager.getPackageInfo(packageName, 0).versionName.orEmpty()
+    if (intent?.getBooleanExtra(EXTRA_OPEN_LIVE_RECORDING, false) == true) {
+      openLiveRecordingTick++
+    }
 
     enableEdgeToEdge()
     setContent {
-      WorkoutTheme { Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) { Catalog(build) } }
+      WorkoutTheme {
+        Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+          Catalog(build, openLiveRecordingTick)
+        }
+      }
     }
+  }
+
+  override fun onNewIntent(intent: Intent) {
+    super.onNewIntent(intent)
+    setIntent(intent)
+    if (intent.getBooleanExtra(EXTRA_OPEN_LIVE_RECORDING, false)) {
+      openLiveRecordingTick++
+    }
+  }
+
+  companion object {
+    const val EXTRA_OPEN_LIVE_RECORDING = "open_live_recording"
   }
 }
 
 @Composable
-private fun Catalog(build: String) {
+private fun Catalog(build: String, openLiveRecordingTick: Int) {
   var openTitle by rememberSaveable { mutableStateOf<String?>(null) }
+  LaunchedEffect(openLiveRecordingTick) {
+    if (openLiveRecordingTick > 0) openTitle = "通知から記録"
+  }
   val open = concepts.find { it.title == openTitle }
+
+  if (open?.fullscreen == true) {
+    BackHandler { openTitle = null }
+    open.Content()
+    return
+  }
 
   Box(Modifier.fillMaxSize().safeDrawingPadding()) {
     if (open == null) {
