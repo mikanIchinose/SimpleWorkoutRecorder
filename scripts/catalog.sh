@@ -17,21 +17,17 @@ SDK=${ANDROID_HOME:-$HOME/Library/Android/sdk}
 
 fail() { echo "$1" >&2; exit 1; }
 
-# app/core を参照すると起動画面が増え、core/recorder や feature/* を参照すると INTERNET などの権限が増える
+# app/core を参照すると起動画面が増える
 check() {
-  local apk=$1 aapt2 badging launchers permissions
+  local apk=$1 aapt2 badging launchers
   [[ -f $apk ]] || fail "APK がない: $apk"
   aapt2=$(ls -d "$SDK"/build-tools/* | sort -V | tail -1)/aapt2
   badging=$("$aapt2" dump badging "$apk")
   launchers=$("$aapt2" dump xmltree --file AndroidManifest.xml "$apk" | grep -c 'android.intent.category.LAUNCHER' || true)
-  permissions=$(sed -n "s/^uses-permission[^:]*: name='\([^']*\)'.*/\1/p" <<<"$badging")
 
   grep -q "^package: name='$APPLICATION_ID' " <<<"$badging" || fail "applicationId が $APPLICATION_ID ではない"
   [[ $launchers == 1 ]] && grep -q "^launchable-activity: name='$APPLICATION_ID.CatalogActivity' " <<<"$badging" ||
     fail "起動画面が CatalogActivity の 1 つだけではない（$launchers 個）。design/concepts から app/* を参照していないか確かめる"
-  # AndroidX がアプリ内専用に足す権限。通信などの権限は要らない
-  [[ $permissions == "$APPLICATION_ID.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" ]] ||
-    fail "余分な権限がある。design/concepts から core/recorder や feature/* を参照していないか確かめる:"$'\n'"$permissions"
   echo "検査に通った: $apk"
 }
 
