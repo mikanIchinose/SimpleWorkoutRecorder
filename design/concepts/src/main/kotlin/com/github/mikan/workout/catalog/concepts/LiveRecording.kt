@@ -1,21 +1,29 @@
 package com.github.mikan.workout.catalog.concepts
 
 import android.Manifest
-import android.app.NotificationManager
 import android.content.Intent
 import android.content.pm.PackageManager
-import android.net.Uri
 import android.os.Build
 import android.provider.Settings
+import androidx.activity.ComponentActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.rememberScrollState
@@ -36,12 +44,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.activity.ComponentActivity
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import com.github.mikan.workout.catalog.Concept
@@ -53,6 +61,7 @@ import com.github.mikan.workout.ui.CloseButton
 import com.github.mikan.workout.ui.NumberStepper
 import com.github.mikan.workout.ui.PendingBadge
 import com.github.mikan.workout.ui.label
+import kotlinx.coroutines.delay
 
 /**
  * 通知と Live Updates から記録する試作。
@@ -67,14 +76,20 @@ internal object LiveRecording : Concept {
     val context = LocalContext.current
     var inputOpen by remember { mutableStateOf(LiveRecordingStore.inputOpen(context)) }
     var timing by remember { mutableStateOf(LiveRecordingStore.timing(context)) }
+    var explainDismiss by remember { mutableStateOf(LiveRecordingStore.explainDismiss(context)) }
     var tick by remember { mutableIntStateOf(0) }
 
     if (!inputOpen) {
       SetupScreen(
         timing = timing,
+        explainDismiss = explainDismiss,
         onTiming = {
           timing = it
           LiveRecordingStore.setTiming(context, it)
+        },
+        onExplainDismiss = {
+          explainDismiss = it
+          LiveRecordingStore.setExplainDismiss(context, it)
         },
         onReset = {
           LiveRecordingStore.resetSession(context)
@@ -91,6 +106,7 @@ internal object LiveRecording : Concept {
     } else {
       RecordCopy(
         timing = timing,
+        explainDismiss = explainDismiss,
         onClose = {
           LiveRecordingStore.setInputOpen(context, false)
           inputOpen = false
@@ -104,7 +120,9 @@ internal object LiveRecording : Concept {
 @Composable
 private fun SetupScreen(
   timing: PermissionTiming,
+  explainDismiss: ExplainDismiss,
   onTiming: (PermissionTiming) -> Unit,
+  onExplainDismiss: (ExplainDismiss) -> Unit,
   onReset: () -> Unit,
   onOpen: () -> Unit,
   tick: Int,
@@ -132,6 +150,22 @@ private fun SetupScreen(
         ),
       ) { Text(option.label) }
     }
+    Text("許可前の説明", style = MaterialTheme.typography.titleMedium)
+    Text(
+      "入力画面の下から出る。消える版は ${LiveRecordingStore.EXPLAIN_AUTO_DISMISS_MS / 1000} 秒、出る動きは ${LiveRecordingStore.EXPLAIN_SLIDE_MS}ms。",
+      color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
+    ExplainDismiss.entries.forEach { option ->
+      val selected = option == explainDismiss
+      Button(
+        onClick = { onExplainDismiss(option) },
+        modifier = Modifier.fillMaxWidth(),
+        colors = ButtonDefaults.buttonColors(
+          containerColor = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceContainer,
+          contentColor = if (selected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface,
+        ),
+      ) { Text(option.label) }
+    }
     Text("仮の今日のセット: ${sets.size}件", style = MaterialTheme.typography.bodyMedium)
     sets.forEachIndexed { index, set -> Text("${index + 1} ${set.label()}") }
     Button(onClick = onReset, modifier = Modifier.fillMaxWidth()) { Text("仮データを最初に戻す") }
@@ -140,7 +174,7 @@ private fun SetupScreen(
 }
 
 @Composable
-private fun RecordCopy(timing: PermissionTiming, onClose: () -> Unit) {
+private fun RecordCopy(timing: PermissionTiming, explainDismiss: ExplainDismiss, onClose: () -> Unit) {
   val context = LocalContext.current
   val activity = context as ComponentActivity
   var draft by remember { mutableStateOf(LiveRecordingStore.draft(context)) }
@@ -205,13 +239,29 @@ private fun RecordCopy(timing: PermissionTiming, onClose: () -> Unit) {
     sets = LiveRecordingStore.sets(context)
   }
 
-  Column(
+  LaunchedEffect(explain, explainDismiss) {
+    if (!explain || explainDismiss != ExplainDismiss.Auto) return@LaunchedEffect
+    delay(LiveRecordingStore.EXPLAIN_AUTO_DISMISS_MS)
+    if (explain) explain = false
+  }
+
+  val animationsOn = remember {
+    Settings.Global.getFloat(context.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) != 0f
+  }
+  val slideMs = if (animationsOn) LiveRecordingStore.EXPLAIN_SLIDE_MS else 0
+
+  Box(
     Modifier
       .fillMaxSize()
       .background(MaterialTheme.colorScheme.background)
-      .safeDrawingPadding()
+      .safeDrawingPadding(),
+  ) {
+  Column(
+    Modifier
+      .fillMaxSize()
       .verticalScroll(rememberScrollState())
-      .padding(horizontal = 20.dp, vertical = 8.dp),
+      .padding(horizontal = 20.dp, vertical = 8.dp)
+      .padding(bottom = if (explain) 168.dp else 0.dp),
     verticalArrangement = Arrangement.spacedBy(14.dp),
   ) {
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
@@ -249,7 +299,8 @@ private fun RecordCopy(timing: PermissionTiming, onClose: () -> Unit) {
         Text("通知が許可されていないので、記録中の表示と通知からの保存は使えません。")
         TextButton(onClick = {
           context.startActivity(
-            Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", context.packageName, null))
+            Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+              .putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)
               .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
           )
         }) { Text("設定を開く") }
@@ -260,34 +311,58 @@ private fun RecordCopy(timing: PermissionTiming, onClose: () -> Unit) {
       sets.forEachIndexed { index, set -> TodaySetRow(index + 1, set) }
     }
     Text(
-      "試作: 通知=${if (notificationsGranted()) "許可" else "未許可"} 昇格=${LiveRecordingNotifier.promoted(context)} 最終保存=${LiveRecordingStore.lastSaveSource(context)}",
+      "試作: 通知=${if (notificationsGranted()) "許可" else "未許可"} 昇格=${LiveRecordingNotifier.promoted(context)} 最終保存=${LiveRecordingStore.lastSaveSource(context)} 説明=${explainDismiss.label}",
       color = MaterialTheme.colorScheme.onSurfaceVariant,
       style = MaterialTheme.typography.bodySmall,
     )
   }
 
-  if (explain) {
-    Column(
-      Modifier
-        .fillMaxSize()
-        .background(MaterialTheme.colorScheme.background)
-        .safeDrawingPadding()
-        .padding(24.dp),
-      verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically),
+    AnimatedVisibility(
+      visible = explain,
+      modifier = Modifier.align(Alignment.BottomCenter),
+      enter = slideInVertically(
+        animationSpec = tween(slideMs, easing = FastOutSlowInEasing),
+        initialOffsetY = { it },
+      ) + fadeIn(tween(slideMs)),
+      exit = slideOutVertically(
+        animationSpec = tween(slideMs, easing = FastOutSlowInEasing),
+        targetOffsetY = { it },
+      ) + fadeOut(tween(slideMs)),
     ) {
-      Text("通知の許可", style = MaterialTheme.typography.titleLarge)
-      Text("記録中に、入力画面を開かずに次のセットを保存できるように、通知を使います。")
-      Button(
-        onClick = {
+      PermissionExplainBar(
+        onAllow = {
+          explain = false
           if (Build.VERSION.SDK_INT >= 33) permission.launch(Manifest.permission.POST_NOTIFICATIONS)
           else {
             LiveRecordingStore.markAsked(context, denied = false)
-            explain = false
             LiveRecordingNotifier.sync(context)
           }
         },
-        modifier = Modifier.fillMaxWidth(),
-      ) { Text("続ける") }
+        onLater = { explain = false },
+      )
+    }
+  }
+}
+
+@Composable
+private fun PermissionExplainBar(onAllow: () -> Unit, onLater: () -> Unit) {
+  Column(
+    Modifier
+      .fillMaxWidth()
+      .padding(horizontal = 12.dp, vertical = 8.dp)
+      .shadow(8.dp, RoundedCornerShape(16.dp))
+      .background(MaterialTheme.colorScheme.surfaceContainerHigh, RoundedCornerShape(16.dp))
+      .padding(horizontal = 16.dp, vertical = 12.dp),
+    verticalArrangement = Arrangement.spacedBy(8.dp),
+  ) {
+    Text("記録中に、入力画面を開かずに次のセットを保存できるように、通知を使います。")
+    Row(
+      Modifier.fillMaxWidth(),
+      horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
+      verticalAlignment = Alignment.CenterVertically,
+    ) {
+      TextButton(onClick = onLater, modifier = Modifier.heightIn(min = 48.dp)) { Text("あとで") }
+      Button(onClick = onAllow, modifier = Modifier.heightIn(min = 48.dp)) { Text("通知を許可") }
     }
   }
 }

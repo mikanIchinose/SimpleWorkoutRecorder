@@ -19,6 +19,17 @@ internal enum class PermissionTiming(val id: String, val label: String) {
   }
 }
 
+/** 許可前の説明。数秒で消える版と、操作するまで残る版を比べる */
+internal enum class ExplainDismiss(val id: String, val label: String) {
+  Stay("stay", "説明は消えない"),
+  Auto("auto", "説明は4秒で消える"),
+  ;
+
+  companion object {
+    fun from(id: String?) = entries.find { it.id == id } ?: Stay
+  }
+}
+
 internal data class SavedSet(val loadType: LoadType, val kgText: String?, val reps: Int) {
   fun label(): String = when (loadType) {
     LoadType.Bodyweight -> "自重 ${reps}回"
@@ -35,6 +46,7 @@ internal object LiveRecordingStore {
 
   private const val KEY_OPEN = "input_open"
   private const val KEY_TIMING = "timing"
+  private const val KEY_EXPLAIN_DISMISS = "explain_dismiss"
   private const val KEY_LOAD = "load"
   private const val KEY_KG = "kg"
   private const val KEY_REPS = "reps"
@@ -44,6 +56,12 @@ internal object LiveRecordingStore {
   private const val KEY_SAVE_TOKEN = "save_token"
   private const val KEY_LAST_SAVE_AT = "last_save_at"
   private const val KEY_LAST_SAVE_SOURCE = "last_save_source"
+  private const val KEY_LAST_NOTIFY_SAVE_AT = "last_notify_save_at"
+
+  /** 「同じ内容で記録」の短い間の2回目を無視する時間。試作の初期値 */
+  const val NOTIFY_SAVE_IGNORE_MS = 800L
+  const val EXPLAIN_AUTO_DISMISS_MS = 4_000L
+  const val EXPLAIN_SLIDE_MS = 280
 
   fun prefs(context: Context): SharedPreferences =
     context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
@@ -52,6 +70,12 @@ internal object LiveRecordingStore {
 
   fun setTiming(context: Context, timing: PermissionTiming) {
     prefs(context).edit().putString(KEY_TIMING, timing.id).apply()
+  }
+
+  fun explainDismiss(context: Context) = ExplainDismiss.from(prefs(context).getString(KEY_EXPLAIN_DISMISS, null))
+
+  fun setExplainDismiss(context: Context, dismiss: ExplainDismiss) {
+    prefs(context).edit().putString(KEY_EXPLAIN_DISMISS, dismiss.id).apply()
   }
 
   fun inputOpen(context: Context) = prefs(context).getBoolean(KEY_OPEN, false)
@@ -116,9 +140,15 @@ internal object LiveRecordingStore {
   fun saveSameFromNotification(context: Context, token: Int): SavedSet? {
     val p = prefs(context)
     if (!p.getBoolean(KEY_OPEN, false)) return null
+    val now = System.currentTimeMillis()
+    val lastNotify = p.getLong(KEY_LAST_NOTIFY_SAVE_AT, 0L)
+    if (lastNotify > 0L && now - lastNotify < NOTIFY_SAVE_IGNORE_MS) return null
     if (token != saveToken(context)) return null
     val saved = saveFromDraft(context, "notification") ?: return null
-    p.edit().putInt(KEY_SAVE_TOKEN, token + 1).apply()
+    p.edit()
+      .putInt(KEY_SAVE_TOKEN, token + 1)
+      .putLong(KEY_LAST_NOTIFY_SAVE_AT, now)
+      .apply()
     return saved
   }
 
@@ -140,6 +170,7 @@ internal object LiveRecordingStore {
       .putInt(KEY_SAVE_TOKEN, 1)
       .putLong(KEY_LAST_SAVE_AT, 0L)
       .putString(KEY_LAST_SAVE_SOURCE, "")
+      .putLong(KEY_LAST_NOTIFY_SAVE_AT, 0L)
       .apply()
   }
 
