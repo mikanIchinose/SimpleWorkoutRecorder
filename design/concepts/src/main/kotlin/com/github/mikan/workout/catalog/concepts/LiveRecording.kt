@@ -45,7 +45,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
@@ -249,6 +251,13 @@ private fun RecordCopy(timing: PermissionTiming, explainDismiss: ExplainDismiss,
     Settings.Global.getFloat(context.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) != 0f
   }
   val slideMs = if (animationsOn) LiveRecordingStore.EXPLAIN_SLIDE_MS else 0
+  val density = LocalDensity.current
+  val scroll = rememberScrollState()
+  var explainHeight by remember { mutableStateOf(0.dp) }
+
+  LaunchedEffect(explain, explainHeight) {
+    if (explain && explainHeight > 0.dp) scroll.animateScrollTo(scroll.maxValue)
+  }
 
   Box(
     Modifier
@@ -259,9 +268,9 @@ private fun RecordCopy(timing: PermissionTiming, explainDismiss: ExplainDismiss,
   Column(
     Modifier
       .fillMaxSize()
-      .verticalScroll(rememberScrollState())
+      .verticalScroll(scroll)
       .padding(horizontal = 20.dp, vertical = 8.dp)
-      .padding(bottom = if (explain) 168.dp else 0.dp),
+      .padding(bottom = if (explain) explainHeight else 0.dp),
     verticalArrangement = Arrangement.spacedBy(14.dp),
   ) {
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
@@ -285,7 +294,7 @@ private fun RecordCopy(timing: PermissionTiming, explainDismiss: ExplainDismiss,
         maybeAsk(PermissionTiming.AfterFirstSave)
       },
       enabled = draft.toEntry() != null,
-      modifier = Modifier.fillMaxWidth().height(56.dp),
+      modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
       shape = RoundedCornerShape(14.dp),
       colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary),
     ) {
@@ -319,7 +328,9 @@ private fun RecordCopy(timing: PermissionTiming, explainDismiss: ExplainDismiss,
 
     AnimatedVisibility(
       visible = explain,
-      modifier = Modifier.align(Alignment.BottomCenter),
+      modifier = Modifier
+        .align(Alignment.BottomCenter)
+        .onSizeChanged { explainHeight = with(density) { it.height.toDp() } },
       enter = slideInVertically(
         animationSpec = tween(slideMs, easing = FastOutSlowInEasing),
         initialOffsetY = { it },
