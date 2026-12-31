@@ -47,7 +47,4 @@ scripts/catalog.sh build
 
 APK は署名前のまま `app/catalog/build/catalog-release.apk` にできる。一覧の上に出るビルド番号は `<versionCode>-<コミットの先頭7桁>` で、コミットしていない変更があると `-dirty` が付く。
 
-検査では次の2つを見る。CI の `Build catalog` も同じコマンドを動かす。
-
-- 起動画面が `CatalogActivity` の1つだけ
-- 権限が、AndroidX がアプリ内専用に足す1つだけ
+検査では、起動画面が `CatalogActivity` の1つだけであることを見る。CI の `Build catalog` も同じコマンドを動かす。
