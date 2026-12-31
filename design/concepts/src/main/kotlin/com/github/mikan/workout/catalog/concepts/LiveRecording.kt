@@ -41,6 +41,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -63,7 +64,6 @@ import com.github.mikan.workout.ui.CloseButton
 import com.github.mikan.workout.ui.NumberStepper
 import com.github.mikan.workout.ui.PendingBadge
 import com.github.mikan.workout.ui.label
-import kotlinx.coroutines.delay
 
 /**
  * 通知と Live Updates から記録する試作。
@@ -77,22 +77,10 @@ internal object LiveRecording : Concept {
   override fun Content() {
     val context = LocalContext.current
     var inputOpen by remember { mutableStateOf(LiveRecordingStore.inputOpen(context)) }
-    var timing by remember { mutableStateOf(LiveRecordingStore.timing(context)) }
-    var explainDismiss by remember { mutableStateOf(LiveRecordingStore.explainDismiss(context)) }
     var tick by remember { mutableIntStateOf(0) }
 
     if (!inputOpen) {
       SetupScreen(
-        timing = timing,
-        explainDismiss = explainDismiss,
-        onTiming = {
-          timing = it
-          LiveRecordingStore.setTiming(context, it)
-        },
-        onExplainDismiss = {
-          explainDismiss = it
-          LiveRecordingStore.setExplainDismiss(context, it)
-        },
         onReset = {
           LiveRecordingStore.resetSession(context)
           LiveRecordingNotifier.cancel(context)
@@ -107,10 +95,9 @@ internal object LiveRecording : Concept {
       )
     } else {
       RecordCopy(
-        timing = timing,
-        explainDismiss = explainDismiss,
         onClose = {
           LiveRecordingStore.setInputOpen(context, false)
+          LiveRecordingStore.setExplainVisible(context, false)
           inputOpen = false
           LiveRecordingNotifier.cancel(context)
         },
@@ -121,10 +108,6 @@ internal object LiveRecording : Concept {
 
 @Composable
 private fun SetupScreen(
-  timing: PermissionTiming,
-  explainDismiss: ExplainDismiss,
-  onTiming: (PermissionTiming) -> Unit,
-  onExplainDismiss: (ExplainDismiss) -> Unit,
   onReset: () -> Unit,
   onOpen: () -> Unit,
   tick: Int,
@@ -137,37 +120,9 @@ private fun SetupScreen(
   ) {
     Text("通知から記録", style = MaterialTheme.typography.titleLarge)
     Text(
-      "仮のベンチプレス。入力画面を開いているあいだだけ Live Updates を出す。権限のタイミングを選んでから入力画面を開く。",
+      "仮のベンチプレス。入力画面を開いているあいだだけ Live Updates を出す。最初のセットを保存した直後に、許可の説明が下から出る。",
       color = MaterialTheme.colorScheme.onSurfaceVariant,
     )
-    Text("権限を聞くタイミング", style = MaterialTheme.typography.titleMedium)
-    PermissionTiming.entries.forEach { option ->
-      val selected = option == timing
-      Button(
-        onClick = { onTiming(option) },
-        modifier = Modifier.fillMaxWidth(),
-        colors = ButtonDefaults.buttonColors(
-          containerColor = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceContainer,
-          contentColor = if (selected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface,
-        ),
-      ) { Text(option.label) }
-    }
-    Text("許可前の説明", style = MaterialTheme.typography.titleMedium)
-    Text(
-      "入力画面の下から出る。消える版は ${LiveRecordingStore.EXPLAIN_AUTO_DISMISS_MS / 1000} 秒、出る動きは ${LiveRecordingStore.EXPLAIN_SLIDE_MS}ms。",
-      color = MaterialTheme.colorScheme.onSurfaceVariant,
-    )
-    ExplainDismiss.entries.forEach { option ->
-      val selected = option == explainDismiss
-      Button(
-        onClick = { onExplainDismiss(option) },
-        modifier = Modifier.fillMaxWidth(),
-        colors = ButtonDefaults.buttonColors(
-          containerColor = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceContainer,
-          contentColor = if (selected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface,
-        ),
-      ) { Text(option.label) }
-    }
     Text("仮の今日のセット: ${sets.size}件", style = MaterialTheme.typography.bodyMedium)
     sets.forEachIndexed { index, set -> Text("${index + 1} ${set.label()}") }
     Button(onClick = onReset, modifier = Modifier.fillMaxWidth()) { Text("仮データを最初に戻す") }
@@ -176,19 +131,25 @@ private fun SetupScreen(
 }
 
 @Composable
-private fun RecordCopy(timing: PermissionTiming, explainDismiss: ExplainDismiss, onClose: () -> Unit) {
+private fun RecordCopy(onClose: () -> Unit) {
   val context = LocalContext.current
   val activity = context as ComponentActivity
   var draft by remember { mutableStateOf(LiveRecordingStore.draft(context)) }
   var sets by remember { mutableStateOf(LiveRecordingStore.sets(context)) }
-  var explain by remember { mutableStateOf(false) }
+  var explain by rememberSaveable { mutableStateOf(LiveRecordingStore.explainVisible(context)) }
   var denied by remember { mutableStateOf(LiveRecordingStore.denied(context)) }
   var revision by remember { mutableIntStateOf(0) }
+
+  fun setExplain(visible: Boolean) {
+    explain = visible
+    LiveRecordingStore.setExplainVisible(context, visible)
+  }
 
   fun reload() {
     draft = LiveRecordingStore.draft(context)
     sets = LiveRecordingStore.sets(context)
     denied = LiveRecordingStore.denied(context)
+    explain = LiveRecordingStore.explainVisible(context)
     revision++
   }
 
@@ -200,35 +161,39 @@ private fun RecordCopy(timing: PermissionTiming, explainDismiss: ExplainDismiss,
   val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
     LiveRecordingStore.markAsked(context, denied = !granted)
     denied = !granted
-    explain = false
+    setExplain(false)
     LiveRecordingNotifier.sync(context)
     reload()
   }
 
-  fun maybeAsk(reason: PermissionTiming) {
-    if (timing != reason) return
+  fun maybeAsk() {
     if (notificationsGranted()) {
       LiveRecordingNotifier.sync(context)
       return
     }
     if (LiveRecordingStore.asked(context)) return
-    explain = true
+    setExplain(true)
   }
 
   LaunchedEffect(Unit) {
     LiveRecordingNotifier.ensureChannel(context)
-    if (notificationsGranted()) LiveRecordingNotifier.sync(context)
-    maybeAsk(PermissionTiming.OpenInput)
+    if (notificationsGranted()) {
+      LiveRecordingStore.clearDenied(context)
+      denied = false
+      setExplain(false)
+      LiveRecordingNotifier.sync(context)
+    }
   }
 
   DisposableEffect(activity) {
     val observer = LifecycleEventObserver { _, event ->
       if (event == Lifecycle.Event.ON_RESUME) {
+        if (notificationsGranted()) {
+          LiveRecordingStore.clearDenied(context)
+          setExplain(false)
+          LiveRecordingNotifier.sync(context)
+        }
         reload()
-        if (notificationsGranted()) LiveRecordingNotifier.sync(context)
-      }
-      if (event == Lifecycle.Event.ON_STOP) {
-        maybeAsk(PermissionTiming.FirstLeave)
       }
     }
     activity.lifecycle.addObserver(observer)
@@ -239,12 +204,6 @@ private fun RecordCopy(timing: PermissionTiming, explainDismiss: ExplainDismiss,
     // 通知からの保存を画面の数字に合わせる
     draft = LiveRecordingStore.draft(context)
     sets = LiveRecordingStore.sets(context)
-  }
-
-  LaunchedEffect(explain, explainDismiss) {
-    if (!explain || explainDismiss != ExplainDismiss.Auto) return@LaunchedEffect
-    delay(LiveRecordingStore.EXPLAIN_AUTO_DISMISS_MS)
-    if (explain) explain = false
   }
 
   val animationsOn = remember {
@@ -291,7 +250,7 @@ private fun RecordCopy(timing: PermissionTiming, explainDismiss: ExplainDismiss,
         LiveRecordingStore.saveFromDraft(context, "screen")
         reload()
         if (notificationsGranted()) LiveRecordingNotifier.sync(context)
-        maybeAsk(PermissionTiming.AfterFirstSave)
+        maybeAsk()
       },
       enabled = draft.toEntry() != null,
       modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
@@ -319,11 +278,6 @@ private fun RecordCopy(timing: PermissionTiming, explainDismiss: ExplainDismiss,
       Text("今日のセット", color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.labelMedium)
       sets.forEachIndexed { index, set -> TodaySetRow(index + 1, set) }
     }
-    Text(
-      "試作: 通知=${if (notificationsGranted()) "許可" else "未許可"} 昇格=${LiveRecordingNotifier.promoted(context)} 最終保存=${LiveRecordingStore.lastSaveSource(context)} 説明=${explainDismiss.label}",
-      color = MaterialTheme.colorScheme.onSurfaceVariant,
-      style = MaterialTheme.typography.bodySmall,
-    )
   }
 
     AnimatedVisibility(
@@ -342,14 +296,14 @@ private fun RecordCopy(timing: PermissionTiming, explainDismiss: ExplainDismiss,
     ) {
       PermissionExplainBar(
         onAllow = {
-          explain = false
+          setExplain(false)
           if (Build.VERSION.SDK_INT >= 33) permission.launch(Manifest.permission.POST_NOTIFICATIONS)
           else {
             LiveRecordingStore.markAsked(context, denied = false)
             LiveRecordingNotifier.sync(context)
           }
         },
-        onLater = { explain = false },
+        onLater = { setExplain(false) },
       )
     }
   }

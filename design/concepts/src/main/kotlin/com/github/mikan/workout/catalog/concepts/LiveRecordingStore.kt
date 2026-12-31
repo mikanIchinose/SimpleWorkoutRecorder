@@ -8,28 +8,6 @@ import com.github.mikan.workout.recorder.SetEntry
 import com.github.mikan.workout.recorder.SetLoad
 import com.github.mikan.workout.ui.label
 
-internal enum class PermissionTiming(val id: String, val label: String) {
-  AfterFirstSave("after_first_save", "最初のセットの保存直後"),
-  FirstLeave("first_leave", "記録中に初めてアプリを離れたとき"),
-  OpenInput("open_input", "入力画面を開いたとき"),
-  ;
-
-  companion object {
-    fun from(id: String?) = entries.find { it.id == id } ?: AfterFirstSave
-  }
-}
-
-/** 許可前の説明。数秒で消える版と、操作するまで残る版を比べる */
-internal enum class ExplainDismiss(val id: String, val label: String) {
-  Stay("stay", "説明は消えない"),
-  Auto("auto", "説明は4秒で消える"),
-  ;
-
-  companion object {
-    fun from(id: String?) = entries.find { it.id == id } ?: Stay
-  }
-}
-
 internal data class SavedSet(val loadType: LoadType, val kgText: String?, val reps: Int) {
   fun label(): String = when (loadType) {
     LoadType.Bodyweight -> "自重 ${reps}回"
@@ -45,8 +23,7 @@ internal object LiveRecordingStore {
   val USABLE = listOf(LoadType.Load)
 
   private const val KEY_OPEN = "input_open"
-  private const val KEY_TIMING = "timing"
-  private const val KEY_EXPLAIN_DISMISS = "explain_dismiss"
+  private const val KEY_EXPLAIN = "explain"
   private const val KEY_LOAD = "load"
   private const val KEY_KG = "kg"
   private const val KEY_REPS = "reps"
@@ -60,23 +37,10 @@ internal object LiveRecordingStore {
 
   /** 「同じ内容で記録」の短い間の2回目を無視する時間。試作の初期値 */
   const val NOTIFY_SAVE_IGNORE_MS = 800L
-  const val EXPLAIN_AUTO_DISMISS_MS = 4_000L
   const val EXPLAIN_SLIDE_MS = 280
 
   fun prefs(context: Context): SharedPreferences =
     context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-
-  fun timing(context: Context) = PermissionTiming.from(prefs(context).getString(KEY_TIMING, null))
-
-  fun setTiming(context: Context, timing: PermissionTiming) {
-    prefs(context).edit().putString(KEY_TIMING, timing.id).apply()
-  }
-
-  fun explainDismiss(context: Context) = ExplainDismiss.from(prefs(context).getString(KEY_EXPLAIN_DISMISS, null))
-
-  fun setExplainDismiss(context: Context, dismiss: ExplainDismiss) {
-    prefs(context).edit().putString(KEY_EXPLAIN_DISMISS, dismiss.id).apply()
-  }
 
   fun inputOpen(context: Context) = prefs(context).getBoolean(KEY_OPEN, false)
 
@@ -90,6 +54,17 @@ internal object LiveRecordingStore {
 
   fun markAsked(context: Context, denied: Boolean) {
     prefs(context).edit().putBoolean(KEY_ASKED, true).putBoolean(KEY_DENIED, denied).apply()
+  }
+
+  fun explainVisible(context: Context) = prefs(context).getBoolean(KEY_EXPLAIN, false)
+
+  fun setExplainVisible(context: Context, visible: Boolean) {
+    prefs(context).edit().putBoolean(KEY_EXPLAIN, visible).apply()
+  }
+
+  /** 設定で通知を許可して戻ったとき、断ったあとの案内を消す */
+  fun clearDenied(context: Context) {
+    prefs(context).edit().putBoolean(KEY_DENIED, false).apply()
   }
 
   fun draft(context: Context): EntryDraft {
@@ -154,13 +129,10 @@ internal object LiveRecordingStore {
 
   fun saveToken(context: Context) = prefs(context).getInt(KEY_SAVE_TOKEN, 1).let { if (it == 0) 1 else it }
 
-  fun lastSaveAt(context: Context) = prefs(context).getLong(KEY_LAST_SAVE_AT, 0L)
-
-  fun lastSaveSource(context: Context) = prefs(context).getString(KEY_LAST_SAVE_SOURCE, "") ?: ""
-
   fun resetSession(context: Context) {
     prefs(context).edit()
       .putBoolean(KEY_OPEN, false)
+      .putBoolean(KEY_EXPLAIN, false)
       .putString(KEY_LOAD, LoadType.Load.name)
       .putString(KEY_KG, "40")
       .putString(KEY_REPS, "10")

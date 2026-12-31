@@ -40,16 +40,6 @@ internal object LiveRecordingNotifier {
     context.getSystemService(NotificationManager::class.java).cancel(NOTIFICATION_ID)
   }
 
-  fun promoted(context: Context): Boolean {
-    if (Build.VERSION.SDK_INT < 36) return false
-    val posted = context.getSystemService(NotificationManager::class.java)
-      .activeNotifications
-      .firstOrNull { it.id == NOTIFICATION_ID }
-      ?.notification
-      ?: return false
-    return posted.flags and Notification.FLAG_PROMOTED_ONGOING != 0
-  }
-
   private fun build(context: Context): Notification {
     val next = LiveRecordingStore.nextLabel(context)
     val title = LiveRecordingStore.EXERCISE
