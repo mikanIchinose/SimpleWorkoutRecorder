@@ -70,7 +70,7 @@ flowchart LR
 
 **画面。** ナビゲーションキーは `Home`、`Record(exerciseId)`、`TodaySets`、`ExerciseEdit(exerciseId?, muscle?)`、`Settings`、`Licenses`。種目のボトムシートは `Home` の中の状態。`BodyMap` は筋肉ごとの中心座標の表を持ち、タップを最も近い筋肉へ解決し(NFR-6)、筋肉ごとに semantics を付ける(NFR-8)。種目フォームでは正面と背面を並べて再利用する。
 
-**記録中の通知。** `LiveRecording` がプロセスに1つあり、`exerciseToday` を購読して通知を更新する。画面ではなくプロセスが持つので、画面を離れても更新が続く。`app/core` は、入力画面を開いたときに `open`、× か戻るで閉じたときに `close`、プロセスの起動時に `resume` を呼ぶだけで、回転や「最近のアプリ」から消したときの Activity の破棄では呼ばない。通知のボタンと横に払われたことは、manifest に宣言した `LiveRecordingReceiver` が受ける。通知から保存した後のウィジェットの更新は、`feature/widget` を知っている `app/core` が `onRepeated` に渡す。
+**記録中の通知。** `LiveRecording` がプロセスに1つあり、`exerciseToday` を購読して通知を更新する。画面ではなくプロセスが持つので、画面を離れても更新が続く。`app/core` は、入力画面を開いたときに `open`、× か戻るで閉じたときに `close`、プロセスの起動時に `resume` を呼ぶだけで、回転や「最近のアプリ」から消したときの Activity の破棄では呼ばない。通知のボタンと横に払われたことは、manifest に宣言した `LiveRecordingReceiver` が受ける。通知から保存した後のウィジェットの更新は、`feature/widget` を知っている `app/core` が `onRepeated` に渡す。`LiveRecording` は `WorkoutRecorder` そのものではなく、使う関数を受け取る。DB の失敗をテストで起こすため。
 
 **書き手の分離(separate-before-serializing-shared-state)。** 利用者の操作は内容の列と `version`、`deleted` だけを書く。照合は `syncedVersion` と `sheetId` だけを書く。同じ列を2者が書かないので、送信中の編集に調停が要らない。未反映かどうかは読むときに2列を比べて決まる。
 

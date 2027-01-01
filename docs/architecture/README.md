@@ -32,7 +32,7 @@
 | 画面とログインの状態、不変条件 | [states.md](states.md) |
 | タイムアウトやプロセス死で何が起きるか | [scenarios.md](scenarios.md) |
 | 記録中の通知がいつ出て、いつ消えるか | [states.md](states.md#記録中の通知) |
-| テストの一覧(B1〜B47) | [behaviors.md](behaviors.md) |
+| テストの一覧(B1〜B51) | [behaviors.md](behaviors.md) |
 | 実機で確かめること、捨てた案 | [decisions.md](decisions.md) |
 
 ## 実装の最初の一歩
