@@ -1,0 +1,214 @@
+package com.github.mikan.workout.ui.record
+
+import android.content.Context
+import androidx.test.core.app.ApplicationProvider
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.github.mikan.workout.recorder.ExerciseDraft
+import com.github.mikan.workout.recorder.ExerciseId
+import com.github.mikan.workout.recorder.Kg
+import com.github.mikan.workout.recorder.LoadType
+import com.github.mikan.workout.recorder.Muscle
+import com.github.mikan.workout.recorder.Reps
+import com.github.mikan.workout.recorder.SetEntry
+import com.github.mikan.workout.recorder.SetLoad
+import com.github.mikan.workout.recorder.WorkoutRecorder
+import java.util.UUID
+import kotlin.test.AfterTest
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertNotNull
+import kotlin.test.assertNull
+import kotlin.time.Duration
+import kotlin.time.Duration.Companion.milliseconds
+import kotlin.time.Duration.Companion.seconds
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeout
+import kotlinx.datetime.DateTimeUnit
+import kotlinx.datetime.minus
+import org.junit.runner.RunWith
+
+@RunWith(AndroidJUnit4::class)
+class LiveRecordingTest {
+  private val context = ApplicationProvider.getApplicationContext<Context>()
+  private val recorder = WorkoutRecorder.get(context)
+  private val store = RecordingStore(context)
+  private val notification = FakeNotification()
+  private var live = LiveRecording(recorder, store, notification)
+
+  @AfterTest
+  fun stop() = onMain {
+    live.close()
+    live.scope.cancel()
+  }
+
+  private fun onMain(block: suspend CoroutineScope.() -> Unit) = runBlocking { withContext(Dispatchers.Main, block) }
+
+  /** 前の実行のセットが残っていても影響しないよう、毎回新しい種目で試す */
+  private suspend fun newExercise(vararg loadTypes: LoadType = arrayOf(LoadType.Load)): ExerciseId {
+    val name = UUID.randomUUID().toString()
+    recorder.addExercise(ExerciseDraft(name, setOf(Muscle.Chest), loadTypes.toSet()).toForm()!!)
+    return recorder.exercises(Muscle.Chest).first().first { it.exercise.name == name }.exercise.id
+  }
+
+  private fun load(kg: String, reps: Int) = SetEntry(SetLoad.Load(Kg.parse(kg)!!), Reps.of(reps)!!)
+
+  private suspend fun entries(id: ExerciseId) = recorder.todaySets(id).first().map { it.entry }
+
+  private suspend fun awaitText(text: String?) = withTimeout(5.seconds) { notification.content.first { it?.text == text } }
+
+  @Test
+  fun 入力画面を開くとセットがなくてもすぐ出て閉じると消える() = onMain {
+    live.open(newExercise())
+    awaitText("まだ記録がありません")
+    live.close()
+    assertNull(notification.content.value)
+  }
+
+  @Test
+  fun 保存と更新と削除に合わせて変わる() = onMain {
+    val id = newExercise()
+    live.open(id)
+    awaitText("まだ記録がありません")
+    recorder.saveSet(id, load("40", 10))
+    awaitText("1セット: 負荷 40kg × 10回")
+    val saved = recorder.todaySets(id).first().single()
+    recorder.updateSet(saved.id, load("42.5", 8))
+    awaitText("1セット: 負荷 42.5kg × 8回")
+    recorder.deleteSet(saved.id)
+    awaitText("まだ記録がありません")
+  }
+
+  @Test
+  fun 別の種目を開くとその種目の内容に置き換わる() = onMain {
+    val first = newExercise()
+    val second = newExercise()
+    recorder.saveSet(second, load("60", 5))
+    live.open(first)
+    awaitText("まだ記録がありません")
+    live.open(second)
+    assertEquals(second, awaitText("1セット: 負荷 60kg × 5回")?.exerciseId)
+  }
+
+  @Test
+  fun 横に払うとセットを保存しても出直さず開き直すと出る() = onMain {
+    val id = newExercise()
+    live.open(id)
+    awaitText("まだ記録がありません")
+    notification.cancel()
+    live.removed(beforeNextDay = true)
+    recorder.saveSet(id, load("40", 10))
+    delay(500)
+    assertNull(notification.content.value)
+    live.open(id)
+    awaitText("1セット: 負荷 40kg × 10回")
+  }
+
+  @Test
+  fun 日付が変わって消えた後は次に保存したときにまた出る() = onMain {
+    val id = newExercise()
+    val today = assertNotNull(recorder.exerciseToday(id).first()).today
+    store.recording = Recording(id, shownOn = today.minus(1, DateTimeUnit.DAY))
+    live.removed(beforeNextDay = false)
+    delay(500)
+    assertNull(notification.content.value)
+    recorder.saveSet(id, load("40", 10))
+    awaitText("1セット: 負荷 40kg × 10回")
+  }
+
+  @Test
+  fun 設定で通知を切っている間に消えても許可し直すと出る() = onMain {
+    val id = newExercise()
+    live.open(id)
+    awaitText("まだ記録がありません")
+    notification.allowed = false
+    notification.cancel()
+    live.removed(beforeNextDay = true)
+    notification.allowed = true
+    live.refresh()
+    awaitText("まだ記録がありません")
+  }
+
+  @Test
+  fun 同じ内容を1件だけ保存し続けて押した2回目は無視する() = onMain {
+    val id = newExercise()
+    recorder.saveSet(id, load("50", 5))
+    recorder.saveSet(id, load("40", 10))
+    live.open(id)
+    awaitText("2セット: 負荷 40kg × 10回")
+    live.repeatLastSet()
+    live.repeatLastSet()
+    assertEquals("3セット: 負荷 40kg × 10回", notification.content.value?.text)
+    assertEquals(listOf(load("50", 5), load("40", 10), load("40", 10)), entries(id))
+
+    delay(900.milliseconds)
+    live.repeatLastSet()
+    assertEquals(4, entries(id).size)
+  }
+
+  @Test
+  fun 今日のセットがなければ保存しない() = onMain {
+    val id = newExercise()
+    live.open(id)
+    awaitText("まだ記録がありません")
+    live.repeatLastSet()
+    assertEquals(emptyList(), entries(id))
+  }
+
+  @Test
+  fun 種目を削除すると通知が消えて保存もしない() = onMain {
+    val id = newExercise()
+    recorder.saveSet(id, load("40", 10))
+    live.open(id)
+    awaitText("1セット: 負荷 40kg × 10回")
+    recorder.deleteExercise(id)
+    live.repeatLastSet()
+    awaitText(null)
+    assertEquals(1, entries(id).size)
+  }
+
+  @Test
+  fun 最後のセットの負荷種別を使えなくするとボタンが消えて保存もしない() = onMain {
+    val id = newExercise(LoadType.Load, LoadType.Bodyweight)
+    recorder.saveSet(id, load("40", 10))
+    live.open(id)
+    awaitText("1セット: 負荷 40kg × 10回")
+    recorder.updateExercise(id, ExerciseDraft(UUID.randomUUID().toString(), setOf(Muscle.Chest), setOf(LoadType.Bodyweight)).toForm()!!)
+    withTimeout(5.seconds) { notification.content.first { it?.canRepeat == false } }
+    live.repeatLastSet()
+    assertEquals(1, entries(id).size)
+  }
+
+  @Test
+  fun プロセスが作り直されても残った通知の続きから更新する() = onMain {
+    val id = newExercise()
+    live.open(id)
+    awaitText("まだ記録がありません")
+    live.scope.cancel()
+
+    live = LiveRecording(recorder, RecordingStore(context), notification)
+    live.resume()
+    recorder.saveSet(id, load("40", 10))
+    awaitText("1セット: 負荷 40kg × 10回")
+  }
+
+  private class FakeNotification : RecordingNotification {
+    val content = MutableStateFlow<RecordingContent?>(null)
+    override var allowed = true
+    override val shownTitle get() = content.value?.exerciseName
+
+    override fun show(content: RecordingContent, untilNextDay: Duration) {
+      if (allowed) this.content.value = content
+    }
+
+    override fun cancel() {
+      content.value = null
+    }
+  }
+}
