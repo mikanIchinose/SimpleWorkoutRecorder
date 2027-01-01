@@ -13,7 +13,7 @@ android:
       release:
         apiLevel: 26
   dependencies:
-    # core/recorder、feature/*、app/* は参照しない。通信や本体の画面が付いてきて、scripts/catalog.sh の検査が落ちる
+    # core/recorder、feature/*、app/* は参照しない。通信や本体の画面が付いてくる。app/* を参照すると起動画面が増え、scripts/catalog.sh の検査が落ちる
     module:
       - //core/components
       - //core/designsystem
