@@ -35,12 +35,6 @@ data class EntryDraft(val usable: List<LoadType>, val loadType: LoadType, val kg
         /** FR-3 */
         fun from(latest: SetEntry?, usable: List<LoadType>): EntryDraft {
             val load = latest?.load
-            val latestType = when (load) {
-                is SetLoad.Load -> LoadType.Load
-                is SetLoad.Assist -> LoadType.Assist
-                SetLoad.Bodyweight -> LoadType.Bodyweight
-                null -> null
-            }
             val latestKg = when (load) {
                 is SetLoad.Load -> load.kg
                 is SetLoad.Assist -> load.kg
@@ -48,7 +42,7 @@ data class EntryDraft(val usable: List<LoadType>, val loadType: LoadType, val kg
             }
             return EntryDraft(
                 usable = usable,
-                loadType = latestType?.takeIf { it in usable } ?: usable.first(),
+                loadType = load?.type?.takeIf { it in usable } ?: usable.first(),
                 kgText = latestKg?.text ?: DEFAULT_KG,
                 repsText = latest?.reps?.value?.toString() ?: DEFAULT_REPS,
             )
