@@ -35,6 +35,7 @@ import com.github.mikan.workout.ui.settings.SettingsScreen
 import com.github.mikan.workout.ui.settings.SettingsViewModel
 import com.github.mikan.workout.ui.today.TodaySetsScreen
 import com.github.mikan.workout.ui.today.TodaySetsViewModel
+import kotlinx.coroutines.flow.first
 
 private const val TransitionMillis = 300
 private const val ClosingScale = 0.9f
@@ -68,14 +69,16 @@ internal fun MutableList<NavKey>.openRecord(id: ExerciseId): Boolean {
 @Composable
 fun MainNavigation(requested: ExerciseId?, onRequestHandled: () -> Unit) {
   val backStack = rememberNavBackStack(Home)
-  val live = LiveRecording.get(LocalContext.current)
+  val context = LocalContext.current
+  val live = LiveRecording.get(context)
   val open: (NavKey) -> Unit = { backStack.add(it) }
   val openRecord: (ExerciseId) -> Unit = { if (backStack.openRecord(it)) live.open(it) }
   val close: () -> Unit = { if (backStack.removeLastOrNull() is Record) live.close() }
 
   LaunchedEffect(requested) {
     if (requested != null) {
-      openRecord(requested)
+      val exists = WorkoutRecorder.get(context).exerciseToday(requested).first() != null
+      if (exists) openRecord(requested)
       onRequestHandled()
     }
   }
