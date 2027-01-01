@@ -58,7 +58,6 @@ private val Push = transition(
   close = { slideInHorizontally(tween(TransitionMillis)) { -it / 4 } togetherWith (slideOutHorizontally(tween(TransitionMillis)) { it } + shrink()) },
 )
 
-/** すでに開いていれば、入力中の値を残すため何もせず false を返す */
 internal fun MutableList<NavKey>.openRecord(id: ExerciseId): Boolean {
   val record = Record(id.value)
   if (record in this) return false
@@ -66,7 +65,6 @@ internal fun MutableList<NavKey>.openRecord(id: ExerciseId): Boolean {
   return add(record)
 }
 
-/** [requested] は通知から開く種目 */
 @Composable
 fun MainNavigation(requested: ExerciseId?, onRequestHandled: () -> Unit) {
   val backStack = rememberNavBackStack(Home)

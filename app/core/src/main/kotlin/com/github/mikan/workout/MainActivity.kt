@@ -22,7 +22,6 @@ import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
-  /** 通知の本文から開いた種目。入力画面を開いたら null に戻す */
   private var requested by mutableStateOf<ExerciseId?>(null)
 
   override fun onCreate(savedInstanceState: Bundle?) {

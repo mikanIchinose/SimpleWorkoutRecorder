@@ -7,10 +7,9 @@ import com.github.mikan.workout.recorder.SetLoad
 import com.github.mikan.workout.ui.label
 import kotlinx.datetime.LocalDate
 
-/** 入力画面を開いてから閉じるまで。アプリを閉じても通知は残るので、プロセスの外に保存する */
+/** アプリを閉じても通知は残るので、プロセスの外に保存する */
 internal data class Recording(
   val exerciseId: ExerciseId,
-  /** 通知を最後に出した日。まだ出していなければ null */
   val shownOn: LocalDate? = null,
   val swipedAway: Boolean = false,
 )
@@ -18,7 +17,6 @@ internal data class Recording(
 internal data class RecordingContent(
   val exerciseId: ExerciseId,
   val exerciseName: String,
-  /** 保存順。古いセットは省く */
   val sets: List<String>,
   val statusText: String?,
   val canRepeat: Boolean,
@@ -29,7 +27,6 @@ internal data class RecordingContent(
   val expandedText: String get() = lines.takeLast(MAX_LINES).joinToString("\n")
 }
 
-/** 通知を出さないなら null */
 internal fun Recording.content(record: ExerciseToday, saveFailed: Boolean): RecordingContent? {
   val removedByDate = shownOn != null && shownOn != record.today && record.sets.isEmpty()
   if (swipedAway || removedByDate) return null
@@ -43,7 +40,6 @@ internal fun Recording.content(record: ExerciseToday, saveFailed: Boolean): Reco
   )
 }
 
-/** 「同じ内容で記録」で保存する内容 */
 internal val ExerciseToday.repeatable: SetEntry?
   get() = sets.lastOrNull()?.takeIf { it.load.type in exercise.loadTypes }
 

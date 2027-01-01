@@ -28,7 +28,6 @@ data class RecordState(
   val draft: EntryDraft? = null,
   val saving: Boolean = false,
   val saveFailed: Boolean = false,
-  /** この画面を開いてから保存したか */
   val saved: Boolean = false,
 ) {
   val nextSetNumber: Int get() = sets.size + 1

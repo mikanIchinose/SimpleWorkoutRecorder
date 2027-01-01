@@ -33,10 +33,6 @@ import androidx.lifecycle.compose.LifecycleResumeEffect
 
 internal enum class PermissionPrompt { None, Explain, OpenSettings }
 
-/**
- * [asked] は許可の確認をもう出したか、[saved] と [later] は今の入力画面でセットを保存したか、「あとで」を押したか。
- * Android 12 以前は確認がないので、[asked] は false のまま
- */
 internal fun permissionPrompt(sdk: Int, allowed: Boolean, asked: Boolean, saved: Boolean, later: Boolean): PermissionPrompt =
   when {
     allowed -> PermissionPrompt.None

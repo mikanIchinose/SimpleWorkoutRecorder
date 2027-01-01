@@ -18,14 +18,12 @@ import kotlin.time.Duration.Companion.seconds
 /** MainActivity はこのモジュールを参照する側にいるので、名前で指す。app/core のテストで一致を確かめる */
 const val RECORDING_ACTIVITY = "com.github.mikan.workout.MainActivity"
 
-/** 記録中の通知の本文から開いたときの種目。ほかから開いたときは null */
 val Intent.recordingExerciseId: ExerciseId?
   get() = if (hasExtra(EXTRA_EXERCISE_ID)) ExerciseId(getLongExtra(EXTRA_EXERCISE_ID, 0)) else null
 
 internal interface RecordingNotification {
   val allowed: Boolean
 
-  /** 出ている通知の題名。出ていなければ null */
   val shownTitle: String?
 
   fun show(content: RecordingContent, untilNextDay: Duration)
