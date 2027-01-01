@@ -14,10 +14,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.datetime.LocalDate
 
-/**
- * 記録中の通知。入力画面を開くと出て、閉じると消える。アプリを閉じても残る。
- * 全部を main スレッドで動かすので、閉じた後に古い内容が出直さない
- */
+/** 全部を main スレッドで動かすので、閉じた後に古い内容が出直さない */
 class LiveRecording internal constructor(
   private val recorder: WorkoutRecorder,
   private val store: RecordingStore,
@@ -28,7 +25,6 @@ class LiveRecording internal constructor(
   private var repeating = false
   private var repeatedAt = -REPEAT_INTERVAL_MILLIS
 
-  /** 保存に失敗したときの内容。今日のセットが変わるまで失敗を出し続ける */
   private var failedOn: ExerciseToday? = null
 
   /** 通知から保存した後に呼ぶ。画面がないと、ほかに保存を知る相手がいない */
@@ -36,7 +32,6 @@ class LiveRecording internal constructor(
 
   internal val allowed: Boolean get() = notification.allowed
 
-  /** 許可の確認を出したことがあるか。一度断られると、次からは確認が出ないことがある */
   internal var askedPermission: Boolean by store::askedPermission
 
   fun open(id: ExerciseId) {
@@ -51,7 +46,6 @@ class LiveRecording internal constructor(
     notification.cancel()
   }
 
-  /** プロセスの起動時に、残っている通知の更新を再開する */
   fun resume() {
     if (notification.shownTitle != null) refresh()
   }
@@ -62,14 +56,13 @@ class LiveRecording internal constructor(
     val recording = store.recording ?: return
     updates = scope.launch {
       try {
-        recorder.exerciseToday(recording.exerciseId).collect(::show)
+        recorder.exerciseToday(recording.exerciseId).collect { show(recording.exerciseId, it) }
       } catch (e: SQLException) {
         Log.w("LiveRecording", e)
       }
     }
   }
 
-  /** 日付が変わる前に消え、設定で通知を切られたのでもなければ、横に払われた */
   internal fun removed(beforeNextDay: Boolean) {
     val recording = store.recording ?: return
     if (beforeNextDay && notification.allowed) store.recording = recording.copy(swipedAway = true)
@@ -80,28 +73,31 @@ class LiveRecording internal constructor(
     val id = store.recording?.exerciseId ?: return
     if (repeating || SystemClock.elapsedRealtime() - repeatedAt < REPEAT_INTERVAL_MILLIS) return
     repeating = true
+    var saved = false
     var record: ExerciseToday? = null
     try {
       record = recorder.exerciseToday(id).first()
       val entry = record?.repeatable
       if (entry != null) {
         recorder.saveSet(id, entry)
+        saved = true
         repeatedAt = SystemClock.elapsedRealtime()
-        scope.launch { onRepeated() }
         record = recorder.exerciseToday(id).first()
       }
-      show(record)
+      show(id, record)
     } catch (e: SQLException) {
       Log.w("LiveRecording", e)
       failedOn = record
-      record?.let(::show) ?: showUnreadable(id)
+      if (record != null) show(id, record) else showUnreadable(id)
     } finally {
       repeating = false
     }
+    if (saved) onRepeated()
   }
 
-  private fun show(record: ExerciseToday?) {
-    val recording = store.recording ?: return
+  /** 読み書きを待つ間に別の種目が開かれていたら、何もしない */
+  private fun show(id: ExerciseId, record: ExerciseToday?) {
+    val recording = store.recording?.takeIf { it.exerciseId == id } ?: return
     if (record == null) return close()
     val content = recording.content(record, saveFailed = record == failedOn)
     if (content == null) return notification.cancel()
@@ -110,6 +106,7 @@ class LiveRecording internal constructor(
   }
 
   private fun showUnreadable(id: ExerciseId) {
+    if (store.recording?.exerciseId != id) return
     val title = notification.shownTitle ?: return
     val content = RecordingContent(id, title, sets = emptyList(), statusText = null, canRepeat = true, saveFailed = true)
     notification.show(content, recorder.untilNextDay())
@@ -119,7 +116,6 @@ class LiveRecording internal constructor(
     private const val REPEAT_INTERVAL_MILLIS = 800L
     private var instance: LiveRecording? = null
 
-    /** プロセスで1個 */
     @Synchronized
     fun get(context: Context): LiveRecording =
       instance ?: context.applicationContext.let {
@@ -130,6 +126,7 @@ class LiveRecording internal constructor(
 
 internal class RecordingStore(context: Context) {
   private val prefs = context.getSharedPreferences("live_recording", Context.MODE_PRIVATE)
+  private val installedAt = context.packageManager.getPackageInfo(context.packageName, 0).firstInstallTime
 
   var recording: Recording?
     get() {
@@ -150,12 +147,13 @@ internal class RecordingStore(context: Context) {
       }
     }
 
+  /** 入れ直すと許可は外れるのに、自動バックアップは前の値を戻す。見分けるため、インストールした時刻で覚える */
   var askedPermission: Boolean
-    get() = prefs.getBoolean(ASKED_PERMISSION, false)
-    set(value) = prefs.edit { putBoolean(ASKED_PERMISSION, value) }
+    get() = prefs.getLong(ASKED_IN_INSTALL, 0) == installedAt
+    set(value) = prefs.edit { if (value) putLong(ASKED_IN_INSTALL, installedAt) else remove(ASKED_IN_INSTALL) }
 
   private companion object {
-    const val ASKED_PERMISSION = "asked_permission"
+    const val ASKED_IN_INSTALL = "asked_in_install"
     const val EXERCISE_ID = "exercise_id"
     const val SHOWN_ON = "shown_on"
     const val SWIPED_AWAY = "swiped_away"

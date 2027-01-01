@@ -18,13 +18,16 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
+import kotlin.test.assertTrue
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeout
@@ -48,7 +51,6 @@ class LiveRecordingTest {
 
   private fun onMain(block: suspend CoroutineScope.() -> Unit) = runBlocking { withContext(Dispatchers.Main, block) }
 
-  /** 前の実行のセットが残っていても影響しないよう、毎回新しい種目で試す */
   private suspend fun newExercise(vararg loadTypes: LoadType = arrayOf(LoadType.Load)): ExerciseId {
     val name = UUID.randomUUID().toString()
     recorder.addExercise(ExerciseDraft(name, setOf(Muscle.Chest), loadTypes.toSet()).toForm()!!)
@@ -148,6 +150,36 @@ class LiveRecordingTest {
     delay(900.milliseconds)
     live.repeatLastSet()
     assertEquals(4, entries(id).size)
+  }
+
+  @Test
+  fun 通知から保存している間に別の種目を開くとその種目の内容のままになる() = onMain {
+    val first = newExercise()
+    val second = newExercise()
+    recorder.saveSet(first, load("40", 10))
+    recorder.saveSet(second, load("60", 5))
+    live.open(first)
+    awaitText("1セット: 負荷 40kg × 10回")
+    val repeat = launch(start = CoroutineStart.UNDISPATCHED) { live.repeatLastSet() }
+    live.open(second)
+    repeat.join()
+    awaitText("1セット: 負荷 60kg × 5回")
+    assertEquals(2, entries(first).size)
+    assertEquals(1, entries(second).size)
+  }
+
+  @Test
+  fun 通知から保存するとウィジェットの更新が終わるまで待つ() = onMain {
+    val id = newExercise()
+    recorder.saveSet(id, load("40", 10))
+    live.open(id)
+    var updated = false
+    live.onRepeated = {
+      delay(100)
+      updated = true
+    }
+    live.repeatLastSet()
+    assertTrue(updated)
   }
 
   @Test

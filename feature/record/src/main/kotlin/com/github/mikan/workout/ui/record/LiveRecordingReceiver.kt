@@ -6,7 +6,6 @@ import android.content.Intent
 import android.os.SystemClock
 import kotlinx.coroutines.launch
 
-/** 記録中の通知のボタンと、通知が消えたことを受ける。プロセスがなくても動く */
 class LiveRecordingReceiver : BroadcastReceiver() {
   override fun onReceive(context: Context, intent: Intent) {
     val live = LiveRecording.get(context)
@@ -32,7 +31,7 @@ class LiveRecordingReceiver : BroadcastReceiver() {
 
     fun repeat(context: Context): Intent = Intent(context, LiveRecordingReceiver::class.java).setAction(REPEAT)
 
-    /** [nextDayAt] は日付が変わる時刻。起動からの経過時間で渡し、時計の変更に影響されないようにする */
+    /** [nextDayAt] は起動からの経過時間。時計を変えられても影響されない */
     fun removed(context: Context, nextDayAt: Long): Intent =
       Intent(context, LiveRecordingReceiver::class.java).setAction(REMOVED).putExtra(EXTRA_NEXT_DAY_AT, nextDayAt)
   }
