@@ -93,6 +93,9 @@ data class ExerciseSummary(val exercise: Exercise, val previousDay: LocalDate?, 
 
 data class Previous(val day: LocalDate, val sets: List<SetEntry>)
 
+/** [sets] は [today] の分を保存順に並べる */
+data class ExerciseToday(val exercise: Exercise, val today: LocalDate, val sets: List<SetEntry>)
+
 /** [setsByDay] は先々月の1日から。[previousDay] はその範囲より古いこともある */
 data class SetCalendar(val today: LocalDate, val previousDay: LocalDate?, val setsByDay: Map<LocalDate, Int>)
 

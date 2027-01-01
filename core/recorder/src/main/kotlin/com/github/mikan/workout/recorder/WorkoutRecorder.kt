@@ -123,6 +123,17 @@ class WorkoutRecorder internal constructor(
             }
         }
 
+    /** 削除した種目は null。反映で版だけが進んでも流れない */
+    fun exerciseToday(id: ExerciseId): Flow<ExerciseToday?> =
+        today.flatMapLatest { day ->
+            combine(
+                setDao.forDay(day.toString(), day.plus(1, DateTimeUnit.DAY).toString(), id.value),
+                exerciseDao.active(),
+            ) { sets, exercises ->
+                exercises.find { it.id == id.value }?.let { ExerciseToday(it.toExercise(), day, sets.map(SetRow::toEntry)) }
+            }
+        }.distinctUntilChanged()
+
     fun previous(exerciseId: ExerciseId): Flow<Previous?> =
         today.flatMapLatest { day -> setDao.previous(exerciseId.value, day.toString()) }
             .map { rows ->
