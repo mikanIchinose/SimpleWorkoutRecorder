@@ -28,6 +28,7 @@ import java.io.IOException
 import java.util.UUID
 import java.util.concurrent.TimeUnit
 import kotlin.time.Clock
+import kotlin.time.Duration
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.delay
@@ -122,6 +123,19 @@ class WorkoutRecorder internal constructor(
                 sets.map { it.toWorkoutSet(parseLoadTypes(loadTypes.getValue(it.exerciseId))) }
             }
         }
+
+    /** 削除した種目は null。反映で版だけが進んでも流れない */
+    fun exerciseToday(id: ExerciseId): Flow<ExerciseToday?> =
+        today.flatMapLatest { day ->
+            combine(
+                setDao.forDay(day.toString(), day.plus(1, DateTimeUnit.DAY).toString(), id.value),
+                exerciseDao.active(),
+            ) { sets, exercises ->
+                exercises.find { it.id == id.value }?.let { ExerciseToday(it.toExercise(), day, sets.map(SetRow::toEntry)) }
+            }
+        }.distinctUntilChanged()
+
+    fun untilNextDay(): Duration = clock.untilNextDay()
 
     fun previous(exerciseId: ExerciseId): Flow<Previous?> =
         today.flatMapLatest { day -> setDao.previous(exerciseId.value, day.toString()) }
