@@ -11,6 +11,7 @@ import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
@@ -26,6 +27,7 @@ import com.github.mikan.workout.ui.exercise.ExerciseFormScreen
 import com.github.mikan.workout.ui.exercise.ExerciseFormViewModel
 import com.github.mikan.workout.ui.home.HomeScreen
 import com.github.mikan.workout.ui.home.HomeViewModel
+import com.github.mikan.workout.ui.record.LiveRecording
 import com.github.mikan.workout.ui.record.RecordScreen
 import com.github.mikan.workout.ui.record.RecordViewModel
 import com.github.mikan.workout.ui.settings.LicensesScreen
@@ -56,14 +58,33 @@ private val Push = transition(
   close = { slideInHorizontally(tween(TransitionMillis)) { -it / 4 } togetherWith (slideOutHorizontally(tween(TransitionMillis)) { it } + shrink()) },
 )
 
+/** すでに開いていれば、入力中の値を残すため何もせず false を返す */
+internal fun MutableList<NavKey>.openRecord(id: ExerciseId): Boolean {
+  val record = Record(id.value)
+  if (record in this) return false
+  removeAll { it is Record }
+  return add(record)
+}
+
+/** [requested] は通知から開く種目 */
 @Composable
-fun MainNavigation() {
+fun MainNavigation(requested: ExerciseId?, onRequestHandled: () -> Unit) {
   val backStack = rememberNavBackStack(Home)
+  val live = LiveRecording.get(LocalContext.current)
   val open: (NavKey) -> Unit = { backStack.add(it) }
+  val openRecord: (ExerciseId) -> Unit = { if (backStack.openRecord(it)) live.open(it) }
+  val close: () -> Unit = { if (backStack.removeLastOrNull() is Record) live.close() }
+
+  LaunchedEffect(requested) {
+    if (requested != null) {
+      openRecord(requested)
+      onRequestHandled()
+    }
+  }
 
   NavDisplay(
     backStack = backStack,
-    onBack = { backStack.removeLastOrNull() },
+    onBack = close,
     entryDecorators = listOf(rememberSaveableStateHolderNavEntryDecorator(), rememberViewModelStoreNavEntryDecorator()),
     entryProvider =
       entryProvider {
@@ -71,7 +92,7 @@ fun MainNavigation() {
           val context = LocalContext.current
           HomeScreen(
             viewModel = viewModel { HomeViewModel(WorkoutRecorder.get(context)) },
-            onOpenRecord = { open(Record(it.value)) },
+            onOpenRecord = openRecord,
             onOpenToday = { open(TodaySets) },
             onOpenSettings = { open(Settings) },
             onAddExercise = { open(ExerciseEdit(muscle = it)) },
@@ -82,14 +103,14 @@ fun MainNavigation() {
           val context = LocalContext.current
           RecordScreen(
             viewModel = viewModel { RecordViewModel(WorkoutRecorder.get(context), ExerciseId(key.exerciseId)) },
-            onClose = { backStack.removeLastOrNull() },
+            onClose = close,
           )
         }
         entry<TodaySets>(metadata = Modal) {
           val context = LocalContext.current
           TodaySetsScreen(
             viewModel = viewModel { TodaySetsViewModel(WorkoutRecorder.get(context)) },
-            onClose = { backStack.removeLastOrNull() },
+            onClose = close,
           )
         }
         entry<ExerciseEdit>(metadata = Modal) { key ->
@@ -99,7 +120,7 @@ fun MainNavigation() {
               ExerciseFormViewModel(WorkoutRecorder.get(context), key.exerciseId?.let(::ExerciseId), key.muscle)
             },
             isNew = key.exerciseId == null,
-            onClose = { backStack.removeLastOrNull() },
+            onClose = close,
           )
         }
         entry<Settings>(metadata = Modal) {
@@ -107,10 +128,10 @@ fun MainNavigation() {
           SettingsScreen(
             viewModel = viewModel { SettingsViewModel(WorkoutRecorder.get(context)) },
             onOpenLicenses = { open(Licenses) },
-            onClose = { backStack.removeLastOrNull() },
+            onClose = close,
           )
         }
-        entry<Licenses>(metadata = Push) { LicensesScreen(onClose = { backStack.removeLastOrNull() }) }
+        entry<Licenses>(metadata = Push) { LicensesScreen(onClose = close) }
       },
   )
 }
