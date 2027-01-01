@@ -32,6 +32,14 @@
 18. `revokeAccess` の後に再度ログインしたとき、`drive.file` で元のシートに届くか? 届かなければ `Missing` → FR-17 の全書き出しで新しいシートへ移る。
     - **結果:** 届く。REST の revoke と再同意の後、同じシートを読み書きできた(200)。`Missing` にはならない。
 
+## 記録中の通知
+
+19. 通知はふつうの通知として出し、サービスを使わない。アプリを閉じても残り、残った通知から保存できることを先に確かめた。
+    - **結果(2027-01-01、API 37.2 のエミュレーター、各3回):** 「最近のアプリ」から消した後と `am kill` の後のどちらも、3回とも通知が残り、ボタンで1件保存できた。`setTimeoutAfter` は、プロセスを終了して画面を切り、`deviceidle force-idle` にしても、3回とも時間どおりに消えた。
+20. Live Updates は `NotificationCompat.setRequestPromotedOngoing` で求める。本体の `Notification.Builder` の同じメソッドは 36.0 にないので、直接呼ぶと落ちる。
+21. 日付で消えたのか横に払われたのかは、`deleteIntent` に入れた次の日の時刻と比べて見分ける。時刻は起動からの経過時間で持ち、時計の変更に影響されないようにする。通知を設定で切られて消えたときは、横に払われたとは扱わない。
+22. 許可の確認を出したかどうかは、アプリで保存する。`shouldShowRequestPermissionRationale` は、まだ聞いていないときと、もう聞けなくなったときのどちらも false を返し、見分けられない。
+
 ## 赤旗の自己点検
 
 残るのは shallow な `deleteExercise` などの素通しで、Room を隠すために受け入れる。深さは `todaySets` の日付処理と反映側にある。hand-synced list になりうる `Muscle` と人体の座標表は網羅的な `when` で書き、足し忘れをコンパイルエラーにする(encode-lessons-in-structure)。split ownership は[不変条件4](states.md#常に成り立つ不変条件)、two ways は `requestSync` の一本化、importable internals は `compile: private` で防ぐ。
@@ -67,6 +75,8 @@
 | `app` に画面を置く2モジュール | Lightbuild の `type: application` はソースを持てない |
 | 空の `app` + 全部入りの core | `internal` の境界がなくなり画面から DAO を呼べる |
 | 重複を見つけたら未反映に戻す | 探索で確かめると古い内容の窓の1経路しか塞げない。[不変条件2](states.md#常に成り立つ不変条件)を崩す割に合わない |
+| 記録中の通知をフォアグラウンドサービスで出す | サービスの種別と権限が増える。通知はサービスがなくても残る |
+| 通知を ViewModel の `onCleared` で消す | 「最近のアプリ」から消したときにも呼ばれ、残したい通知が消える |
 | ストアの interface | 実装が1つで、Room を本物でテストすれば足りる |
 | 最初から4モジュール以上 | 当初は3つで依存の隔離が足りた。その後、デザインのカタログアプリと色、書体、部品を共有するため、`core/` と `feature/` にモジュールを分けた |
 

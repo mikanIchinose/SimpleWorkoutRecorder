@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" font-family="'Hiragino Sans', 'Noto Sans JP', sans-serif" font-size="15">
+  <title>記録中の通知の状態</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5f6368"/>
+    </marker>
+  </defs>
+  <rect width="960" height="440" fill="#ffffff"/>
+  <g fill="none" stroke="#5f6368" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M230,200 H368"/>
+    <path d="M370,244 H232"/>
+    <path d="M610,196 L698,124"/>
+    <path d="M610,232 L698,304"/>
+    <path d="M700,340 L590,268"/>
+    <path d="M800,76 V36 H90 V176"/>
+    <path d="M800,364 V404 H90 V268"/>
+  </g>
+  <g stroke-width="2">
+    <rect x="30" y="178" width="200" height="88" rx="12" fill="#f1f3f4" stroke="#80868b"/>
+    <rect x="370" y="166" width="240" height="100" rx="12" fill="#e6f4ea" stroke="#188038"/>
+    <rect x="700" y="78" width="230" height="84" rx="12" fill="#fef7e0" stroke="#b06000"/>
+    <rect x="700" y="278" width="230" height="84" rx="12" fill="#fef7e0" stroke="#b06000"/>
+  </g>
+  <g fill="#202124" text-anchor="middle">
+    <g font-weight="700" font-size="17">
+      <text x="130" y="216">通知なし</text>
+      <text x="490" y="198">表示中</text>
+      <text x="815" y="114">横に払われた</text>
+      <text x="815" y="314">日付で消えた</text>
+    </g>
+    <g font-size="13">
+      <text x="130" y="242">入力画面を閉じている</text>
+      <text x="490" y="222">セットが変わると中身を更新</text>
+      <text x="490" y="244">アプリを閉じても残る</text>
+      <text x="815" y="140">セットが変わっても出し直さない</text>
+      <text x="815" y="340">次のセットの保存を待つ</text>
+    </g>
+  </g>
+  <g fill="#3c4043" font-size="14">
+    <text x="300" y="190" text-anchor="middle">入力画面を開く</text>
+    <text x="300" y="266" text-anchor="middle">× か戻る</text>
+    <text x="300" y="286" text-anchor="middle">種目の削除</text>
+    <text x="640" y="150" text-anchor="end">横に払う</text>
+    <text x="672" y="254">日付が変わる</text>
+    <text x="630" y="332" text-anchor="end">セットを保存</text>
+    <text x="445" y="28" text-anchor="middle">× か戻る</text>
+    <text x="445" y="424" text-anchor="middle">× か戻る</text>
+  </g>
+</svg>

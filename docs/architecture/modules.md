@@ -11,7 +11,10 @@ flowchart LR
   NAV --> W["feature/widget Glance"]
   subgraph feature["feature/home, record, today, exercise, settings"]
     UI["ui Compose"] --> VM["ViewModel + Presenter"]
+    UI --> N["record 記録中の通知"]
   end
+  NAV --> N
+  N --> F
   VM --> F["WorkoutRecorder 公開面"]
   UI --> C["core/components 人体図、入力の部品"]
   UI --> M
@@ -37,17 +40,17 @@ flowchart LR
 ```
 依存は `app/release`(と `app/dev`)`→ app/core → feature/* → core/components → core/designsystem、core/model` と、`feature/* → core/recorder → core/model` の一方向だけ。`app/core` は `core/designsystem`、`core/model`、`core/recorder` も直接使い、`feature/*` は `core/designsystem` と、必要なら `core/model` も直接使う。`feature/widget` は `core/components` を使わない。`feature/*` どうしは参照しない。`core/*` と `feature/*` から `app/*` や `feature/*` を参照すると、CI の `Build and unit test` が失敗する。`core/components` は `core/recorder` を参照しない。カタログアプリは `app/catalog → design/concepts → core/components、core/designsystem、core/model` で、`app/core`、`feature/*`、`core/recorder` を参照しない。`app/core` を参照すると本体の起動画面が入り、`scripts/catalog.sh` の検査が失敗する。`feature/*` や `core/recorder` を参照すると `INTERNET` の権限が入る。逆に本体の `app/*` から `design/concepts` を参照しても、CI の `Build and unit test` が失敗する。モジュールへの依存は `compile: public` にしない。`core/model` の型を使うモジュールは、`core/recorder` を通さず `core/model` に直接依存する。`app/core` は起動と画面遷移のモジュールで、テンプレートにあった空の `backup_rules.xml`、`data_extraction_rules.xml` は削除する。`app/release` と `app/dev` のマニフェストは `allowBackup="true"` のままで、自動バックアップの対象は既定の全部とする(NFR-10)。
 
-`core/recorder` の公開側は `WorkoutRecorder.kt`。internal 側は `WallClock.kt`、`db/WorkoutDatabase.kt`、`sheet/`(`SheetPlan.kt`, `Reconciler.kt`, `SheetGateway.kt`, `GoogleSheets.kt`, `GoogleAuth.kt`, `SyncWorker.kt`)。`app/core` は `MainActivity.kt`、`Navigation.kt`、`NavigationKeys.kt` と、アイコンなどのリソース。画面は `feature/home`(SyncChip, 種目ボトムシート)、`feature/record`、`feature/today`、`feature/exercise`、`feature/settings`(`SettingsScreen.kt`, `Licenses.kt`)に、ViewModel と一緒に置く。`feature/widget` は `WorkoutWidget.kt`、`WidgetContent.kt`、`CalendarBitmap.kt` と receiver の宣言、`core/designsystem` は `theme/`(`Color.kt`, `Type.kt`, `Theme.kt`)とテーマのリソース。`core/components` は `ui/EntryControls.kt` と `ui/home/BodyMap.kt`、`core/model` は `Model.kt`、`EntryDraft.kt`、`RowEdit.kt`、`ExerciseDraft.kt`。どちらも移す前のパッケージ名のままで、`core/model` の型は `com.github.mikan.workout.recorder` にある。
+`core/recorder` の公開側は `WorkoutRecorder.kt`。internal 側は `WallClock.kt`、`db/WorkoutDatabase.kt`、`sheet/`(`SheetPlan.kt`, `Reconciler.kt`, `SheetGateway.kt`, `GoogleSheets.kt`, `GoogleAuth.kt`, `SyncWorker.kt`)。`app/core` は `WorkoutApplication.kt`、`MainActivity.kt`、`Navigation.kt`、`NavigationKeys.kt` と、アイコンなどのリソース。画面は `feature/home`(SyncChip, 種目ボトムシート)、`feature/record`、`feature/today`、`feature/exercise`、`feature/settings`(`SettingsScreen.kt`, `Licenses.kt`)に、ViewModel と一緒に置く。記録中の通知も `feature/record` に置く(`LiveRecording.kt`, `RecordingContent.kt`, `RecordingNotification.kt`, `LiveRecordingReceiver.kt`, `NotificationPermission.kt`)。`feature/widget` は `WorkoutWidget.kt`、`WidgetContent.kt`、`CalendarBitmap.kt` と receiver の宣言、`core/designsystem` は `theme/`(`Color.kt`, `Type.kt`, `Theme.kt`)とテーマのリソース。`core/components` は `ui/EntryControls.kt` と `ui/home/BodyMap.kt`、`core/model` は `Model.kt`、`EntryDraft.kt`、`RowEdit.kt`、`ExerciseDraft.kt`。どちらも移す前のパッケージ名のままで、`core/model` の型は `com.github.mikan.workout.recorder` にある。
 
-ウィジェットの receiver の完全な名前 `com.github.mikan.workout.widget.WorkoutWidgetReceiver` は変えない。変えると、置いてあるウィジェットがホーム画面から消える。`feature/widget` は `MainActivity` を参照できないので名前で指し、`app/core` の `MainActivityNameTest` で一致を確かめる。
+ウィジェットの receiver の完全な名前 `com.github.mikan.workout.widget.WorkoutWidgetReceiver` は変えない。変えると、置いてあるウィジェットがホーム画面から消える。`feature/widget` と `feature/record` は `MainActivity` を参照できないので名前で指し、`app/core` の `MainActivityNameTest` で一致を確かめる。
 
 `// ponytail: ライセンスは手書きの静的リストで、名前とライセンス名だけ。oss-licenses-plugin は Gradle 用で Lightbuild に使えない。公開配布するなら全文を載せる`
 
 | モジュール | 隠すもの | 公開面 |
 |---|---|---|
 | `app/release`、`app/dev` | マニフェストの組み立て、パッケージング。`app/dev` は debug 用で、パッケージ名が `.debug` で終わる | なし(最終成果物) |
-| `app/core` | 画面遷移、ViewModel の組み立て | `MainActivity` |
-| `feature/home`、`feature/record`、`feature/today`、`feature/exercise`、`feature/settings` | 画面の構成と状態の組み立て | 画面の Composable と ViewModel |
+| `app/core` | 画面遷移、ViewModel の組み立て、記録中の通知の再開 | `MainActivity`、`WorkoutApplication` |
+| `feature/home`、`feature/record`、`feature/today`、`feature/exercise`、`feature/settings` | 画面の構成と状態の組み立て。`feature/record` は、記録中の通知と許可の求め方も | 画面の Composable と ViewModel。`feature/record` は `LiveRecording`、`RECORDING_ACTIVITY`、`recordingExerciseId` も |
 | `feature/widget` | Glance、カレンダーの描画、receiver の宣言 | `updateWorkoutWidgets`、`MAIN_ACTIVITY` |
 | `core/components` | 人体の描画と当たり判定 | `BodyMap`、`EntryControls.kt` の部品と表示名 |
 | `core/designsystem` | フォントの証明書、テーマのリソース | `WorkoutTheme`、`Typography`、フォント、配色 |
@@ -66,6 +69,8 @@ flowchart LR
 `Compose → 薄い ViewModel(状態は molecule の Presenter が組み立てる)→ WorkoutRecorder → Room`。反映はこの流れの外にあり、Room の状態だけを見る。呼び出しの連鎖は `WorkoutRecorder → DAO`、`SyncWorker → Reconciler → GoogleSheets` で、いずれも3ファイル以内。`saveSet` はコミットして作業を積んだら戻るので、反映を待たない(NFR-7)。
 
 **画面。** ナビゲーションキーは `Home`、`Record(exerciseId)`、`TodaySets`、`ExerciseEdit(exerciseId?, muscle?)`、`Settings`、`Licenses`。種目のボトムシートは `Home` の中の状態。`BodyMap` は筋肉ごとの中心座標の表を持ち、タップを最も近い筋肉へ解決し(NFR-6)、筋肉ごとに semantics を付ける(NFR-8)。種目フォームでは正面と背面を並べて再利用する。
+
+**記録中の通知。** `LiveRecording` がプロセスに1つあり、`exerciseToday` を購読して通知を更新する。画面ではなくプロセスが持つので、画面を離れても更新が続く。`app/core` は、入力画面を開いたときに `open`、× か戻るで閉じたときに `close`、プロセスの起動時に `resume` を呼ぶだけで、回転や「最近のアプリ」から消したときの Activity の破棄では呼ばない。通知のボタンと横に払われたことは、manifest に宣言した `LiveRecordingReceiver` が受ける。通知から保存した後のウィジェットの更新は、`feature/widget` を知っている `app/core` が `onRepeated` に渡す。
 
 **書き手の分離(separate-before-serializing-shared-state)。** 利用者の操作は内容の列と `version`、`deleted` だけを書く。照合は `syncedVersion` と `sheetId` だけを書く。同じ列を2者が書かないので、送信中の編集に調停が要らない。未反映かどうかは読むときに2列を比べて決まる。
 
