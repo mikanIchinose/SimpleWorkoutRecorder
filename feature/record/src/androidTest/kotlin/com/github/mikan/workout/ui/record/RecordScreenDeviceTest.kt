@@ -8,6 +8,7 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.junit4.StateRestorationTester
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
@@ -36,11 +37,13 @@ import org.junit.runner.RunWith
 @RunWith(AndroidJUnit4::class)
 class RecordScreenDeviceTest {
   @get:Rule val compose = createComposeRule()
+  private val restoration = StateRestorationTester(compose)
 
   private val context = ApplicationProvider.getApplicationContext<Context>()
   private val recorder = WorkoutRecorder.get(context)
   private val viewModels = ViewModelStore()
   private val store = RecordingStore(context)
+  private lateinit var viewModel: RecordViewModel
 
   @After
   fun stop() {
@@ -55,9 +58,9 @@ class RecordScreenDeviceTest {
       recorder.addExercise(ExerciseDraft(name, setOf(Muscle.Chest), loadTypes.toSet()).toForm()!!)
       recorder.exercises(Muscle.Chest).first().first { it.exercise.name == name }.exercise.id
     }
-    val viewModel = viewModels.create { RecordViewModel(recorder, id) }
+    viewModel = viewModels.create { RecordViewModel(recorder, id) }
     val live = LiveRecording(recorder::exerciseToday, recorder::saveSet, recorder::untilNextDay, store, FakeNotification(allowed))
-    compose.setContent {
+    restoration.setContent {
       CompositionLocalProvider(LocalDensity provides Density(LocalDensity.current.density, fontScale)) {
         RecordScreen(viewModel, onClose = {}, live)
       }
@@ -104,6 +107,19 @@ class RecordScreenDeviceTest {
     compose.onNodeWithText("2セット目を保存").performClick()
     waitForButton("3セット目を保存")
     compose.onNodeWithText("あとで").assertIsDisplayed()
+  }
+
+  @Test
+  fun 説明を出したままプロセスが終了しても戻ると説明が残っている() {
+    val id = open(LoadType.Load, allowed = false)
+    compose.onNodeWithText("1セット目を保存").performClick()
+    waitForButton("通知を許可")
+
+    compose.runOnUiThread { viewModels.clear() }
+    viewModel = viewModels.create { RecordViewModel(recorder, id) }
+    restoration.emulateSavedInstanceStateRestore()
+    waitForButton("2セット目を保存")
+    compose.onNodeWithText("通知を許可").assertIsDisplayed()
   }
 
   @Test

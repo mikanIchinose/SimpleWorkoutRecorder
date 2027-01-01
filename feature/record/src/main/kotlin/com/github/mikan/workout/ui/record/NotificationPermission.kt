@@ -19,6 +19,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -48,6 +49,8 @@ internal fun rememberNotificationPermission(live: LiveRecording, saved: Boolean)
   var allowed by remember { mutableStateOf(live.allowed) }
   var asked by remember { mutableStateOf(live.askedPermission) }
   var later by rememberSaveable { mutableStateOf(false) }
+  var hasSaved by rememberSaveable { mutableStateOf(false) }
+  LaunchedEffect(saved) { if (saved) hasSaved = true }
   val launcher = rememberLauncherForActivityResult(RequestPermission()) {
     live.askedPermission = true
     asked = true
@@ -59,7 +62,7 @@ internal fun rememberNotificationPermission(live: LiveRecording, saved: Boolean)
     onPauseOrDispose {}
   }
   return NotificationPermission(
-    prompt = permissionPrompt(Build.VERSION.SDK_INT, allowed, asked, saved, later),
+    prompt = permissionPrompt(Build.VERSION.SDK_INT, allowed, asked, hasSaved, later),
     request = { launcher.launch(Manifest.permission.POST_NOTIFICATIONS) },
     later = { later = true },
   )
