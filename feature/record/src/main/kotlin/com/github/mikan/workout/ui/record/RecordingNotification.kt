@@ -54,6 +54,8 @@ internal class AndroidRecordingNotification(private val context: Context) : Reco
       ?.notification?.extras?.getString(Notification.EXTRA_TITLE)
 
   override fun show(content: RecordingContent, untilNextDay: Duration) {
+    val id = content.exerciseId
+    val nextDayAt = SystemClock.elapsedRealtime() + untilNextDay.inWholeMilliseconds
     val builder = NotificationCompat.Builder(context, CHANNEL_ID)
       .setSmallIcon(R.drawable.ic_stat_recording)
       .setContentTitle(content.exerciseName)
@@ -67,11 +69,11 @@ internal class AndroidRecordingNotification(private val context: Context) : Reco
       .setShowWhen(false)
       .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
       .setCategory(NotificationCompat.CATEGORY_WORKOUT)
-      .setContentIntent(openExercise(content.exerciseId))
-      .setDeleteIntent(broadcast(LiveRecordingReceiver.removed(context, SystemClock.elapsedRealtime() + untilNextDay.inWholeMilliseconds)))
+      .setContentIntent(openExercise(id))
+      .setDeleteIntent(broadcast(id, LiveRecordingReceiver.removed(context, id, nextDayAt)))
       // 消えたときに確実に翌日になっているよう、少し遅らせる
       .setTimeoutAfter((untilNextDay + 1.seconds).inWholeMilliseconds)
-    if (content.canRepeat) builder.addAction(0, "同じ内容で記録", broadcast(LiveRecordingReceiver.repeat(context)))
+    if (content.canRepeat) builder.addAction(0, "同じ内容で記録", broadcast(id, LiveRecordingReceiver.repeat(context, id)))
     manager.notify(NOTIFICATION_ID, builder.build())
   }
 
@@ -85,7 +87,9 @@ internal class AndroidRecordingNotification(private val context: Context) : Reco
     return PendingIntent.getActivity(context, 0, intent, UPDATE)
   }
 
-  private fun broadcast(intent: Intent) = PendingIntent.getBroadcast(context, 0, intent, UPDATE)
+  /** 種目ごとに分ける。同じものを使うと、別の種目を出したときに、前の通知のボタンの中身まで変わる */
+  private fun broadcast(id: ExerciseId, intent: Intent) =
+    PendingIntent.getBroadcast(context, id.value.toInt(), intent, UPDATE)
 
   private companion object {
     const val CHANNEL_ID = "live_recording"
@@ -94,4 +98,4 @@ internal class AndroidRecordingNotification(private val context: Context) : Reco
   }
 }
 
-private const val EXTRA_EXERCISE_ID = "exercise_id"
+internal const val EXTRA_EXERCISE_ID = "exercise_id"

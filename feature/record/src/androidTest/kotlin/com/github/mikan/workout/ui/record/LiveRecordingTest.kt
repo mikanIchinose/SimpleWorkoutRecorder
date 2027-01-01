@@ -102,7 +102,7 @@ class LiveRecordingTest {
     live.open(id)
     awaitText("まだ記録がありません")
     notification.cancel()
-    live.removed(beforeNextDay = true)
+    live.removed(id, beforeNextDay = true)
     recorder.saveSet(id, load("40", 10))
     delay(500)
     assertNull(notification.content.value)
@@ -115,7 +115,7 @@ class LiveRecordingTest {
     val id = newExercise()
     val today = assertNotNull(recorder.exerciseToday(id).first()).today
     store.recording = Recording(id, shownOn = today.minus(1, DateTimeUnit.DAY))
-    live.removed(beforeNextDay = false)
+    live.removed(id, beforeNextDay = false)
     delay(500)
     assertNull(notification.content.value)
     recorder.saveSet(id, load("40", 10))
@@ -129,7 +129,7 @@ class LiveRecordingTest {
     awaitText("まだ記録がありません")
     notification.allowed = false
     notification.cancel()
-    live.removed(beforeNextDay = true)
+    live.removed(id, beforeNextDay = true)
     notification.allowed = true
     live.refresh()
     awaitText("まだ記録がありません")
@@ -142,13 +142,13 @@ class LiveRecordingTest {
     recorder.saveSet(id, load("40", 10))
     live.open(id)
     awaitText("2セット: 負荷 40kg × 10回")
-    live.repeatLastSet()
-    live.repeatLastSet()
+    live.repeatLastSet(id)
+    live.repeatLastSet(id)
     assertEquals("3セット: 負荷 40kg × 10回", notification.content.value?.text)
     assertEquals(listOf(load("50", 5), load("40", 10), load("40", 10)), entries(id))
 
     delay(900.milliseconds)
-    live.repeatLastSet()
+    live.repeatLastSet(id)
     assertEquals(4, entries(id).size)
   }
 
@@ -160,12 +160,36 @@ class LiveRecordingTest {
     recorder.saveSet(second, load("60", 5))
     live.open(first)
     awaitText("1セット: 負荷 40kg × 10回")
-    val repeat = launch(start = CoroutineStart.UNDISPATCHED) { live.repeatLastSet() }
+    val repeat = launch(start = CoroutineStart.UNDISPATCHED) { live.repeatLastSet(first) }
     live.open(second)
     repeat.join()
     awaitText("1セット: 負荷 60kg × 5回")
     assertEquals(2, entries(first).size)
     assertEquals(1, entries(second).size)
+  }
+
+  @Test
+  fun 前の種目の通知のボタンを押しても今の種目に保存しない() = onMain {
+    val first = newExercise()
+    val second = newExercise()
+    recorder.saveSet(first, load("40", 10))
+    recorder.saveSet(second, load("60", 5))
+    live.open(second)
+    awaitText("1セット: 負荷 60kg × 5回")
+    live.repeatLastSet(first)
+    assertEquals(1, entries(first).size)
+    assertEquals(1, entries(second).size)
+  }
+
+  @Test
+  fun 前の種目の通知を払った知らせが遅れて届いても今の種目の通知は更新を続ける() = onMain {
+    val first = newExercise()
+    val second = newExercise()
+    live.open(second)
+    awaitText("まだ記録がありません")
+    live.removed(first, beforeNextDay = true)
+    recorder.saveSet(second, load("60", 5))
+    awaitText("1セット: 負荷 60kg × 5回")
   }
 
   @Test
@@ -178,7 +202,7 @@ class LiveRecordingTest {
       delay(100)
       updated = true
     }
-    live.repeatLastSet()
+    live.repeatLastSet(id)
     assertTrue(updated)
   }
 
@@ -187,7 +211,7 @@ class LiveRecordingTest {
     val id = newExercise()
     live.open(id)
     awaitText("まだ記録がありません")
-    live.repeatLastSet()
+    live.repeatLastSet(id)
     assertEquals(emptyList(), entries(id))
   }
 
@@ -198,7 +222,7 @@ class LiveRecordingTest {
     live.open(id)
     awaitText("1セット: 負荷 40kg × 10回")
     recorder.deleteExercise(id)
-    live.repeatLastSet()
+    live.repeatLastSet(id)
     awaitText(null)
     assertEquals(1, entries(id).size)
   }
@@ -211,7 +235,7 @@ class LiveRecordingTest {
     awaitText("1セット: 負荷 40kg × 10回")
     recorder.updateExercise(id, ExerciseDraft(UUID.randomUUID().toString(), setOf(Muscle.Chest), setOf(LoadType.Bodyweight)).toForm()!!)
     withTimeout(5.seconds) { notification.content.first { it?.canRepeat == false } }
-    live.repeatLastSet()
+    live.repeatLastSet(id)
     assertEquals(1, entries(id).size)
   }
 

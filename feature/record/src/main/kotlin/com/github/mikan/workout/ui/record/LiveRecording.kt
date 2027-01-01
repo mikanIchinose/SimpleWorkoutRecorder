@@ -63,14 +63,14 @@ class LiveRecording internal constructor(
     }
   }
 
-  internal fun removed(beforeNextDay: Boolean) {
-    val recording = store.recording ?: return
+  internal fun removed(id: ExerciseId, beforeNextDay: Boolean) {
+    val recording = store.recording?.takeIf { it.exerciseId == id } ?: return
     if (beforeNextDay && notification.allowed) store.recording = recording.copy(swipedAway = true)
     refresh()
   }
 
-  internal suspend fun repeatLastSet() {
-    val id = store.recording?.exerciseId ?: return
+  internal suspend fun repeatLastSet(id: ExerciseId) {
+    if (store.recording?.exerciseId != id) return
     if (repeating || SystemClock.elapsedRealtime() - repeatedAt < REPEAT_INTERVAL_MILLIS) return
     repeating = true
     var saved = false
