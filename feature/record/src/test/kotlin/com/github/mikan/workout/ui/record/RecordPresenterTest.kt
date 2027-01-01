@@ -42,10 +42,11 @@ class RecordPresenterTest {
     draft: Flow<EntryDraft?> = emptyFlow(),
     saving: Flow<Boolean> = emptyFlow(),
     saveFailed: Flow<Boolean> = emptyFlow(),
+    saved: Flow<Boolean> = emptyFlow(),
   ): List<RecordState> {
     val states = mutableListOf<RecordState>()
     backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) {
-      moleculeFlow(RecompositionMode.Immediate) { recordPresenter(name, sets, previous, draft, saving, saveFailed) }
+      moleculeFlow(RecompositionMode.Immediate) { recordPresenter(name, sets, previous, draft, saving, saveFailed, saved) }
         .collect { states += it }
     }
     return states
@@ -104,6 +105,17 @@ class RecordPresenterTest {
     testScheduler.advanceUntilIdle()
     assertTrue(states.last().canSave)
     assertEquals(valid, states.last().draft)
+  }
+
+  @Test
+  fun `開いてから保存したかを返す`() = runTest {
+    val saved = MutableStateFlow(false)
+    val states = present(saved = saved)
+    testScheduler.advanceUntilIdle()
+    assertFalse(states.last().saved)
+    saved.value = true
+    testScheduler.advanceUntilIdle()
+    assertTrue(states.last().saved)
   }
 
   @Test

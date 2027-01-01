@@ -18,14 +18,12 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
-import kotlin.time.Duration
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
@@ -196,19 +194,5 @@ class LiveRecordingTest {
     live.resume()
     recorder.saveSet(id, load("40", 10))
     awaitText("1セット: 負荷 40kg × 10回")
-  }
-
-  private class FakeNotification : RecordingNotification {
-    val content = MutableStateFlow<RecordingContent?>(null)
-    override var allowed = true
-    override val shownTitle get() = content.value?.exerciseName
-
-    override fun show(content: RecordingContent, untilNextDay: Duration) {
-      if (allowed) this.content.value = content
-    }
-
-    override fun cancel() {
-      content.value = null
-    }
   }
 }

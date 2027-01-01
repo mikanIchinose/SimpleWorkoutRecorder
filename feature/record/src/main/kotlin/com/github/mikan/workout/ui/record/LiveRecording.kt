@@ -34,6 +34,11 @@ class LiveRecording internal constructor(
   /** 通知から保存した後に呼ぶ。画面がないと、ほかに保存を知る相手がいない */
   var onRepeated: suspend () -> Unit = {}
 
+  internal val allowed: Boolean get() = notification.allowed
+
+  /** 許可の確認を出したことがあるか。一度断られると、次からは確認が出ないことがある */
+  internal var askedPermission: Boolean by store::askedPermission
+
   fun open(id: ExerciseId) {
     failedOn = null
     store.recording = Recording(id)
@@ -145,7 +150,12 @@ internal class RecordingStore(context: Context) {
       }
     }
 
+  var askedPermission: Boolean
+    get() = prefs.getBoolean(ASKED_PERMISSION, false)
+    set(value) = prefs.edit { putBoolean(ASKED_PERMISSION, value) }
+
   private companion object {
+    const val ASKED_PERMISSION = "asked_permission"
     const val EXERCISE_ID = "exercise_id"
     const val SHOWN_ON = "shown_on"
     const val SWIPED_AWAY = "swiped_away"

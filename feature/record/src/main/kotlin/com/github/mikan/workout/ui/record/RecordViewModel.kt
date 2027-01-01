@@ -28,6 +28,8 @@ data class RecordState(
   val draft: EntryDraft? = null,
   val saving: Boolean = false,
   val saveFailed: Boolean = false,
+  /** この画面を開いてから保存したか */
+  val saved: Boolean = false,
 ) {
   val nextSetNumber: Int get() = sets.size + 1
   val canSave: Boolean get() = !saving && draft?.toEntry() != null
@@ -41,6 +43,7 @@ internal fun recordPresenter(
   draft: Flow<EntryDraft?>,
   saving: Flow<Boolean>,
   saveFailed: Flow<Boolean>,
+  saved: Flow<Boolean>,
 ): RecordState {
   val name by exerciseName.collectAsState("")
   val sets by todaySets.collectAsState(emptyList())
@@ -48,7 +51,8 @@ internal fun recordPresenter(
   val entry by draft.collectAsState(null)
   val isSaving by saving.collectAsState(false)
   val failed by saveFailed.collectAsState(false)
-  return RecordState(name, sets, last, entry, isSaving, failed)
+  val hasSaved by saved.collectAsState(false)
+  return RecordState(name, sets, last, entry, isSaving, failed, hasSaved)
 }
 
 class RecordViewModel(private val recorder: WorkoutRecorder, private val exerciseId: ExerciseId) : ViewModel() {
@@ -60,10 +64,11 @@ class RecordViewModel(private val recorder: WorkoutRecorder, private val exercis
   private val draft = MutableStateFlow<EntryDraft?>(null)
   private val saving = MutableStateFlow(false)
   private val saveFailed = MutableStateFlow(false)
+  private val saved = MutableStateFlow(false)
 
   val state =
     moleculeFlow(RecompositionMode.Immediate) {
-      recordPresenter(exerciseName, todaySets, previous, draft, saving, saveFailed)
+      recordPresenter(exerciseName, todaySets, previous, draft, saving, saveFailed, saved)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), RecordState())
 
   init {
@@ -82,6 +87,7 @@ class RecordViewModel(private val recorder: WorkoutRecorder, private val exercis
     viewModelScope.launch {
       try {
         recorder.saveSet(exerciseId, entry)
+        saved.value = true
       } catch (_: SQLException) {
         saveFailed.value = true
       } finally {
