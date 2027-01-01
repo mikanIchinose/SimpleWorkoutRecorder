@@ -154,7 +154,7 @@ class WorkoutRecorder internal constructor(
                     exerciseId = exerciseId.value,
                     exerciseName = exerciseDao.find(exerciseId.value).name,
                     recordedAt = clock.recordedAt(),
-                    loadType = entry.load.typeColumn(),
+                    loadType = entry.load.type.name,
                     grams = entry.load.gramsColumn(),
                     reps = entry.reps.value,
                 ),
@@ -163,7 +163,7 @@ class WorkoutRecorder internal constructor(
     }
 
     suspend fun updateSet(id: RecordId, entry: SetEntry) = commit {
-        setDao.update(id.value, entry.load.typeColumn(), entry.load.gramsColumn(), entry.reps.value)
+        setDao.update(id.value, entry.load.type.name, entry.load.gramsColumn(), entry.reps.value)
     }
 
     suspend fun deleteSet(id: RecordId) = commit { setDao.markDeleted(id.value) }
@@ -254,12 +254,6 @@ private fun ExerciseRow.toExercise() = Exercise(
     muscles = muscles.split(",").map(Muscle::valueOf).toSet(),
     loadTypes = parseLoadTypes(loadTypes),
 )
-
-private fun SetLoad.typeColumn() = when (this) {
-    is SetLoad.Load -> LoadType.Load
-    is SetLoad.Assist -> LoadType.Assist
-    SetLoad.Bodyweight -> LoadType.Bodyweight
-}.name
 
 private fun SetLoad.gramsColumn() = when (this) {
     is SetLoad.Load -> kg.grams

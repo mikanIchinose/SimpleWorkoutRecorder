@@ -57,9 +57,19 @@ enum class Muscle(val label: String) {
 
 /** 自重に重量を持たせる表現が存在しない */
 sealed interface SetLoad {
-    data class Load(val kg: Kg) : SetLoad
-    data class Assist(val kg: Kg) : SetLoad
-    data object Bodyweight : SetLoad
+    val type: LoadType
+
+    data class Load(val kg: Kg) : SetLoad {
+        override val type get() = LoadType.Load
+    }
+
+    data class Assist(val kg: Kg) : SetLoad {
+        override val type get() = LoadType.Assist
+    }
+
+    data object Bodyweight : SetLoad {
+        override val type get() = LoadType.Bodyweight
+    }
 }
 
 data class SetEntry(val load: SetLoad, val reps: Reps)
