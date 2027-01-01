@@ -1,6 +1,7 @@
 package com.github.mikan.workout.ui.record
 
 import android.content.Context
+import android.database.SQLException
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.github.mikan.workout.recorder.ExerciseDraft
@@ -27,6 +28,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
@@ -41,13 +43,28 @@ class LiveRecordingTest {
   private val recorder = WorkoutRecorder.get(context)
   private val store = RecordingStore(context)
   private val notification = FakeNotification()
-  private var live = LiveRecording(recorder, store, notification)
+  private var readFails = false
+  private var saveFails = false
+  private var readFailsAfterSave = false
+  private var live = newLive()
 
   @AfterTest
   fun stop() = onMain {
     live.close()
     live.scope.cancel()
   }
+
+  private fun newLive() = LiveRecording(
+    exerciseToday = { id -> recorder.exerciseToday(id).onStart { if (readFails) throw SQLException() } },
+    saveSet = { id, entry ->
+      if (saveFails) throw SQLException()
+      recorder.saveSet(id, entry)
+      if (readFailsAfterSave) readFails = true
+    },
+    untilNextDay = recorder::untilNextDay,
+    store = RecordingStore(context),
+    notification = notification,
+  )
 
   private fun onMain(block: suspend CoroutineScope.() -> Unit) = runBlocking { withContext(Dispatchers.Main, block) }
 
@@ -193,6 +210,86 @@ class LiveRecordingTest {
   }
 
   @Test
+  fun 通知からの保存に失敗すると知らせてもう一度押して保存できると消える() = onMain {
+    val id = newExercise()
+    recorder.saveSet(id, load("40", 10))
+    live.open(id)
+    awaitText("1セット: 負荷 40kg × 10回")
+    saveFails = true
+    live.repeatLastSet(id)
+    assertEquals("1セット: 負荷 40kg × 10回\n保存できませんでした", notification.content.value?.expandedText)
+    assertEquals(1, entries(id).size)
+
+    saveFails = false
+    live.repeatLastSet(id)
+    assertEquals("1セット: 負荷 40kg × 10回\n2セット: 負荷 40kg × 10回", notification.content.value?.expandedText)
+    assertEquals(2, entries(id).size)
+  }
+
+  @Test
+  fun 保存に失敗した表示はセットを足すと消えてそのセットを消しても出直さない() = onMain {
+    val id = newExercise()
+    recorder.saveSet(id, load("40", 10))
+    live.open(id)
+    awaitText("1セット: 負荷 40kg × 10回")
+    saveFails = true
+    live.repeatLastSet(id)
+    awaitText("保存できませんでした")
+
+    recorder.saveSet(id, load("50", 5))
+    awaitText("2セット: 負荷 50kg × 5回")
+    recorder.deleteSet(recorder.todaySets(id).first().last().id)
+    withTimeout(5.seconds) { notification.content.first { it?.sets?.size == 1 } }
+    assertEquals("1セット: 負荷 40kg × 10回", notification.content.value?.text)
+  }
+
+  @Test
+  fun 読み込みに失敗すると種目の名前を残して知らせて読めるようになると元に戻る() = onMain {
+    val id = newExercise()
+    recorder.saveSet(id, load("40", 10))
+    live.open(id)
+    val name = awaitText("1セット: 負荷 40kg × 10回")?.exerciseName
+    readFails = true
+    live.repeatLastSet(id)
+    assertEquals("保存できませんでした", notification.content.value?.text)
+    assertEquals(name, notification.content.value?.exerciseName)
+    assertEquals(1, entries(id).size)
+
+    readFails = false
+    live.refresh()
+    awaitText("1セット: 負荷 40kg × 10回")
+  }
+
+  @Test
+  fun 更新の読み込みに失敗しても落ちずに読めるようになると続きから更新する() = onMain {
+    val id = newExercise()
+    recorder.saveSet(id, load("40", 10))
+    live.open(id)
+    awaitText("1セット: 負荷 40kg × 10回")
+    readFails = true
+    live.refresh()
+    recorder.saveSet(id, load("50", 5))
+    delay(100.milliseconds)
+    assertEquals("1セット: 負荷 40kg × 10回", notification.content.value?.text)
+
+    readFails = false
+    live.refresh()
+    awaitText("2セット: 負荷 50kg × 5回")
+  }
+
+  @Test
+  fun 保存した後の読み直しに失敗しても保存した内容を表示する() = onMain {
+    val id = newExercise()
+    recorder.saveSet(id, load("40", 10))
+    live.open(id)
+    awaitText("1セット: 負荷 40kg × 10回")
+    readFailsAfterSave = true
+    live.repeatLastSet(id)
+    assertEquals("2セット: 負荷 40kg × 10回", notification.content.value?.text)
+    assertEquals(2, entries(id).size)
+  }
+
+  @Test
   fun 通知から保存するとウィジェットの更新が終わるまで待つ() = onMain {
     val id = newExercise()
     recorder.saveSet(id, load("40", 10))
@@ -246,7 +343,7 @@ class LiveRecordingTest {
     awaitText("まだ記録がありません")
     live.scope.cancel()
 
-    live = LiveRecording(recorder, RecordingStore(context), notification)
+    live = newLive()
     live.resume()
     recorder.saveSet(id, load("40", 10))
     awaitText("1セット: 負荷 40kg × 10回")

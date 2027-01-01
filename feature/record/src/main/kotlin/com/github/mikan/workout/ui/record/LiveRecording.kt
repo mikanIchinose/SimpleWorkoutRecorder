@@ -7,16 +7,22 @@ import android.util.Log
 import androidx.core.content.edit
 import com.github.mikan.workout.recorder.ExerciseId
 import com.github.mikan.workout.recorder.ExerciseToday
+import com.github.mikan.workout.recorder.SetEntry
 import com.github.mikan.workout.recorder.WorkoutRecorder
+import kotlin.time.Duration
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.MainScope
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.datetime.LocalDate
 
 /** 全部を main スレッドで動かすので、閉じた後に古い内容が出直さない */
 class LiveRecording internal constructor(
-  private val recorder: WorkoutRecorder,
+  private val exerciseToday: (ExerciseId) -> Flow<ExerciseToday?>,
+  private val saveSet: suspend (ExerciseId, SetEntry) -> Unit,
+  private val untilNextDay: () -> Duration,
   private val store: RecordingStore,
   private val notification: RecordingNotification,
 ) {
@@ -56,7 +62,7 @@ class LiveRecording internal constructor(
     val recording = store.recording ?: return
     updates = scope.launch {
       try {
-        recorder.exerciseToday(recording.exerciseId).collect { show(recording.exerciseId, it) }
+        exerciseToday(recording.exerciseId).collect { show(recording.exerciseId, it) }
       } catch (e: SQLException) {
         Log.w("LiveRecording", e)
       }
@@ -76,13 +82,18 @@ class LiveRecording internal constructor(
     var saved = false
     var record: ExerciseToday? = null
     try {
-      record = recorder.exerciseToday(id).first()
+      record = exerciseToday(id).first()
       val entry = record?.repeatable
       if (entry != null) {
-        recorder.saveSet(id, entry)
+        saveSet(id, entry)
         saved = true
         repeatedAt = SystemClock.elapsedRealtime()
-        record = recorder.exerciseToday(id).first()
+        val expected = record.copy(sets = record.sets + entry)
+        record = exerciseToday(id).catch { e ->
+          if (e !is SQLException) throw e
+          Log.w("LiveRecording", e)
+          emit(expected)
+        }.first()
       }
       show(id, record)
     } catch (e: SQLException) {
@@ -99,9 +110,10 @@ class LiveRecording internal constructor(
   private fun show(id: ExerciseId, record: ExerciseToday?) {
     val recording = store.recording?.takeIf { it.exerciseId == id } ?: return
     if (record == null) return close()
-    val content = recording.content(record, saveFailed = record == failedOn)
+    if (record != failedOn) failedOn = null
+    val content = recording.content(record, saveFailed = failedOn != null)
     if (content == null) return notification.cancel()
-    notification.show(content, recorder.untilNextDay())
+    notification.show(content, untilNextDay())
     store.recording = recording.copy(shownOn = record.today)
   }
 
@@ -109,7 +121,7 @@ class LiveRecording internal constructor(
     if (store.recording?.exerciseId != id) return
     val title = notification.shownTitle ?: return
     val content = RecordingContent(id, title, sets = emptyList(), statusText = null, canRepeat = true, saveFailed = true)
-    notification.show(content, recorder.untilNextDay())
+    notification.show(content, untilNextDay())
   }
 
   companion object {
@@ -119,7 +131,14 @@ class LiveRecording internal constructor(
     @Synchronized
     fun get(context: Context): LiveRecording =
       instance ?: context.applicationContext.let {
-        LiveRecording(WorkoutRecorder.get(it), RecordingStore(it), AndroidRecordingNotification(it))
+        val recorder = WorkoutRecorder.get(it)
+        LiveRecording(
+          exerciseToday = recorder::exerciseToday,
+          saveSet = recorder::saveSet,
+          untilNextDay = recorder::untilNextDay,
+          store = RecordingStore(it),
+          notification = AndroidRecordingNotification(it),
+        )
       }.also { instance = it }
   }
 }

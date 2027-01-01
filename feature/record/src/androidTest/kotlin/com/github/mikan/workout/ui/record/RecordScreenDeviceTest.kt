@@ -56,7 +56,7 @@ class RecordScreenDeviceTest {
       recorder.exercises(Muscle.Chest).first().first { it.exercise.name == name }.exercise.id
     }
     val viewModel = viewModels.create { RecordViewModel(recorder, id) }
-    val live = LiveRecording(recorder, store, FakeNotification(allowed))
+    val live = LiveRecording(recorder::exerciseToday, recorder::saveSet, recorder::untilNextDay, store, FakeNotification(allowed))
     compose.setContent {
       CompositionLocalProvider(LocalDensity provides Density(LocalDensity.current.density, fontScale)) {
         RecordScreen(viewModel, onClose = {}, live)
