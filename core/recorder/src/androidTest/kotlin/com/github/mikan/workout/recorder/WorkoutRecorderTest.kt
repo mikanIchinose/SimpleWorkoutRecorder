@@ -266,6 +266,43 @@ class WorkoutRecorderTest {
     }
 
     @Test
+    fun `種目と今日のセットは、保存、更新、削除、改名、負荷種別の変更に合わせて変わり、種目を削除するとなくなる`() = runBlocking {
+        val id = benchPress()
+        at("2026-10-30T10:00:00Z")
+        recorder.saveSet(id, entry("50", 10))
+        at("2026-10-31T10:00:00Z")
+        recorder.saveSet(exercise("スクワット", Muscle.Quads).id, entry("80", 5))
+        val latest = MutableStateFlow<ExerciseToday?>(null)
+        val scope = CoroutineScope(Dispatchers.Default)
+        scope.launch { recorder.exerciseToday(id).collect { latest.value = it } }
+        suspend fun await(expected: (ExerciseToday?) -> Boolean) = withTimeout(5.seconds) { latest.first(expected) }
+        try {
+            val empty = assertNotNull(await { it != null })
+            assertEquals("ベンチプレス", empty.exercise.name)
+            assertEquals(LocalDate(2026, 10, 31), empty.today)
+            assertEquals(emptyList(), empty.sets)
+
+            recorder.saveSet(id, entry("60", 8))
+            recorder.saveSet(id, entry("60", 7))
+            await { it?.sets == listOf(entry("60", 8), entry("60", 7)) }
+
+            val saved = recorder.todaySets(id).first()
+            recorder.updateSet(saved[0].id, entry("65", 6))
+            recorder.deleteSet(saved[1].id)
+            await { it?.sets == listOf(entry("65", 6)) }
+
+            recorder.updateExercise(id, form("胸のプレス", loadTypes = setOf(LoadType.Bodyweight)))
+            await { it?.exercise?.name == "胸のプレス" && it.exercise.loadTypes == listOf(LoadType.Bodyweight) }
+
+            recorder.deleteExercise(id)
+            await { it == null }
+        } finally {
+            scope.cancel()
+        }
+        Unit
+    }
+
+    @Test
     fun `保存が戻ったらデータベースを開き直してもセットがある`() = runBlocking {
         val name = "workout-recorder-test.db"
         context.deleteDatabase(name)

@@ -57,9 +57,19 @@ enum class Muscle(val label: String) {
 
 /** 自重に重量を持たせる表現が存在しない */
 sealed interface SetLoad {
-    data class Load(val kg: Kg) : SetLoad
-    data class Assist(val kg: Kg) : SetLoad
-    data object Bodyweight : SetLoad
+    val type: LoadType
+
+    data class Load(val kg: Kg) : SetLoad {
+        override val type get() = LoadType.Load
+    }
+
+    data class Assist(val kg: Kg) : SetLoad {
+        override val type get() = LoadType.Assist
+    }
+
+    data object Bodyweight : SetLoad {
+        override val type get() = LoadType.Bodyweight
+    }
 }
 
 data class SetEntry(val load: SetLoad, val reps: Reps)
@@ -82,6 +92,9 @@ data class Exercise(val id: ExerciseId, val name: String, val muscles: Set<Muscl
 data class ExerciseSummary(val exercise: Exercise, val previousDay: LocalDate?, val previousSetCount: Int)
 
 data class Previous(val day: LocalDate, val sets: List<SetEntry>)
+
+/** [sets] は [today] の分を保存順に並べる */
+data class ExerciseToday(val exercise: Exercise, val today: LocalDate, val sets: List<SetEntry>)
 
 /** [setsByDay] は先々月の1日から。[previousDay] はその範囲より古いこともある */
 data class SetCalendar(val today: LocalDate, val previousDay: LocalDate?, val setsByDay: Map<LocalDate, Int>)
