@@ -36,6 +36,10 @@ class LiveRecording internal constructor(
   /** 通知から保存した後に呼ぶ。画面がないと、ほかに保存を知る相手がいない */
   var onRepeated: suspend () -> Unit = {}
 
+  internal val allowed: Boolean get() = notification.allowed
+
+  internal var askedPermission: Boolean by store::askedPermission
+
   fun open(id: ExerciseId) {
     failedOn = null
     store.recording = Recording(id)
@@ -141,6 +145,7 @@ class LiveRecording internal constructor(
 
 internal class RecordingStore(context: Context) {
   private val prefs = context.getSharedPreferences("live_recording", Context.MODE_PRIVATE)
+  private val installedAt = context.packageManager.getPackageInfo(context.packageName, 0).firstInstallTime
 
   var recording: Recording?
     get() {
@@ -161,7 +166,13 @@ internal class RecordingStore(context: Context) {
       }
     }
 
+  /** 入れ直すと許可は外れるのに、自動バックアップは前の値を戻す。見分けるため、インストールした時刻で覚える */
+  var askedPermission: Boolean
+    get() = prefs.getLong(ASKED_IN_INSTALL, 0) == installedAt
+    set(value) = prefs.edit { if (value) putLong(ASKED_IN_INSTALL, installedAt) else remove(ASKED_IN_INSTALL) }
+
   private companion object {
+    const val ASKED_IN_INSTALL = "asked_in_install"
     const val EXERCISE_ID = "exercise_id"
     const val SHOWN_ON = "shown_on"
     const val SWIPED_AWAY = "swiped_away"

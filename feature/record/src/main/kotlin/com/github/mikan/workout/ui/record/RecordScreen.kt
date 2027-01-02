@@ -1,12 +1,18 @@
 package com.github.mikan.workout.ui.record
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.rememberScrollState
@@ -21,6 +27,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -38,50 +45,65 @@ import com.github.mikan.workout.ui.SegmentedSwitch
 import com.github.mikan.workout.ui.label
 import kotlinx.datetime.number
 
+private const val EXPLANATION_MILLIS = 280
+
 @Composable
-fun RecordScreen(viewModel: RecordViewModel, onClose: () -> Unit) {
+fun RecordScreen(
+  viewModel: RecordViewModel,
+  onClose: () -> Unit,
+  live: LiveRecording = LiveRecording.get(LocalContext.current),
+) {
   val state by viewModel.state.collectAsStateWithLifecycle()
   val draft = state.draft
+  val permission = rememberNotificationPermission(live, state.saved)
 
-  Column(
-    Modifier
-      .fillMaxSize()
-      .background(MaterialTheme.colorScheme.background)
-      .safeDrawingPadding()
-      .verticalScroll(rememberScrollState())
-      .padding(horizontal = 20.dp, vertical = 8.dp),
-    verticalArrangement = Arrangement.spacedBy(14.dp),
-  ) {
-    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-      Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Text(state.exerciseName, style = TextStyle(fontFamily = DisplayFont, fontSize = 24.sp))
-        Text(
-          state.previous?.dayLabel() ?: "前回の記録なし",
-          color = MaterialTheme.colorScheme.onSurfaceVariant,
-          style = MaterialTheme.typography.bodyMedium,
-        )
+  Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).safeDrawingPadding()) {
+    Column(
+      Modifier
+        .weight(1f)
+        .verticalScroll(rememberScrollState())
+        .padding(horizontal = 20.dp, vertical = 8.dp),
+      verticalArrangement = Arrangement.spacedBy(14.dp),
+    ) {
+      Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+          Text(state.exerciseName, style = TextStyle(fontFamily = DisplayFont, fontSize = 24.sp))
+          Text(
+            state.previous?.dayLabel() ?: "前回の記録なし",
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            style = MaterialTheme.typography.bodyMedium,
+          )
+        }
+        CloseButton(onClose)
       }
-      CloseButton(onClose)
-    }
-    state.previous?.let { PreviousSets(it) }
-    if (draft != null) {
-      EntryForm(draft, viewModel::edit)
-      Button(
-        onClick = viewModel::save,
-        enabled = state.canSave,
-        modifier = Modifier.fillMaxWidth().height(56.dp),
-        shape = RoundedCornerShape(14.dp),
-        colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary),
-      ) {
-        Text("${state.nextSetNumber}セット目を保存", style = MaterialTheme.typography.titleMedium)
+      state.previous?.let { PreviousSets(it) }
+      if (draft != null) {
+        EntryForm(draft, viewModel::edit)
+        Button(
+          onClick = viewModel::save,
+          enabled = state.canSave,
+          modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
+          shape = RoundedCornerShape(14.dp),
+          colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary),
+        ) {
+          Text("${state.nextSetNumber}セット目を保存", style = MaterialTheme.typography.titleMedium)
+        }
+      }
+      if (state.saveFailed) {
+        Text("保存できませんでした", color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium)
+      }
+      if (permission.prompt == PermissionPrompt.OpenSettings) PermissionGuide()
+      if (state.sets.isNotEmpty()) {
+        Text("今日のセット", color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.labelMedium)
+        state.sets.forEachIndexed { index, set -> TodaySetRow(index + 1, set) }
       }
     }
-    if (state.saveFailed) {
-      Text("保存できませんでした", color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium)
-    }
-    if (state.sets.isNotEmpty()) {
-      Text("今日のセット", color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.labelMedium)
-      state.sets.forEachIndexed { index, set -> TodaySetRow(index + 1, set) }
+    AnimatedVisibility(
+      visible = permission.prompt == PermissionPrompt.Explain,
+      enter = slideInVertically(tween(EXPLANATION_MILLIS)) { it } + fadeIn(tween(EXPLANATION_MILLIS)),
+      exit = slideOutVertically(tween(EXPLANATION_MILLIS)) { it } + fadeOut(tween(EXPLANATION_MILLIS)),
+    ) {
+      PermissionExplanation(onAllow = permission.request, onLater = permission.later)
     }
   }
 }
