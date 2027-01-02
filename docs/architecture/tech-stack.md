@@ -14,7 +14,8 @@
 | バックグラウンド実行 | `androidx.work:work-runtime-ktx:2.12.0` | `core/recorder` |
 | 認可 | `com.google.android.gms:play-services-auth:22.0.0` | `core/recorder` |
 | 非同期 | `kotlinx-coroutines-core:1.11.0` | `core/recorder`(`compile: public`) |
-| UI | compose ui と foundation `1.13.1`、material3 `1.5.0`、navigation3 `1.2.2`、lifecycle `2.11.1`、activity-compose `1.13.1`、core-ktx `1.20.0` | `app/core`(ui と material3 は `core/components`、`core/designsystem`、`feature/*`、`design/concepts` も。lifecycle は画面のある `feature/*` も、activity-compose は `design/concepts` も) |
+| UI | compose ui と foundation `1.13.1`、material3 `1.5.0`、navigation3 `1.2.2`、lifecycle `2.11.1`、activity-compose `1.13.1`、core-ktx `1.20.0` | `app/core`(ui と material3 は `core/components`、`core/designsystem`、`feature/*`、`design/concepts` も。lifecycle は画面のある `feature/*` も、activity-compose は `feature/record` と `design/concepts` も、core-ktx は `feature/record` も) |
+| 記録中の通知 | `NotificationCompat`(core-ktx が依存する androidx.core) | `feature/record` |
 | 書体 | `androidx.compose.ui:ui-text-google-fonts:1.13.1` | `core/designsystem` |
 | ウィジェット | `androidx.glance:glance-appwidget:1.2.0` | `feature/widget` |
 | ナビゲーションキーの直列化 | `kotlinx-serialization-core:1.13.0` | `app/core`(直接使うので明示) |

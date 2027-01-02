@@ -83,6 +83,8 @@ class WorkoutRecorder internal constructor(/* db, reconciler, clock, enqueueSync
   suspend fun updateExercise(id: ExerciseId, form: ExerciseForm): Either<NameInUse, Unit> = TODO()
   suspend fun deleteExercise(id: ExerciseId): Unit = TODO()
   fun todaySets(exerciseId: ExerciseId? = null): Flow<List<WorkoutSet>> = TODO() // 日付またぎはここで隠す
+  fun exerciseToday(id: ExerciseId): Flow<ExerciseToday?> = TODO() // 記録中の通知が使う。削除した種目は null
+  fun untilNextDay(): Duration = TODO()
   fun previous(exerciseId: ExerciseId): Flow<Previous?> = TODO()
   suspend fun firstDraft(exerciseId: ExerciseId): EntryDraft = TODO()
   // 3つとも withContext(NonCancellable) でコミットと反映の依頼を行う(NFR-3)。DB の失敗は SQLiteException で呼び出し側へ
@@ -110,6 +112,7 @@ sealed interface LoginState {
 enum class LoadType { Load, Assist, Bodyweight } // 宣言順が「使える負荷種別の先頭」を決める
 enum class Muscle(val label: String) { Chest("胸"), Back("背中") /* ほか GLOSSARY の11筋肉 */ }
 sealed interface SetLoad { // 自重に重量を持たせる表現が存在しない
+  val type: LoadType
   data class Load(val kg: Kg) : SetLoad
   data class Assist(val kg: Kg) : SetLoad
   data object Bodyweight : SetLoad
@@ -121,6 +124,7 @@ data class WorkoutSet( // GLOSSARY の Set。kotlin.collections.Set との衝突
 )
 data class Exercise(val id: ExerciseId, val name: String, val muscles: Set<Muscle>, val loadTypes: List<LoadType>)
 data class ExerciseSummary(val exercise: Exercise, val previousDay: LocalDate?, val previousSetCount: Int)
+data class ExerciseToday(val exercise: Exercise, val today: LocalDate, val sets: List<SetEntry>)
 data class Previous(val day: LocalDate, val sets: List<SetEntry>)
 data class SyncStatus(val pendingCount: Int, val needsLogin: Boolean, val failed: Boolean)
 class ExerciseForm internal constructor(val name: String, val muscles: Set<Muscle>, val loadTypes: List<LoadType>)
