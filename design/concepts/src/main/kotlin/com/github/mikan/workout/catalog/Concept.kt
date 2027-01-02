@@ -6,8 +6,5 @@ import androidx.compose.runtime.Composable
 interface Concept {
   val title: String
 
-  /** 記録画面のように、カタログの題名と戻るを付けずに全画面で出す */
-  val fullscreen: Boolean get() = false
-
   @Composable fun Content()
 }
